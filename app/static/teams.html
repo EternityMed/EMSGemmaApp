@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TriageGemma — Teams Monitor</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+body{min-height:100vh;padding:0 0 28px 0;}
+
+/* Header */
+.page-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 28px;flex-wrap:wrap;gap:12px;
+  background:linear-gradient(135deg,#1565C0,#1E88E5);
+  border-radius:0 0 16px 16px;box-shadow:0 4px 16px rgba(21,101,192,.15);
+  margin-bottom:20px;
+}
+.page-header h1{font-size:1.4rem;font-weight:700;letter-spacing:-.5px;color:#fff;-webkit-text-fill-color:#fff;background:none}
+.page-header .back-link{
+  font-size:.82rem;color:#fff;text-decoration:none;font-weight:600;
+  padding:6px 14px;border:1px solid rgba(255,255,255,.4);border-radius:6px;
+  box-shadow:var(--shadow-sm);transition:all var(--transition);
+}
+.page-header .back-link:hover{background:rgba(255,255,255,.15)}
+.header-counts{display:flex;gap:16px;align-items:center;font-size:.85rem;color:rgba(255,255,255,.85)}
+.header-counts .hc-val{font-weight:700;color:#fff}
+
+/* Summary cards */
+.summary-row{
+  display:flex;gap:14px;
+  margin-bottom:16px;padding:0 28px;
+}
+.summary-row .stat-card{flex:1;min-width:0}
+.stat-card{
+  background:var(--bg-card);border:1px solid var(--border-light);
+  border-radius:8px;padding:14px 20px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.06);
+  border-top:3px solid var(--accent);
+}
+.stat-card .sc-val{font-size:1.6rem;font-weight:700}
+.stat-card .sc-label{font-size:.72rem;color:var(--text-muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+/* Config panel */
+.config-panel{
+  background:var(--bg-card);border:1px solid var(--border-light);
+  border-radius:12px;padding:16px 20px;
+  margin:0 28px 16px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow-card);
+}
+.config-panel label{font-size:.78rem;color:var(--text-muted);display:block;margin-bottom:4px}
+.config-panel input[type=range]{width:160px;accent-color:var(--accent)}
+.config-panel .cfg-val{
+  font-size:.85rem;font-weight:700;color:var(--accent);
+  min-width:32px;display:inline-block;
+}
+.config-panel .cfg-group{display:flex;align-items:center;gap:8px}
+.config-panel .cfg-info{
+  font-size:.72rem;color:var(--text-muted);
+  padding:4px 10px;background:var(--bg-input);border-radius:6px;
+}
+
+/* Filter bar */
+.filter-bar{
+  display:flex;gap:10px;margin-bottom:0;align-items:center;flex-wrap:wrap;
+  padding:16px 16px 14px;
+}
+.filter-bar input{
+  flex:1;min-width:200px;background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:6px;padding:8px 12px;color:var(--text);font-size:.85rem;outline:none;
+  font-family:inherit;transition:border-color .2s,box-shadow .2s;
+}
+.filter-bar input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,136,229,.1)}
+.filter-bar select{
+  background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:6px;padding:8px 12px;color:var(--text);font-size:.85rem;outline:none;
+  font-family:inherit;
+}
+
+/* Team table */
+.team-table-wrap{
+  background:var(--bg-card);border:1px solid var(--border-light);
+  border-radius:12px;overflow:hidden;box-shadow:var(--shadow-card);
+  margin:0 28px;
+}
+.team-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.team-table thead{background:var(--bg-input);border-bottom:1.5px solid var(--border)}
+.team-table th{
+  padding:10px 12px;text-align:left;font-weight:600;font-size:.72rem;
+  text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);
+  border-bottom:1px solid var(--border);
+}
+.team-table td{
+  padding:8px 12px;border-bottom:1px solid var(--border);
+  vertical-align:middle;
+}
+.team-table tbody tr:hover{background:rgba(30,136,229,.04)}
+.team-table tbody tr:last-child td{border-bottom:none}
+
+/* Badges */
+.status-badge{
+  display:inline-block;padding:3px 10px;border-radius:4px;
+  font-size:.7rem;font-weight:700;letter-spacing:.3px;
+}
+.status-badge.available{background:rgba(76,175,80,.15);color:var(--green)}
+.status-badge.dispatched{background:rgba(30,136,229,.15);color:var(--accent)}
+.status-badge.on_scene{background:rgba(255,152,0,.15);color:var(--orange)}
+
+.mode-badge{
+  display:inline-block;padding:2px 6px;border-radius:3px;
+  font-size:.65rem;font-weight:600;
+}
+.mode-badge.normal{background:rgba(30,136,229,.1);color:var(--accent)}
+.mode-badge.disaster{background:rgba(229,57,53,.1);color:var(--red)}
+
+/* Timer countdown */
+.timer-cell{font-variant-numeric:tabular-nums;font-weight:600;color:var(--yellow)}
+.timer-cell.expired{color:var(--text-muted)}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#C0C5CA;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#9CA3AF}
+
+/* Responsive */
+@media(max-width:768px){
+  .summary-row{flex-wrap:wrap;padding:0 12px}
+  .summary-row .stat-card{flex:1 1 calc(50% - 8px);min-width:calc(50% - 8px)}
+  .config-panel{flex-direction:column;align-items:flex-start;margin:0 12px 16px}
+  .team-table-wrap{margin:0 12px}
+  body{padding:0 0 12px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <h1>Teams Monitor</h1>
+    <div style="color:rgba(255,255,255,.7);font-size:.78rem;margin-top:4px">Real-time ambulance team status &amp; on-duty tracking</div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="header-counts">
+      <span><span class="hc-val" style="color:#fff" id="hdr-available">-</span> available</span>
+      <span><span class="hc-val" style="color:#fff" id="hdr-dispatched">-</span> dispatched</span>
+      <span><span class="hc-val" style="color:#fff" id="hdr-onscene">-</span> on scene</span>
+    </div>
+    <a href="/" class="back-link">&larr; Dashboard</a>
+  </div>
+</div>
+
+<div class="summary-row">
+  <div class="stat-card">
+    <div class="sc-val" id="sc-total">-</div>
+    <div class="sc-label">Total Teams</div>
+  </div>
+  <div class="stat-card">
+    <div class="sc-val" style="color:var(--green)" id="sc-available">-</div>
+    <div class="sc-label">Available</div>
+  </div>
+  <div class="stat-card">
+    <div class="sc-val" style="color:var(--accent)" id="sc-dispatched">-</div>
+    <div class="sc-label">Dispatched</div>
+  </div>
+  <div class="stat-card">
+    <div class="sc-val" style="color:var(--orange)" id="sc-onscene">-</div>
+    <div class="sc-label">On Scene</div>
+  </div>
+</div>
+
+<div class="config-panel">
+  <div>
+    <label>Distance Weight</label>
+    <div class="cfg-group">
+      <input type="range" id="cfg-distance" min="0" max="5" step="0.1" value="1.0">
+      <span class="cfg-val" id="cfg-distance-val">1.0</span>
+    </div>
+  </div>
+  <div>
+    <label>Time Multiplier</label>
+    <span class="cfg-info" id="cfg-time-val">60x (1 sim min = 1 real sec)</span>
+  </div>
+  <div>
+    <label>Duty Range</label>
+    <span class="cfg-info" id="cfg-duty-val">30-120 sim min</span>
+  </div>
+</div>
+
+<div class="team-table-wrap">
+  <div class="filter-bar">
+    <input type="text" id="filter-search" placeholder="Search team ID, station, district...">
+    <select id="filter-status">
+      <option value="all">All Statuses</option>
+      <option value="available">Available</option>
+      <option value="dispatched">Dispatched</option>
+      <option value="on_scene">On Scene</option>
+    </select>
+  </div>
+  <table class="team-table">
+    <thead>
+      <tr>
+        <th>Team ID</th>
+        <th>Station</th>
+        <th>District</th>
+        <th>Zone</th>
+        <th>Capability</th>
+        <th>Status</th>
+        <th>Case</th>
+        <th>Timer</th>
+        <th>Mode</th>
+      </tr>
+    </thead>
+    <tbody id="team-tbody">
+      <tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:48px 20px"><div style="font-size:2rem;margin-bottom:8px">&#x1F691;</div><div style="font-size:.9rem;font-weight:600">Loading teams...</div><div style="font-size:.75rem;margin-top:4px;color:var(--text-muted)">Fetching real-time team status</div></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+let teamData = [];
+let lastPollTime = 0;
+
+/* Format seconds to MM:SS */
+function fmtTimer(sec) {
+  if (sec == null || sec <= 0) return '--:--';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+/* Load config */
+async function loadConfig() {
+  try {
+    const res = await fetch('/api/config');
+    const cfg = await res.json();
+    document.getElementById('cfg-distance').value = cfg.distance_weight;
+    document.getElementById('cfg-distance-val').textContent = cfg.distance_weight.toFixed(1);
+    document.getElementById('cfg-time-val').textContent = `${cfg.time_multiplier}x (1 sim min = ${(60/cfg.time_multiplier).toFixed(1)} real sec)`;
+    document.getElementById('cfg-duty-val').textContent = `${cfg.duty_min_minutes}-${cfg.duty_max_minutes} sim min`;
+  } catch(e) { /* silent */ }
+}
+
+/* Update config on slider change */
+document.getElementById('cfg-distance').addEventListener('input', function() {
+  document.getElementById('cfg-distance-val').textContent = parseFloat(this.value).toFixed(1);
+});
+document.getElementById('cfg-distance').addEventListener('change', async function() {
+  const val = parseFloat(this.value);
+  try {
+    await fetch('/api/config', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({distance_weight: val})
+    });
+  } catch(e) { /* silent */ }
+});
+
+/* Poll summary */
+async function pollSummary() {
+  try {
+    const res = await fetch('/api/teams/summary');
+    const s = await res.json();
+    document.getElementById('sc-total').textContent = s.total;
+    document.getElementById('sc-available').textContent = s.available;
+    document.getElementById('sc-dispatched').textContent = s.dispatched;
+    document.getElementById('sc-onscene').textContent = s.on_scene;
+    document.getElementById('hdr-available').textContent = s.available;
+    document.getElementById('hdr-dispatched').textContent = s.dispatched;
+    document.getElementById('hdr-onscene').textContent = s.on_scene;
+  } catch(e) { /* silent */ }
+}
+
+/* Poll full team status */
+async function pollTeams() {
+  try {
+    const res = await fetch('/api/teams/status');
+    teamData = await res.json();
+    lastPollTime = Date.now();
+    renderTable();
+  } catch(e) { /* silent */ }
+}
+
+/* Sort: dispatched/on_scene first, then available */
+function sortTeams(teams) {
+  const order = {dispatched: 0, on_scene: 1, available: 2};
+  return [...teams].sort((a, b) => {
+    const oa = order[a.status] ?? 2;
+    const ob = order[b.status] ?? 2;
+    if (oa !== ob) return oa - ob;
+    return (a.team_id || '').localeCompare(b.team_id || '');
+  });
+}
+
+/* Filter teams */
+function getFilteredTeams() {
+  const search = document.getElementById('filter-search').value.toLowerCase();
+  const status = document.getElementById('filter-status').value;
+  let filtered = teamData;
+  if (status !== 'all') {
+    filtered = filtered.filter(t => t.status === status);
+  }
+  if (search) {
+    filtered = filtered.filter(t =>
+      (t.team_id || '').toLowerCase().includes(search) ||
+      (t.station_name || '').toLowerCase().includes(search) ||
+      (t.district || '').toLowerCase().includes(search)
+    );
+  }
+  return sortTeams(filtered);
+}
+
+/* Render table */
+function renderTable() {
+  const teams = getFilteredTeams();
+  const tbody = document.getElementById('team-tbody');
+  if (teams.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);padding:48px 20px"><div style="font-size:2rem;margin-bottom:8px">&#x1F691;</div><div style="font-size:.9rem;font-weight:600">No teams match filter</div></td></tr>';
+    return;
+  }
+  const elapsed = (Date.now() - lastPollTime) / 1000;
+  tbody.innerHTML = teams.map(t => {
+    const remaining = t.timer_remaining_sec != null ? Math.max(0, t.timer_remaining_sec - elapsed) : null;
+    const timerClass = remaining != null && remaining > 0 ? 'timer-cell' : 'timer-cell expired';
+    const simMin = t.timer_duration_sim_min ? `<span style="font-size:.65rem;color:var(--text-muted);margin-left:4px">(${t.timer_duration_sim_min}m sim)</span>` : '';
+    return `<tr>
+      <td style="font-weight:600">${esc(t.team_id)}</td>
+      <td style="font-size:.78rem">${esc(t.station_name)}</td>
+      <td style="font-size:.78rem">${esc(t.district)}</td>
+      <td><span class="zone-badge ${t.zone}">${t.zone}</span></td>
+      <td><span class="cap-badge ${t.capability}">${t.capability}</span></td>
+      <td><span class="status-badge ${t.status}">${t.status.replace('_', ' ')}</span></td>
+      <td style="font-size:.75rem;color:var(--text-muted)">${t.assigned_case ? esc(t.assigned_case) : '-'}</td>
+      <td class="${timerClass}">${fmtTimer(remaining)}${simMin}</td>
+      <td>${t.mode ? `<span class="mode-badge ${t.mode}">${t.mode}</span>` : '-'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function esc(s) { if (!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+/* Client-side countdown tick */
+function tickCountdowns() {
+  renderTable();
+}
+
+/* Event listeners */
+document.getElementById('filter-search').addEventListener('input', renderTable);
+document.getElementById('filter-status').addEventListener('change', renderTable);
+
+/* Init */
+document.addEventListener('DOMContentLoaded', () => {
+  loadConfig();
+  pollSummary();
+  pollTeams();
+  setInterval(pollSummary, 3000);
+  setInterval(pollTeams, 3000);
+  setInterval(tickCountdowns, 1000);
+});
+</script>
+</body>
+</html>

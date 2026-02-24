@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TriageGemma — SmartDispatch AI Pipeline</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+body{
+  min-height:100vh;display:flex;flex-direction:column;
+}
+
+/* ── Layout ── */
+.app-shell{display:flex;flex:1;overflow:hidden;height:100vh}
+.left-panel{
+  width:400px;min-width:380px;max-width:420px;
+  border-right:none;
+  display:flex;flex-direction:column;overflow-y:auto;
+  background:var(--bg-card);box-shadow:4px 0 20px rgba(0,0,0,.08);
+  z-index:2;
+}
+.right-panel{
+  flex:1;overflow-y:auto;padding:24px 28px;
+  display:flex;flex-direction:column;gap:20px;
+  background:#EBEEF2;
+}
+
+/* ── Left panel sections ── */
+.brand{padding:20px 20px 16px;background:linear-gradient(135deg,#1565C0,#1E88E5);border-bottom:none}
+.brand h1{font-size:1.35rem;font-weight:800;letter-spacing:-.5px;color:#fff;-webkit-text-fill-color:#fff;background:none}
+.brand .subtitle{color:rgba(255,255,255,.75);font-size:.78rem;margin-top:2px}
+.brand .badge{
+  display:inline-block;margin-top:8px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);
+  border-radius:20px;padding:3px 12px;font-size:.68rem;
+  color:#fff;font-weight:700;letter-spacing:.5px;
+}
+
+.preset-section{padding:16px 20px;border-bottom:1px solid var(--border-light)}
+.preset-section h3{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.preset-section h3::before{content:'';display:inline-block;width:3px;height:14px;background:var(--accent);border-radius:2px}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preset-btn{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:10px 12px;cursor:pointer;text-align:left;transition:all .2s;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);border-left:4px solid var(--border);
+}
+.preset-btn:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.1);transform:translateY(-2px)}
+.preset-btn .p-title{font-size:.85rem;font-weight:600;color:var(--text)}
+.preset-btn .p-sub{font-size:.72rem;color:var(--text-muted);margin-top:2px}
+.preset-btn .p-badge{
+  display:inline-block;margin-top:6px;
+  font-size:.65rem;font-weight:700;letter-spacing:.5px;
+  padding:2px 8px;border-radius:4px;color:#fff;
+}
+
+.form-section{padding:16px 20px;flex:1;overflow-y:auto}
+.form-section h3{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.form-section h3::before{content:'';display:inline-block;width:3px;height:14px;background:var(--accent);border-radius:2px}
+.form-group{margin-bottom:10px}
+.form-group label{display:block;font-size:.75rem;color:var(--text-muted);margin-bottom:3px}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;background:#fff;border:1.5px solid #dde1e6;
+  border-radius:8px;padding:10px 12px;color:var(--text);font-size:.85rem;
+  font-family:inherit;outline:none;transition:all .2s;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,136,229,.12);background:#fff;
+}
+.form-group textarea{resize:vertical;min-height:56px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.run-btn{
+  width:100%;padding:14px;margin-top:14px;
+  background:linear-gradient(135deg,#1565C0,#1E88E5);color:#fff;border:none;border-radius:var(--radius-sm);
+  font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;
+  box-shadow:0 4px 12px rgba(21,101,192,.35);letter-spacing:.3px;
+}
+.run-btn:hover{box-shadow:0 6px 20px rgba(21,101,192,.45);transform:translateY(-2px)}
+.run-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.status-footer{
+  padding:12px 20px;border-top:1px solid var(--border-light);
+  font-size:.75rem;color:var(--text-muted);
+  display:flex;justify-content:space-between;background:var(--bg-card);
+}
+.status-footer .dot{
+  display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--green);margin-right:5px;vertical-align:middle;
+}
+.status-footer .warn{color:var(--yellow)}
+
+/* ── Right panel cards ── */
+.agent-card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 22px;
+  border-top:4px solid var(--accent);
+  opacity:0;transform:translateY(12px);
+  transition:opacity .4s ease,transform .4s ease;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.agent-card.visible{opacity:1;transform:translateY(0)}
+.agent-card.idle{opacity:.5}
+.card-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.card-header .card-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:700;color:#fff;flex-shrink:0;
+  box-shadow:0 3px 8px rgba(0,0,0,.2);
+}
+.card-header .card-title{font-size:1.05rem;font-weight:700;color:var(--text)}
+.card-header .card-label{font-size:.75rem;color:var(--text-muted);margin-top:1px}
+
+/* Shimmer animation for loading */
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:linear-gradient(90deg,transparent,rgba(30,136,229,.06),transparent);
+  animation:shimmer 1.5s infinite;
+}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+/* Urgency bar */
+.urgency-bar-wrap{display:flex;align-items:center;gap:10px;margin:10px 0}
+.urgency-bar{flex:1;height:6px;background:var(--bg-primary);border:1px solid var(--border-light);border-radius:3px;overflow:hidden}
+.urgency-bar-fill{height:100%;border-radius:3px;transition:width .6s ease}
+.urgency-val{font-size:1.3rem;font-weight:700;min-width:40px}
+
+/* Metrics */
+.metric-row{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}
+.metric{text-align:center}
+.metric .m-val{font-size:1.2rem;font-weight:700}
+.metric .m-label{font-size:.7rem;color:var(--text-muted);margin-top:2px}
+
+/* Hospital / Team entries */
+.rec-entry{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid var(--border);
+}
+.rec-entry:last-child{border-bottom:none}
+.rec-entry .re-name{font-weight:600;font-size:.85rem}
+.rec-entry .re-meta{font-size:.72rem;color:var(--text-muted)}
+.rec-entry .re-score{
+  font-size:.85rem;font-weight:700;color:var(--accent);
+  white-space:nowrap;
+}
+.status-warn{
+  display:inline-block;font-size:.68rem;padding:2px 6px;border-radius:3px;
+  background:rgba(255,193,7,.12);color:var(--yellow);margin-top:3px;
+}
+/* Detail text */
+.detail-text{font-size:.8rem;color:var(--text-muted);line-height:1.5;margin-top:6px}
+
+/* Alternatives list */
+.alt-list{margin-top:8px}
+.alt-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 12px;background:var(--bg-input);border:1px solid var(--border-light);border-radius:var(--radius-sm);
+  margin-bottom:4px;font-size:.8rem;transition:border-color .15s;
+}
+.alt-item .alt-name{font-weight:500}
+.alt-item .alt-meta{color:var(--text-muted);font-size:.72rem}
+
+/* Summary banner */
+.summary-banner{
+  border-radius:var(--radius);padding:16px 22px;
+  border:1px solid var(--border);
+  opacity:0;transform:translateY(12px);
+  transition:opacity .4s ease,transform .4s ease;
+  box-shadow:var(--shadow-sm);
+}
+.summary-banner.visible{opacity:1;transform:translateY(0)}
+.summary-banner .sb-row{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.summary-banner .sb-item{text-align:center}
+.summary-banner .sb-val{font-size:1rem;font-weight:700}
+.summary-banner .sb-label{font-size:.68rem;color:var(--text-muted);margin-top:2px}
+.summary-banner .sb-pipe{font-size:.75rem;color:var(--text-muted);margin-top:8px}
+
+/* Flags list */
+.flag-item{
+  font-size:.78rem;padding:4px 8px;background:rgba(255,193,7,.08);
+  border-left:3px solid var(--yellow);margin-bottom:4px;border-radius:0 4px 4px 0;
+  color:var(--yellow);
+}
+
+/* Responsive */
+@media(max-width:860px){
+  .app-shell{flex-direction:column}
+  .left-panel{width:100%;max-width:100%;min-width:0;border-right:none;border-bottom:1px solid var(--border);max-height:50vh}
+  .right-panel{padding:16px}
+}
+
+/* Idle state text */
+.idle-text{color:var(--text-muted);font-size:.85rem;text-align:center;padding:30px 0}
+
+/* Workload indicator */
+.workload-bar{width:60px;height:4px;background:var(--bg-primary);border:1px solid var(--border-light);border-radius:2px;display:inline-block;vertical-align:middle;margin-left:6px}
+.workload-fill{height:100%;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ════ LEFT PANEL ════ -->
+  <div class="left-panel">
+
+    <div class="brand">
+      <h1>TriageGemma</h1>
+      <div class="subtitle">SmartDispatch AI Pipeline</div>
+      <span class="badge">TEAM ETERNITY</span>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;padding:10px 20px;background:rgba(255,255,255,.1);margin:12px -20px -16px">
+        <a href="/call" style="display:inline-block;padding:6px 14px;background:rgba(255,255,255,.95);color:#1565C0;border-radius:6px;font-size:.78rem;font-weight:700;text-decoration:none;transition:all .15s;box-shadow:0 2px 6px rgba(0,0,0,.15)">112 Voice Call</a>
+        <a href="/field" style="display:inline-block;padding:6px 14px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.25);border-radius:6px;font-size:.78rem;font-weight:600;text-decoration:none;transition:all .15s">Field Assessment</a>
+        <a href="/consultant" style="display:inline-block;padding:6px 14px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.25);border-radius:6px;font-size:.78rem;font-weight:600;text-decoration:none;transition:all .15s">Consultant</a>
+        <a href="/disaster" style="display:inline-block;padding:6px 14px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.25);border-radius:6px;font-size:.78rem;font-weight:600;text-decoration:none;transition:all .15s">Disaster Mode</a>
+        <a href="/command" style="display:inline-block;padding:6px 14px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.25);border-radius:6px;font-size:.78rem;font-weight:600;text-decoration:none;transition:all .15s">Command Center</a>
+        <a href="/teams" style="display:inline-block;padding:6px 14px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.25);border-radius:6px;font-size:.78rem;font-weight:600;text-decoration:none;transition:all .15s">Teams Monitor</a>
+      </div>
+    </div>
+
+    <div class="preset-section">
+      <h3>Preset Scenarios</h3>
+      <div class="preset-grid" id="preset-grid"></div>
+    </div>
+
+    <div class="preset-section" id="sim-section">
+      <h3>Demo Simulation</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button id="sim-run-btn" onclick="runSimulation()" style="
+          width:100%;padding:10px;background:#7B1FA2;color:#fff;border:none;
+          border-radius:8px;font-size:.85rem;font-weight:700;cursor:pointer;
+          transition:all .15s;letter-spacing:.3px;
+        ">Run All 20 Demo Scenarios</button>
+        <div id="sim-progress" style="display:none;font-size:.78rem;color:var(--text-muted);text-align:center;padding:4px 0"></div>
+        <div id="sim-summary" style="display:none"></div>
+        <button onclick="resetSimulation()" style="
+          width:100%;padding:7px;background:transparent;color:var(--text-muted);
+          border:1px solid var(--border);border-radius:6px;font-size:.72rem;
+          cursor:pointer;transition:all .15s;
+        ">Reset All Data</button>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Patient Input</h3>
+      <div class="form-group">
+        <label>Chief Complaint</label>
+        <textarea id="f-complaint" placeholder="Describe symptoms..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="number" id="f-age" value="65" min="0" max="120">
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <select id="f-gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>District</label>
+        <select id="f-district"></select>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>BP (mmHg)</label>
+          <input type="text" id="f-bp" value="120/80">
+        </div>
+        <div class="form-group">
+          <label>HR (bpm)</label>
+          <input type="number" id="f-hr" value="80" min="0" max="300">
+        </div>
+        <div class="form-group">
+          <label>SpO2 (%)</label>
+          <input type="number" id="f-spo2" value="98" min="0" max="100">
+        </div>
+      </div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label>Glucose</label>
+          <input type="number" id="f-glucose" value="100" min="0" max="1000">
+        </div>
+        <div class="form-group">
+          <label>Temp (&deg;C)</label>
+          <input type="number" id="f-temp" value="36.6" min="30" max="45" step="0.1">
+        </div>
+        <div class="form-group">
+          <label>RR (/min)</label>
+          <input type="number" id="f-rr" value="16" min="0" max="60">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Consciousness</label>
+        <select id="f-consciousness">
+          <option>Alert</option>
+          <option>Verbal Response</option>
+          <option>Pain Response</option>
+          <option>Unresponsive</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Additional Info</label>
+        <input type="text" id="f-additional" placeholder="History, allergies...">
+      </div>
+      <input type="hidden" id="f-preset-id" value="">
+      <button class="run-btn" id="run-btn" onclick="runPipeline()">Run Pipeline</button>
+    </div>
+
+    <div class="status-footer" id="status-footer">
+      <span><span class="dot"></span>Connecting...</span>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- ════ RIGHT PANEL ════ -->
+  <div class="right-panel">
+    <div id="team-status-bar" style="display:flex;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);font-size:.82rem;box-shadow:0 2px 8px rgba(0,0,0,.08)">
+      <div>
+        <span style="color:var(--green);font-weight:700" id="tsb-available">-</span><span style="color:var(--text-muted)"> / </span><span id="tsb-total" style="color:var(--text-muted)">-</span><span style="color:var(--text-muted)"> available</span>
+        <span style="margin:0 8px;color:var(--border)">|</span>
+        <span style="color:var(--accent);font-weight:700" id="tsb-dispatched">-</span><span style="color:var(--text-muted)"> dispatched</span>
+        <span style="margin:0 8px;color:var(--border)">|</span>
+        <span style="color:#FF9800;font-weight:700" id="tsb-onscene">-</span><span style="color:var(--text-muted)"> on scene</span>
+      </div>
+      <a href="/teams" style="font-size:.72rem;color:var(--accent);text-decoration:none;font-weight:600">Teams Monitor &rarr;</a>
+    </div>
+    <div class="agent-card idle" id="card-triage">
+      <div class="card-header">
+        <div class="card-icon" style="background:var(--red)">T</div>
+        <div><div class="card-title">TriageAgent</div><div class="card-label">MedGemma 27B IT</div></div>
+      </div>
+      <div class="idle-text" id="triage-body"><div style="text-align:center;padding:28px 16px"><div style="width:48px;height:48px;border-radius:50%;background:var(--bg-primary);border:2px dashed var(--border);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:1.2rem">&#9203;</div><div style="color:var(--text-muted);font-size:.82rem">Waiting for patient data...</div></div></div>
+    </div>
+    <div class="agent-card idle" id="card-fraud">
+      <div class="card-header">
+        <div class="card-icon" style="background:#7B1FA2">F</div>
+        <div><div class="card-title">FraudFilter</div><div class="card-label">Pattern Analysis</div></div>
+      </div>
+      <div class="idle-text" id="fraud-body"><div style="text-align:center;padding:28px 16px"><div style="width:48px;height:48px;border-radius:50%;background:var(--bg-primary);border:2px dashed var(--border);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:1.2rem">&#9203;</div><div style="color:var(--text-muted);font-size:.82rem">Waiting for patient data...</div></div></div>
+    </div>
+    <div class="agent-card idle" id="card-hospital">
+      <div class="card-header">
+        <div class="card-icon" style="background:#1E88E5">H</div>
+        <div><div class="card-title">HospitalRouter</div><div class="card-label">263 Hospitals + Portal112</div></div>
+      </div>
+      <div class="idle-text" id="hospital-body"><div style="text-align:center;padding:28px 16px"><div style="width:48px;height:48px;border-radius:50%;background:var(--bg-primary);border:2px dashed var(--border);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:1.2rem">&#9203;</div><div style="color:var(--text-muted);font-size:.82rem">Waiting for patient data...</div></div></div>
+    </div>
+    <div class="agent-card idle" id="card-resource">
+      <div class="card-header">
+        <div class="card-icon" style="background:#FF9800">R</div>
+        <div><div class="card-title">ResourceAgent</div><div class="card-label">347 Ambulance Teams</div></div>
+      </div>
+      <div class="idle-text" id="resource-body"><div style="text-align:center;padding:28px 16px"><div style="width:48px;height:48px;border-radius:50%;background:var(--bg-primary);border:2px dashed var(--border);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:1.2rem">&#9203;</div><div style="color:var(--text-muted);font-size:.82rem">Waiting for patient data...</div></div></div>
+    </div>
+    <div class="summary-banner" id="summary-banner" style="display:none"></div>
+  </div>
+
+</div>
+
+<script>
+/* ── Helpers ── */
+function getTriageColor(level) {
+  return {RED:'#E53935',YELLOW:'#FFC107',GREEN:'#4CAF50',BLACK:'#212121'}[level]||'#656D76';
+}
+function getTriageBg(level) {
+  return {RED:'rgba(229,57,53,.1)',YELLOW:'rgba(255,193,7,.1)',GREEN:'rgba(76,175,80,.1)',BLACK:'rgba(33,33,33,.1)'}[level]||'rgba(101,109,118,.1)';
+}
+function getTriageBorder(level) {
+  return {RED:'rgba(229,57,53,.3)',YELLOW:'rgba(255,193,7,.3)',GREEN:'rgba(76,175,80,.3)',BLACK:'rgba(33,33,33,.3)'}[level]||'rgba(101,109,118,.3)';
+}
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+function esc(s) { const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+/* ── Load presets ── */
+async function loadPresets() {
+  try {
+    const res = await fetch('/api/presets');
+    const presets = await res.json();
+    const grid = document.getElementById('preset-grid');
+    grid.innerHTML = '';
+    presets.forEach(p => {
+      const btn = document.createElement('div');
+      btn.className = 'preset-btn';
+      btn.innerHTML = `
+        <div class="p-title">${esc(p.title)}</div>
+        <div class="p-sub">${esc(p.subtitle)}</div>
+        <span class="p-badge" style="background:${getTriageColor(p.triage_preview)};${p.triage_preview==='YELLOW'?'color:#1a1a1a':''}">${p.triage_preview}</span>
+      `;
+      btn.onclick = () => selectPreset(p);
+      grid.appendChild(btn);
+    });
+  } catch(e) { console.error('Failed to load presets', e); }
+}
+
+/* ── Load districts ── */
+async function loadDistricts() {
+  try {
+    const res = await fetch('/api/districts');
+    const districts = await res.json();
+    const sel = document.getElementById('f-district');
+    sel.innerHTML = '';
+    districts.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d; opt.textContent = d;
+      sel.appendChild(opt);
+    });
+  } catch(e) { console.error('Failed to load districts', e); }
+}
+
+/* ── Load status footer ── */
+async function loadStatus() {
+  try {
+    const res = await fetch('/api/status');
+    const s = await res.json();
+    const footer = document.getElementById('status-footer');
+    if (s.loaded) {
+      const blockedCount = s.blocked_hospitals ? s.blocked_hospitals.length : 0;
+      footer.innerHTML = `
+        <span><span class="dot"></span>Portal112 Live &mdash; ${s.notifications} alerts</span>
+        <span class="${blockedCount>0?'warn':''}">${blockedCount>0?blockedCount+' blocked':'All clear'}</span>
+      `;
+    } else {
+      footer.innerHTML = '<span><span class="dot" style="background:var(--yellow)"></span>Status unavailable</span><span></span>';
+    }
+  } catch(e) {
+    document.getElementById('status-footer').innerHTML = '<span><span class="dot" style="background:var(--red)"></span>Offline</span><span></span>';
+  }
+}
+
+/* ── Select preset ── */
+function selectPreset(p) {
+  document.getElementById('f-age').value = p.age;
+  document.getElementById('f-gender').value = p.gender;
+  document.getElementById('f-complaint').value = p.complaint;
+  document.getElementById('f-district').value = p.district;
+  document.getElementById('f-bp').value = p.bp;
+  document.getElementById('f-hr').value = p.hr;
+  document.getElementById('f-spo2').value = p.spo2;
+  document.getElementById('f-glucose').value = p.glucose;
+  document.getElementById('f-temp').value = p.temp;
+  document.getElementById('f-rr').value = p.rr;
+  document.getElementById('f-consciousness').value = p.consciousness;
+  document.getElementById('f-additional').value = p.additional || '';
+  document.getElementById('f-preset-id').value = p.id;
+  runPipeline();
+}
+
+/* ── Run pipeline ── */
+async function runPipeline() {
+  const btn = document.getElementById('run-btn');
+  btn.disabled = true;
+  btn.textContent = 'Processing...';
+
+  const body = {
+    preset_id: document.getElementById('f-preset-id').value || null,
+    age: parseInt(document.getElementById('f-age').value),
+    gender: document.getElementById('f-gender').value,
+    complaint: document.getElementById('f-complaint').value,
+    district: document.getElementById('f-district').value,
+    bp: document.getElementById('f-bp').value,
+    hr: parseInt(document.getElementById('f-hr').value),
+    spo2: parseInt(document.getElementById('f-spo2').value),
+    glucose: parseInt(document.getElementById('f-glucose').value),
+    temp: parseFloat(document.getElementById('f-temp').value),
+    rr: parseInt(document.getElementById('f-rr').value),
+    consciousness: document.getElementById('f-consciousness').value,
+    additional: document.getElementById('f-additional').value,
+  };
+
+  // Reset all cards to processing state
+  const cards = ['card-triage','card-fraud','card-hospital','card-resource'];
+  cards.forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('visible','idle');
+    el.classList.add('shimmer');
+  });
+  document.getElementById('triage-body').innerHTML = '<div style="color:var(--text-muted);font-size:.85rem;padding:12px 0">Analyzing patient data...</div>';
+  document.getElementById('fraud-body').innerHTML = '<div style="color:var(--text-muted);font-size:.85rem;padding:12px 0">Checking fraud patterns...</div>';
+  document.getElementById('hospital-body').innerHTML = '<div style="color:var(--text-muted);font-size:.85rem;padding:12px 0">Routing to hospitals...</div>';
+  document.getElementById('resource-body').innerHTML = '<div style="color:var(--text-muted);font-size:.85rem;padding:12px 0">Assigning ambulance team...</div>';
+  const banner = document.getElementById('summary-banner');
+  banner.classList.remove('visible');
+  banner.style.display = 'none';
+
+  // Clear preset_id after use so next custom input doesn't reuse it
+  document.getElementById('f-preset-id').value = '';
+
+  try {
+    const res = await fetch('/api/dispatch', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+
+    // Sequential reveal with stagger
+    await delay(300);
+    renderTriageCard(data.triage);
+    document.getElementById('card-triage').classList.remove('shimmer');
+    document.getElementById('card-triage').classList.add('visible');
+
+    await delay(400);
+    renderFraudCard(data.fraud);
+    document.getElementById('card-fraud').classList.remove('shimmer');
+    document.getElementById('card-fraud').classList.add('visible');
+
+    await delay(400);
+    renderHospitalCard(data.hospital);
+    document.getElementById('card-hospital').classList.remove('shimmer');
+    document.getElementById('card-hospital').classList.add('visible');
+
+    await delay(400);
+    renderResourceCard(data.resource);
+    document.getElementById('card-resource').classList.remove('shimmer');
+    document.getElementById('card-resource').classList.add('visible');
+
+    await delay(300);
+    renderSummary(data);
+
+  } catch(e) {
+    console.error('Pipeline error', e);
+    cards.forEach(id => {
+      document.getElementById(id).classList.remove('shimmer');
+      document.getElementById(id).classList.add('visible');
+    });
+    document.getElementById('triage-body').innerHTML = '<div style="color:var(--red)">Pipeline error. Check console.</div>';
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Run Pipeline';
+}
+
+/* ── Render: Triage ── */
+function renderTriageCard(t) {
+  const urgencyPct = (t.urgency_score / 10) * 100;
+  const barColor = t.urgency_score >= 8 ? 'var(--red)' : t.urgency_score >= 5 ? 'var(--yellow)' : 'var(--green)';
+  const modelLabel = t.model && t.model.includes('medgemma') ? 'MedGemma 4B' : (t.model === 'precomputed' ? 'Precomputed' : 'Rule-based');
+  const modelBg = t.model && t.model.includes('gemma') ? 'rgba(30,136,229,.1)' : 'rgba(101,109,118,.1)';
+  const modelColor = t.model && t.model.includes('gemma') ? 'var(--accent)' : 'var(--text-muted)';
+  document.getElementById('triage-body').innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <span class="triage-pill ${t.triage_level}">${t.triage_level}</span>
+      <span style="font-size:.85rem;color:var(--text-muted)">${esc(t.icd10_code)} &mdash; ${esc(t.icd10_name)}</span>
+      <span style="font-size:.65rem;padding:2px 8px;border-radius:4px;background:${modelBg};color:${modelColor};font-weight:600;letter-spacing:.3px">${modelLabel}</span>
+    </div>
+    <div class="urgency-bar-wrap">
+      <span style="font-size:.75rem;color:var(--text-muted)">Urgency</span>
+      <div class="urgency-bar"><div class="urgency-bar-fill" style="width:${urgencyPct}%;background:${barColor}"></div></div>
+      <span class="urgency-val" style="color:${barColor}">${t.urgency_score}</span>
+      <span style="font-size:.75rem;color:var(--text-muted)">/ 10</span>
+    </div>
+    <div class="detail-text">${esc(t.clinical_reasoning)}</div>
+    <div style="margin-top:8px;font-size:.8rem;color:var(--accent)"><strong>Action:</strong> ${esc(t.recommended_action)}</div>
+  `;
+}
+
+/* ── Render: Fraud ── */
+function renderFraudCard(f) {
+  const flagsHtml = f.flags.length > 0
+    ? f.flags.map(fl => `<div class="flag-item">${esc(fl)}</div>`).join('')
+    : '<div style="font-size:.8rem;color:var(--green)">No fraud indicators detected.</div>';
+  document.getElementById('fraud-body').innerHTML = `
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <div class="metric">
+        <div class="m-val" style="font-size:1.8rem">${f.legitimacy_score.toFixed(0)}%</div>
+        <div class="m-label">Legitimacy</div>
+      </div>
+      <span class="risk-badge ${f.risk_level}">${f.risk_level} RISK</span>
+    </div>
+    <div style="margin-top:10px">${flagsHtml}</div>
+  `;
+}
+
+/* ── Render: Hospital ── */
+function renderHospitalCard(h) {
+  if (!h.recommendations || h.recommendations.length === 0) {
+    document.getElementById('hospital-body').innerHTML = '<div style="color:var(--yellow)">No hospital data available</div>';
+    return;
+  }
+  const p = h.recommendations[0];
+  const warningsHtml = (p.status_warnings||[]).map(w => `<div class="status-warn">${esc(w.substring(0,70))}</div>`).join('');
+  const altsHtml = h.recommendations.slice(1,3).map(a => {
+    const warn = (a.status_warnings||[]).length > 0 ? ' <span style="color:var(--yellow)">&#9888;</span>' : '';
+    return `<div class="alt-item">
+      <span class="alt-name">${esc(a.name.substring(0,40))}${warn}</span>
+      <span class="alt-meta">${a.distance_km} km &middot; ${a.eta_min.toFixed(0)} min &middot; ${a.match_score.toFixed(0)}pts</span>
+    </div>`;
+  }).join('');
+  document.getElementById('hospital-body').innerHTML = `
+    <div class="rec-entry" style="border-bottom:none;padding:0">
+      <div>
+        <div class="re-name">${esc(p.name)}</div>
+        <div class="re-meta">${esc(p.reasoning.substring(0,100))}</div>
+        ${warningsHtml}
+      </div>
+      <div class="re-score">${p.match_score.toFixed(0)} pts</div>
+    </div>
+    <div class="metric-row" style="margin-top:10px">
+      <div class="metric"><div class="m-val">${p.distance_km}</div><div class="m-label">km</div></div>
+      <div class="metric"><div class="m-val">${p.eta_min.toFixed(0)}</div><div class="m-label">min ETA</div></div>
+    </div>
+    ${altsHtml ? '<div class="alt-list" style="margin-top:8px"><div style="font-size:.72rem;color:var(--text-muted);margin-bottom:4px">Alternatives</div>'+altsHtml+'</div>' : ''}
+  `;
+}
+
+/* ── Render: Resource ── */
+function renderResourceCard(r) {
+  if (!r.recommendations || r.recommendations.length === 0) {
+    document.getElementById('resource-body').innerHTML = '<div style="color:var(--yellow)">No team data available</div>';
+    return;
+  }
+  const p = r.recommendations[0];
+  const wlColor = p.workload_score < 30 ? 'var(--green)' : p.workload_score < 60 ? 'var(--yellow)' : 'var(--red)';
+  const altsHtml = r.recommendations.slice(1,3).map(a =>
+    `<div class="alt-item">
+      <span class="alt-name">${esc(a.team_id)} <span class="cap-badge ${a.capability}">${a.capability}</span></span>
+      <span class="alt-meta">${a.eta_min.toFixed(1)} min &middot; ${a.match_score.toFixed(0)}pts</span>
+    </div>`
+  ).join('');
+  document.getElementById('resource-body').innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <span style="font-size:1.1rem;font-weight:700">${esc(p.team_id)}</span>
+      <span class="cap-badge ${p.capability}">${p.capability}</span>
+    </div>
+    <div style="font-size:.8rem;color:var(--text-muted);margin-top:4px">${esc(p.station_name)}</div>
+    <div class="metric-row" style="margin-top:10px">
+      <div class="metric"><div class="m-val">${p.eta_min.toFixed(1)}</div><div class="m-label">min ETA</div></div>
+      <div class="metric"><div class="m-val">${p.match_score.toFixed(0)}</div><div class="m-label">Score</div></div>
+      <div class="metric">
+        <div class="m-val">${p.workload_score.toFixed(0)}%</div>
+        <div class="m-label">Workload <span class="workload-bar"><span class="workload-fill" style="width:${p.workload_score}%;background:${wlColor}"></span></span></div>
+      </div>
+    </div>
+    ${altsHtml ? '<div class="alt-list" style="margin-top:8px"><div style="font-size:.72rem;color:var(--text-muted);margin-bottom:4px">Backup Teams</div>'+altsHtml+'</div>' : ''}
+  `;
+}
+
+/* ── Render: Summary Banner ── */
+function renderSummary(data) {
+  const t = data.triage;
+  const h = data.hospital;
+  const r = data.resource;
+  const color = getTriageColor(t.triage_level);
+  const hospName = h.recommendations.length > 0 ? h.recommendations[0].name : 'N/A';
+  const hospEta = h.recommendations.length > 0 ? h.recommendations[0].eta_min.toFixed(0) : '?';
+  const teamId = r.recommendations.length > 0 ? r.recommendations[0].team_id : 'N/A';
+  const teamEta = r.recommendations.length > 0 ? r.recommendations[0].eta_min.toFixed(1) : '?';
+  const teamCap = r.recommendations.length > 0 ? r.recommendations[0].capability : '';
+
+  const banner = document.getElementById('summary-banner');
+  banner.style.display = 'block';
+  banner.style.background = getTriageBg(t.triage_level);
+  banner.style.borderColor = getTriageBorder(t.triage_level);
+  banner.innerHTML = `
+    <div class="sb-row">
+      <div class="sb-item"><div class="sb-val"><span class="triage-pill ${t.triage_level}" style="font-size:.85rem;padding:4px 12px">${t.triage_level}</span></div><div class="sb-label">Triage</div></div>
+      <div class="sb-item"><div class="sb-val">${esc(t.icd10_code)}</div><div class="sb-label">${esc(t.icd10_name.substring(0,35))}</div></div>
+      <div class="sb-item"><div class="sb-val">${esc(hospName.substring(0,30))}</div><div class="sb-label">Hospital (${hospEta} min)</div></div>
+      <div class="sb-item"><div class="sb-val">${esc(teamId)} ${teamCap}</div><div class="sb-label">Team (ETA ${teamEta} min)</div></div>
+      <div class="sb-item"><div class="sb-val">${data.pipeline_time_sec.toFixed(2)}s</div><div class="sb-label">Pipeline</div></div>
+    </div>
+  `;
+  requestAnimationFrame(() => banner.classList.add('visible'));
+}
+
+/* ── Simulation ── */
+async function runSimulation() {
+  const btn = document.getElementById('sim-run-btn');
+  const progress = document.getElementById('sim-progress');
+  const summary = document.getElementById('sim-summary');
+
+  btn.disabled = true;
+  btn.style.opacity = '.5';
+  btn.textContent = 'Running...';
+  progress.style.display = 'block';
+  progress.textContent = 'Processing 20 scenarios through the pipeline...';
+  summary.style.display = 'none';
+
+  try {
+    const res = await fetch('/api/simulation/normal/run', {method:'POST'});
+    const data = await res.json();
+    const s = data.summary;
+
+    progress.style.display = 'none';
+    summary.style.display = 'block';
+    summary.innerHTML = `
+      <div style="background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:4px">
+        <div style="font-size:.78rem;font-weight:700;color:#7B1FA2;margin-bottom:8px">
+          ${data.total} Scenarios Completed
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.75rem">
+          <div><span style="color:var(--red);font-weight:700">${s.RED}</span> RED</div>
+          <div><span style="color:var(--yellow);font-weight:700">${s.YELLOW}</span> YELLOW</div>
+          <div><span style="color:var(--green);font-weight:700">${s.GREEN}</span> GREEN</div>
+          <div><span style="color:var(--black-triage);font-weight:700">${s.BLACK}</span> BLACK</div>
+        </div>
+        <div style="border-top:1px solid var(--border);margin-top:8px;padding-top:8px;font-size:.72rem;color:var(--text-muted)">
+          <div>Consultant queue: <span style="color:#7B1FA2;font-weight:600">${s.consultant_queue}</span></div>
+          <div>Address queue: <span style="color:var(--orange);font-weight:600">${s.address_queue}</span></div>
+          <div>Duplicate queue: <span style="color:var(--yellow);font-weight:600">${s.duplicate_queue}</span></div>
+          <div>Multi-patient: <span style="color:var(--accent);font-weight:600">${s.multi_patient}</span></div>
+          <div>Fraud flagged: <span style="color:var(--red);font-weight:600">${s.fraud_flagged}</span></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <a href="/consultant" style="font-size:.7rem;color:#7B1FA2;text-decoration:none;padding:3px 8px;border:1px solid rgba(123,31,162,.3);border-radius:4px">View Consultant Queue &rarr;</a>
+          <a href="/command" style="font-size:.7rem;color:var(--orange);text-decoration:none;padding:3px 8px;border:1px solid rgba(255,152,0,.3);border-radius:4px">View Command Center &rarr;</a>
+        </div>
+      </div>
+    `;
+  } catch(e) {
+    progress.textContent = 'Simulation failed: ' + e.message;
+    progress.style.color = 'var(--red)';
+  }
+
+  btn.disabled = false;
+  btn.style.opacity = '1';
+  btn.textContent = 'Run All 20 Demo Scenarios';
+}
+
+async function resetSimulation() {
+  if (!confirm('Reset all simulation data?\n\nThis will clear all active cases and call sessions.')) return;
+  try {
+    const res = await fetch('/api/simulation/reset', {method:'POST'});
+    const data = await res.json();
+    document.getElementById('sim-summary').style.display = 'none';
+    document.getElementById('sim-progress').style.display = 'block';
+    document.getElementById('sim-progress').textContent = 'All data reset successfully.';
+    document.getElementById('sim-progress').style.color = 'var(--green)';
+    setTimeout(() => {
+      document.getElementById('sim-progress').style.display = 'none';
+      document.getElementById('sim-progress').style.color = 'var(--text-muted)';
+    }, 3000);
+  } catch(e) { alert('Reset failed: ' + e.message); }
+}
+
+/* ── Team status polling ── */
+async function pollTeamStatus() {
+  try {
+    const res = await fetch('/api/teams/summary');
+    const s = await res.json();
+    document.getElementById('tsb-total').textContent = s.total;
+    document.getElementById('tsb-available').textContent = s.available;
+    document.getElementById('tsb-dispatched').textContent = s.dispatched;
+    document.getElementById('tsb-onscene').textContent = s.on_scene;
+  } catch(e) { /* silent */ }
+}
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', () => {
+  loadPresets();
+  loadDistricts();
+  loadStatus();
+  pollTeamStatus();
+  setInterval(pollTeamStatus, 5000);
+});
+</script>
+</body>
+</html>

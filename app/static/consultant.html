@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TriageGemma — Consultant Doctor</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+body{
+  min-height:100vh;display:flex;flex-direction:column;
+}
+
+/* Layout */
+.app-shell{display:flex;flex:1;overflow:hidden}
+.left-panel{
+  width:360px;min-width:340px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.right-panel{
+  flex:1;display:flex;flex-direction:column;overflow:hidden;
+}
+
+/* Header */
+.brand{width:100%;padding:20px 24px 14px;background:linear-gradient(135deg,#4A148C,#7B1FA2);box-shadow:0 4px 16px rgba(74,20,140,.2);display:flex;align-items:center;justify-content:space-between}
+.brand-left{display:flex;align-items:center;gap:12px}
+.brand h1{font-size:1.2rem;font-weight:700;color:#fff;-webkit-text-fill-color:#fff;background:none;letter-spacing:-.5px;margin:0}
+.brand .subtitle{color:rgba(255,255,255,.7);font-size:.78rem;margin-top:3px}
+.brand .badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:20px;padding:2px 10px;font-size:.65rem;font-weight:700}
+.brand-right{display:flex;align-items:center;gap:12px}
+.brand .back-link{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:6px;font-size:.78rem;font-weight:600;text-decoration:none;color:rgba(255,255,255,.9)}
+.brand .back-link:hover{background:rgba(255,255,255,.25)}
+
+/* Queue */
+.queue-header{
+  padding:12px 16px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.queue-header span:first-child{
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;color:var(--text-secondary);
+  font-weight:700;padding-bottom:6px;border-bottom:2px solid var(--purple);display:inline-block;
+}
+.queue-count{
+  background:var(--red);color:#fff;font-size:.68rem;
+  padding:2px 8px;border-radius:10px;font-weight:700;
+}
+.queue-list{flex:1;overflow-y:auto;padding:8px}
+.queue-item{
+  background:var(--bg-card);border:1.5px solid var(--border);border-radius:8px;
+  padding:12px;margin-bottom:6px;cursor:pointer;box-shadow:var(--shadow-sm);transition:all var(--transition);
+}
+.queue-item:hover{border-color:var(--accent);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.queue-item.active{border-color:var(--purple);background:rgba(123,31,162,.06)}
+.queue-item .qi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.queue-item .qi-id{font-family:'Courier New',monospace;font-size:.78rem;font-weight:600;color:var(--accent)}
+.queue-item .qi-time{font-size:.68rem;color:var(--text-muted)}
+.queue-item .qi-patient{font-size:.82rem;font-weight:500}
+.queue-item .qi-complaint{font-size:.75rem;color:var(--text-muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue-item .qi-badges{display:flex;gap:6px;margin-top:6px}
+.fraud-pill{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:.65rem;font-weight:700;letter-spacing:.3px;
+  background:rgba(255,193,7,.15);color:var(--yellow);
+}
+.queue-empty{
+  padding:24px;text-align:center;color:var(--text-muted);font-size:.85rem;
+  background:var(--bg-input);border-radius:8px;border:1px dashed var(--border);
+}
+
+/* Right panel sections */
+.case-detail{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.detail-header{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.detail-header .dh-id{font-family:'Courier New',monospace;font-size:1.1rem;font-weight:700;color:var(--accent)}
+.detail-header .dh-status{font-size:.75rem;padding:4px 10px;border-radius:6px;font-weight:600}
+
+/* Info cards */
+.info-strip{
+  padding:12px 20px;border-bottom:1px solid var(--border);
+  display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;
+  background:var(--bg-card);
+}
+.info-item{display:flex;flex-direction:column}
+.info-item .il{font-size:.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.info-item .iv{font-weight:600;margin-top:1px}
+
+/* Conversation */
+.conv-wrap{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.conv-msg{max-width:80%;padding:8px 12px;border-radius:10px;font-size:.84rem;line-height:1.5}
+.conv-msg.caller{align-self:flex-end;background:var(--bg-input);border:1px solid var(--border);border-bottom-right-radius:3px}
+.conv-msg.dispatcher{align-self:flex-start;background:linear-gradient(135deg,#E3F2FD,#BBDEFB);border:1px solid rgba(30,136,229,.1);border-bottom-left-radius:3px}
+.conv-msg.consultant{align-self:flex-start;background:linear-gradient(135deg,rgba(123,31,162,.08),rgba(123,31,162,.15));border:1.5px solid rgba(123,31,162,.2);border-bottom-left-radius:3px}
+.conv-msg .cm-label{font-size:.65rem;font-weight:600;letter-spacing:.5px;margin-bottom:3px;text-transform:uppercase}
+.conv-msg.caller .cm-label{color:var(--text-muted)}
+.conv-msg.dispatcher .cm-label{color:var(--accent)}
+.conv-msg.consultant .cm-label{color:var(--purple)}
+
+/* Consultant actions */
+.action-bar{
+  padding:12px 20px;border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px;background:var(--bg-card);
+}
+.action-row{display:flex;gap:8px;align-items:center}
+.action-input{
+  flex:1;background:var(--bg-input);border:1px solid var(--border);
+  border-radius:8px;padding:9px 14px;color:var(--text);font-size:.85rem;
+  outline:none;
+}
+.action-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(123,31,162,.1)}
+.action-input:disabled{opacity:.4}
+.btn{
+  padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:600;
+  cursor:pointer;border:none;transition:all .15s;white-space:nowrap;
+}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-purple{background:linear-gradient(135deg,var(--purple),#6A1B9A);color:#fff;box-shadow:0 2px 6px rgba(123,31,162,.25)}
+.btn-purple:hover{background:#6A1B9A}
+.btn-green{background:linear-gradient(135deg,var(--green),#388E3C);color:#fff;box-shadow:0 2px 6px rgba(67,160,71,.25)}
+.btn-green:hover{background:#388E3C}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#D32F2F}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--bg-input)}
+
+/* Stats bar */
+.stats-bar{
+  display:flex;gap:16px;padding:10px 24px;
+  background:var(--bg-card);border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.stat-card{
+  display:flex;flex-direction:column;align-items:center;
+  padding:10px 24px;border-radius:var(--radius);background:var(--bg-input);
+  box-shadow:var(--shadow-card);border:1px solid var(--border-light);min-width:140px;
+}
+.stat-card .sc-val{font-size:1.4rem;font-weight:700}
+.stat-card .sc-label{font-size:.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.stat-card.red{border-top:3px solid var(--red)}
+.stat-card.red .sc-val{color:var(--red)}
+.stat-card.purple{border-top:3px solid var(--purple)}
+.stat-card.purple .sc-val{color:var(--purple)}
+.stat-card.green{border-top:3px solid var(--green)}
+.stat-card.green .sc-val{color:var(--green)}
+
+/* Empty state */
+.empty-state{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--text-muted);background:var(--bg-input);
+}
+.empty-state .es-inner{
+  padding:32px 40px;text-align:center;background:var(--bg-card);border-radius:12px;
+  border:1px solid var(--border-light);box-shadow:var(--shadow-card);min-height:200px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.empty-state .es-icon{font-size:4rem;margin-bottom:12px;opacity:.4}
+.empty-state .es-text{font-size:.9rem}
+
+/* Status banner */
+.status-banner{
+  padding:10px 20px;text-align:center;font-size:.82rem;font-weight:600;
+}
+.status-banner.takeover{background:rgba(123,31,162,.12);color:var(--purple);border-bottom:1px solid rgba(123,31,162,.3)}
+.status-banner.dispatched{background:rgba(76,175,80,.12);color:var(--green);border-bottom:1px solid rgba(76,175,80,.3)}
+.status-banner.closed{background:rgba(101,109,118,.12);color:var(--text-muted);border-bottom:1px solid var(--border)}
+
+/* Responsive */
+@media(max-width:768px){
+  .app-shell{flex-direction:column}
+  .left-panel{width:100%;min-width:0;max-height:40vh;border-right:none;border-bottom:1px solid var(--border)}
+}
+</style>
+</head>
+<body>
+<!-- Brand Header -->
+<div class="brand">
+  <div class="brand-left">
+    <div>
+      <h1>Consultant Doctor</h1>
+      <div class="subtitle">TriageGemma — Live Call Review</div>
+    </div>
+  </div>
+  <div class="brand-right">
+    <span class="badge">CONSULTANT</span>
+    <a href="/" class="back-link">&larr; Back to Dashboard</a>
+  </div>
+</div>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stat-card red">
+    <span class="sc-val" id="stat-pending">0</span>
+    <span class="sc-label">Pending Cases</span>
+  </div>
+  <div class="stat-card purple">
+    <span class="sc-val" id="stat-connected">0</span>
+    <span class="sc-label">Connected</span>
+  </div>
+  <div class="stat-card green">
+    <span class="sc-val" id="stat-resolved">0</span>
+    <span class="sc-label">Resolved</span>
+  </div>
+</div>
+
+<div class="app-shell">
+
+  <!-- LEFT PANEL: Queue -->
+  <div class="left-panel">
+    <div class="queue-header">
+      <span>Redirected Cases</span>
+      <span class="queue-count" id="queue-count">0</span>
+    </div>
+    <div class="queue-list" id="queue-list">
+      <div class="queue-empty">No cases in queue</div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL: Case Detail -->
+  <div class="right-panel">
+    <div class="empty-state" id="empty-state">
+      <div class="es-inner">
+        <div class="es-icon">&#128101;</div>
+        <div class="es-text">Select a case from the queue to review</div>
+      </div>
+    </div>
+
+    <div class="case-detail" id="case-detail" style="display:none">
+      <div class="detail-header">
+        <span class="dh-id" id="dh-case-id"></span>
+        <span class="dh-status" id="dh-status"></span>
+      </div>
+
+      <div id="status-banner-wrap"></div>
+
+      <div class="info-strip" id="info-strip"></div>
+
+      <div class="conv-wrap" id="conv-wrap"></div>
+
+      <div class="action-bar" id="action-bar">
+        <div class="action-row">
+          <input class="action-input" id="msg-input" type="text" placeholder="Type message to caller..." autocomplete="off">
+          <button class="btn btn-purple" id="send-msg-btn" onclick="sendMessage()">Send</button>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-purple" id="takeover-btn" onclick="takeover()">Take Over Call</button>
+          <button class="btn btn-green" id="dispatch-btn" onclick="dispatchAmbulance()">Dispatch Ambulance</button>
+          <button class="btn btn-outline" id="close-btn" onclick="closeCase()">Close Case</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ── State ── */
+let activeCaseId = null;
+let activeCallSessionId = null;
+let pollInterval = null;
+let caseStatus = null;
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+/* ── Load Queue ── */
+async function loadQueue() {
+  try {
+    const res = await fetch('/api/consultant/queue');
+    const queue = await res.json();
+    const list = document.getElementById('queue-list');
+    document.getElementById('queue-count').textContent = queue.length;
+
+    // Update stat counters
+    let pending = 0, connected = 0, resolved = 0;
+    queue.forEach(c => {
+      if (c.status === 'dispatched' || c.status === 'closed_by_consultant') resolved++;
+      else if (c.consultant_connected) connected++;
+      else pending++;
+    });
+    document.getElementById('stat-pending').textContent = pending;
+    document.getElementById('stat-connected').textContent = connected;
+    document.getElementById('stat-resolved').textContent = resolved;
+
+    if (queue.length === 0) {
+      list.innerHTML = '<div class="queue-empty">No cases in queue</div>';
+      return;
+    }
+
+    list.innerHTML = queue.map(c => {
+      const isActive = c.case_id === activeCaseId;
+      const time = new Date(c.created).toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
+      return `<div class="queue-item${isActive?' active':''}" onclick="selectCase('${esc(c.case_id)}', '${esc(c.call_session_id || '')}')">
+        <div class="qi-top">
+          <span class="qi-id">${esc(c.case_id)}</span>
+          <span class="qi-time">${time}</span>
+        </div>
+        <div class="qi-patient">${esc(c.patient_summary)}</div>
+        <div class="qi-complaint">${esc(c.complaint)}</div>
+        <div class="qi-badges">
+          <span class="triage-pill-sm ${c.triage_level}">${c.triage_level}</span>
+          ${c.fraud_flagged ? '<span class="fraud-pill">FRAUD FLAG</span>' : ''}
+          ${c.consultant_connected ? '<span style="font-size:.65rem;color:var(--purple)">Connected</span>' : ''}
+        </div>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    console.error('Failed to load queue', e);
+  }
+}
+
+/* ── Select Case ── */
+async function selectCase(caseId, callSessionId) {
+  activeCaseId = caseId;
+  activeCallSessionId = callSessionId;
+
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('case-detail').style.display = '';
+
+  // Connect
+  try {
+    await fetch(`/api/consultant/connect/${encodeURIComponent(caseId)}`, {method:'POST'});
+  } catch (e) {}
+
+  // Load case details
+  try {
+    const res = await fetch(`/api/consultant/case/${encodeURIComponent(caseId)}`);
+    const c = await res.json();
+    caseStatus = c.status;
+    renderCaseDetail(c);
+  } catch (e) {
+    console.error('Failed to load case', e);
+  }
+
+  // Start polling conversation
+  if (pollInterval) clearInterval(pollInterval);
+  if (callSessionId) {
+    pollInterval = setInterval(() => pollMessages(callSessionId), 3000);
+  }
+
+  // Refresh queue to show "connected"
+  loadQueue();
+}
+
+/* ── Render Case Detail ── */
+function renderCaseDetail(c) {
+  document.getElementById('dh-case-id').textContent = c.case_id;
+
+  const statusEl = document.getElementById('dh-status');
+  const statusMap = {
+    'redirected_to_consultant': {text:'Awaiting Review', bg:'rgba(255,193,7,.15)', color:'var(--yellow)'},
+    'dispatched': {text:'Dispatched', bg:'rgba(76,175,80,.15)', color:'var(--green)'},
+    'closed_by_consultant': {text:'Closed', bg:'rgba(101,109,118,.15)', color:'var(--text-muted)'},
+  };
+  const st = statusMap[c.status] || {text:c.status, bg:'var(--bg-input)', color:'var(--text-muted)'};
+  statusEl.textContent = st.text;
+  statusEl.style.background = st.bg;
+  statusEl.style.color = st.color;
+
+  // Status banners
+  const bannerWrap = document.getElementById('status-banner-wrap');
+  bannerWrap.innerHTML = '';
+  if (c.consultant_takeover) {
+    bannerWrap.innerHTML = '<div class="status-banner takeover">You have taken over this call</div>';
+  }
+  if (c.status === 'dispatched' && c.consultant_dispatch) {
+    bannerWrap.innerHTML = '<div class="status-banner dispatched">Ambulance dispatched by consultant</div>';
+  }
+  if (c.status === 'closed_by_consultant') {
+    bannerWrap.innerHTML = `<div class="status-banner closed">Case closed: ${esc(c.close_reason || '')}</div>`;
+  }
+
+  // Info strip
+  const p = c.patient;
+  const t = c.triage;
+  const f = c.fraud;
+  document.getElementById('info-strip').innerHTML = `
+    <div class="info-item"><span class="il">Patient</span><span class="iv">${p.age}y ${esc(p.gender)}</span></div>
+    <div class="info-item"><span class="il">District</span><span class="iv">${esc(p.district)}</span></div>
+    <div class="info-item"><span class="il">Triage</span><span class="iv"><span class="triage-pill-sm ${t.triage_level}">${t.triage_level}</span> ${t.urgency_score}/10</span></div>
+    <div class="info-item"><span class="il">ICD-10</span><span class="iv">${esc(t.icd10_code)}</span></div>
+    <div class="info-item"><span class="il">Fraud Risk</span><span class="iv" style="color:${f.is_flagged?'var(--yellow)':'var(--green)'}">${esc(f.risk_level)}${f.is_flagged?' — FLAGGED':''}</span></div>
+    <div class="info-item" style="flex:1"><span class="il">Complaint</span><span class="iv" style="font-weight:400;font-size:.8rem">${esc(p.complaint)}</span></div>
+  `;
+
+  // Team status info
+  const res = c.resource || {};
+  const primaryTeam = res.primary_team || '';
+  if (primaryTeam && primaryTeam !== 'PENDING_CONSULTANT') {
+    const recs = (res.recommendations || []);
+    const team = recs[0] || {};
+    const eta = res.primary_eta_min ? `${res.primary_eta_min} min` : '';
+    const station = team.station_name || '';
+    document.getElementById('info-strip').insertAdjacentHTML('beforeend', `
+      <div class="info-item"><span class="il">Team</span><span class="iv" style="color:var(--green)">${esc(primaryTeam)}</span></div>
+      ${eta ? `<div class="info-item"><span class="il">ETA</span><span class="iv">${esc(eta)}</span></div>` : ''}
+      ${station ? `<div class="info-item"><span class="il">Station</span><span class="iv">${esc(station)}</span></div>` : ''}
+    `);
+  } else if (c.status === 'redirected_to_consultant') {
+    document.getElementById('info-strip').insertAdjacentHTML('beforeend', `
+      <div class="info-item"><span class="il">Team</span><span class="iv" style="color:#FF9800">Pending consultant dispatch</span></div>
+    `);
+  }
+
+  // Conversation
+  renderConversation(c.conversation || []);
+
+  // Update action buttons based on status
+  const isDone = c.status === 'closed_by_consultant' || (c.status === 'dispatched' && c.consultant_dispatch);
+  document.getElementById('msg-input').disabled = isDone;
+  document.getElementById('send-msg-btn').disabled = isDone;
+  document.getElementById('takeover-btn').disabled = isDone || c.consultant_takeover;
+  document.getElementById('dispatch-btn').disabled = isDone;
+  document.getElementById('close-btn').disabled = isDone;
+
+  if (c.consultant_takeover) {
+    document.getElementById('takeover-btn').textContent = 'Taken Over';
+  }
+}
+
+/* ── Render Conversation ── */
+function renderConversation(messages) {
+  const wrap = document.getElementById('conv-wrap');
+  wrap.innerHTML = messages.map(m => {
+    const isConsultant = m.content.startsWith('[Consultant Doctor]:');
+    const type = isConsultant ? 'consultant' : m.role;
+    const label = isConsultant ? 'Consultant' : (m.role === 'caller' ? 'Caller' : 'AI Dispatcher');
+    const content = isConsultant ? m.content.replace('[Consultant Doctor]: ', '') : m.content;
+    return `<div class="conv-msg ${type}">
+      <div class="cm-label">${label}</div>
+      ${esc(content)}
+    </div>`;
+  }).join('');
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+/* ── Poll Messages ── */
+async function pollMessages(sessionId) {
+  if (!sessionId) return;
+  try {
+    const res = await fetch(`/api/call/${encodeURIComponent(sessionId)}/messages`);
+    if (!res.ok) return;
+    const data = await res.json();
+    renderConversation(data.messages || []);
+  } catch (e) {}
+}
+
+/* ── Send Message ── */
+async function sendMessage() {
+  const input = document.getElementById('msg-input');
+  const msg = input.value.trim();
+  if (!msg || !activeCaseId) return;
+  input.value = '';
+
+  try {
+    await fetch(`/api/consultant/message/${encodeURIComponent(activeCaseId)}`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({message: msg}),
+    });
+    // Refresh conversation
+    if (activeCallSessionId) await pollMessages(activeCallSessionId);
+  } catch (e) {
+    console.error('Failed to send message', e);
+  }
+}
+
+/* ── Takeover ── */
+async function takeover() {
+  if (!activeCaseId) return;
+  if (!confirm('Take over this call? The AI dispatcher will stop responding.')) return;
+
+  try {
+    await fetch(`/api/consultant/takeover/${encodeURIComponent(activeCaseId)}`, {method:'POST'});
+    document.getElementById('takeover-btn').textContent = 'Taken Over';
+    document.getElementById('takeover-btn').disabled = true;
+    document.getElementById('status-banner-wrap').innerHTML = '<div class="status-banner takeover">You have taken over this call</div>';
+  } catch (e) {
+    console.error('Takeover failed', e);
+  }
+}
+
+/* ── Dispatch Ambulance ── */
+async function dispatchAmbulance() {
+  if (!activeCaseId) return;
+  if (!confirm('Dispatch ambulance for this case?')) return;
+
+  try {
+    const res = await fetch(`/api/consultant/dispatch/${encodeURIComponent(activeCaseId)}`, {method:'POST'});
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      alert('Dispatch failed: ' + (err.detail || res.statusText));
+      return;
+    }
+    const result = await res.json();
+    caseStatus = 'dispatched';
+
+    // Build team info from response
+    const r = result.resource || {};
+    const recs = (r.recommendations || []);
+    const team = recs[0] || {};
+    const teamId = r.primary_team || 'N/A';
+    const eta = r.primary_eta_min ? `${r.primary_eta_min} min` : '?';
+    const station = team.station_name || '';
+    const capability = team.capability || '';
+
+    let teamInfo = `Ambulance dispatched — Team ${esc(teamId)}`;
+    if (eta !== '?') teamInfo += `, ETA ${esc(eta)}`;
+    if (station) teamInfo += `, Station: ${esc(station)}`;
+    if (capability) teamInfo += ` (${esc(capability)})`;
+
+    document.getElementById('status-banner-wrap').innerHTML = `<div class="status-banner dispatched">${teamInfo}</div>`;
+
+    // Append team info to info strip
+    const strip = document.getElementById('info-strip');
+    if (strip) {
+      const items = `
+        <div class="info-item"><span class="il">Team</span><span class="iv" style="color:var(--green)">${esc(teamId)}</span></div>
+        <div class="info-item"><span class="il">ETA</span><span class="iv">${esc(eta)}</span></div>
+        ${station ? `<div class="info-item"><span class="il">Station</span><span class="iv">${esc(station)}</span></div>` : ''}
+        ${capability ? `<div class="info-item"><span class="il">Capability</span><span class="iv">${esc(capability)}</span></div>` : ''}
+      `;
+      strip.insertAdjacentHTML('beforeend', items);
+    }
+
+    const statusEl = document.getElementById('dh-status');
+    statusEl.textContent = 'Dispatched';
+    statusEl.style.background = 'rgba(76,175,80,.15)';
+    statusEl.style.color = 'var(--green)';
+    document.getElementById('dispatch-btn').disabled = true;
+    document.getElementById('close-btn').disabled = true;
+    loadQueue();
+  } catch (e) {
+    console.error('Dispatch failed', e);
+    alert('Dispatch failed: ' + e.message);
+  }
+}
+
+/* ── Close Case ── */
+async function closeCase() {
+  if (!activeCaseId) return;
+  const reason = prompt('Close reason (optional):', 'No ambulance needed per consultant assessment');
+  if (reason === null) return;
+
+  try {
+    await fetch(`/api/consultant/close/${encodeURIComponent(activeCaseId)}`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({reason}),
+    });
+    caseStatus = 'closed_by_consultant';
+    document.getElementById('status-banner-wrap').innerHTML = `<div class="status-banner closed">Case closed: ${esc(reason)}</div>`;
+    const statusEl = document.getElementById('dh-status');
+    statusEl.textContent = 'Closed';
+    statusEl.style.background = 'rgba(101,109,118,.15)';
+    statusEl.style.color = 'var(--text-muted)';
+    document.getElementById('msg-input').disabled = true;
+    document.getElementById('send-msg-btn').disabled = true;
+    document.getElementById('dispatch-btn').disabled = true;
+    document.getElementById('close-btn').disabled = true;
+    if (pollInterval) clearInterval(pollInterval);
+    loadQueue();
+  } catch (e) {
+    console.error('Close failed', e);
+  }
+}
+
+/* ── Key Events ── */
+document.getElementById('msg-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendMessage();
+});
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', () => {
+  loadQueue();
+  // Auto-refresh queue every 5 seconds
+  setInterval(loadQueue, 5000);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,3404 @@
+[
+  {
+    "name": "KARTAL DR. LÜTFİ KIRDAR ŞEHİR HASTANESİ BÜYÜKADA EKHİZMET BİNASI",
+    "short_name": "KARTAL DR. LÜTFİ KIRDAR ŞEHİR HASTANESİ BÜYÜKADA E",
+    "lat": 40.870234,
+    "lon": 29.128056,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "YEDİKULE GÖĞÜS HASTALIKLARI VE GÖĞÜS CERRAHİSİ EĞİTİM VE RAŞTIRMA HASTANESİ DR. İSMAİL NİYAZİ KURTULMUŞ HASTANESİ EK HİZMET BİNASI",
+    "short_name": "YEDİKULE GÖĞÜS HASTALIKLARI VE GÖĞÜS CERRAHİSİ EĞİ",
+    "lat": 41.155395,
+    "lon": 28.619511,
+    "level": 1,
+    "specializations": [
+      "respiratory",
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI ARNAVUTKÖY DEVLET HASTANESİ",
+    "short_name": "Arnavutköy Devlet",
+    "lat": 41.177915,
+    "lon": 28.746446,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL AVRUPA HOSPİTAL HASTANESİ",
+    "short_name": "Özel  Avrupa Hospital",
+    "lat": 41.182523,
+    "lon": 28.744055,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ATAŞEHİR AĞIZ VE DİŞ SAĞLIĞI HASTANESİ",
+    "short_name": "-",
+    "lat": 40.991093,
+    "lon": 29.109247,
+    "level": 2,
+    "specializations": [
+      "dental",
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI İSTANBUL FATİH SULTAN MEHMET EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Sultangazi Haseki EAH",
+    "lat": 40.97172,
+    "lon": 29.103881,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL BAYINDIR İÇERENKÖY HASTANESİ",
+    "short_name": "ÖZEL BAYINDIR İÇERENKÖY HASTANESİ",
+    "lat": 40.967183,
+    "lon": 29.110509,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL AVİCENNA HASTANESİ ATAŞEHİR",
+    "short_name": "Özel Avicenna Esenler",
+    "lat": 40.979533,
+    "lon": 29.108869,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL ACIBADEM ATAŞEHİR HASTANESİ",
+    "short_name": "Özel Acıbadem Fulya ",
+    "lat": 40.994703,
+    "lon": 29.127086,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL MEMORİAL ATAŞEHİR HASTANESİ",
+    "short_name": "Özel  Memorial Bahçelievler",
+    "lat": 40.984366,
+    "lon": 29.106782,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL EREN HASTANESİ",
+    "short_name": "ÖZEL EREN HASTANESİ",
+    "lat": 40.979414,
+    "lon": 29.110833,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MEDİKALPARK ATAŞEHİR",
+    "short_name": "ÖZEL MEDİKALPARK ATAŞEHİR",
+    "lat": 40.987878,
+    "lon": 29.144269,
+    "level": 1,
+    "specializations": [
+      "cardiac",
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MEDİCANA ATAŞEHİR HASTANESİ",
+    "short_name": "-",
+    "lat": 40.983847,
+    "lon": 29.106608,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL ATAŞEHİR FLORENCE NIGTINGALE HASTANESİ",
+    "short_name": "ÖZEL ATAŞEHİR FLORENCE NIGTINGALE HASTANESİ",
+    "lat": 40.985138,
+    "lon": 29.109023,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "İSTANBUL YEDİTEPE ÜNİVERSİTESİ KOZYATAĞI HASTANESİ",
+    "short_name": "İSTANBUL YEDİTEPE ÜNİVERSİTESİ KOZYATAĞI HASTANESİ",
+    "lat": 40.968994,
+    "lon": 29.103275,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI AVCILAR MURAT KÖLÜK DEVLET HASTANESİ",
+    "short_name": "Avcılar Murat Kölük Devlet",
+    "lat": 40.984757,
+    "lon": 28.731361,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL AVCILAR HOSPITAL HASTANESİ",
+    "short_name": "Özel Avcılar Anadolu",
+    "lat": 40.994915,
+    "lon": 28.709371,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL MEDİCANA HOSPİTALS AVCILAR HASTANESİ",
+    "short_name": "Özel Medicana Avcılar",
+    "lat": 40.981344,
+    "lon": 28.721092,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL AVCILAR ANADOLU HASTANESİ",
+    "short_name": "Özel Avcılar Anadolu",
+    "lat": 41.005963,
+    "lon": 28.70625,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL FLORYA HASTANESİ",
+    "short_name": "Özel Florya Hastanesi",
+    "lat": 40.979921,
+    "lon": 28.747357,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI BAĞCILAR EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Bağcılar EAH",
+    "lat": 41.029997,
+    "lon": 28.870413,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "BAĞCILAR AĞIZ VE DİŞ SAĞLIĞI HASTANESİ",
+    "short_name": "-",
+    "lat": 41.050692,
+    "lon": 28.842133,
+    "level": 2,
+    "specializations": [
+      "dental"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL TRG HOSPİTALİST HASTANESİ",
+    "short_name": "ÖZEL TRG HOSPİTALİST HASTANESİ",
+    "lat": 41.034715,
+    "lon": 28.854947,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL İSTANBUL MEDİCİNE HOSPİTAL HASTANESİ",
+    "short_name": "Atlas Üniversitesi Tıp Fakültesi Hastanesi (Eski Medicine)",
+    "lat": 41.030489,
+    "lon": 28.838366,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL ŞAFAK HASTANESİ",
+    "short_name": "Özel Avrupa Şafak ",
+    "lat": 41.051189,
+    "lon": 28.843655,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL MEDİPOL MEGA HASTANELER KOMPLEKSİ",
+    "short_name": "Özel Medipol Mega",
+    "lat": 41.058932,
+    "lon": 28.843045,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL BAĞCILAR MEDİLİFE HASTANESİ",
+    "short_name": "ÖZEL BAĞCILAR MEDİLİFE HASTANESİ",
+    "lat": 41.0491,
+    "lon": 28.859378,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL GÜNEŞLİ ERDEM HASTANESİ",
+    "short_name": "Özel Güneşli Erdem",
+    "lat": 41.040173,
+    "lon": 28.825422,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI BAHÇELİEVLER DEVLET HASTANESİ",
+    "short_name": "Bahçelievler Devlet",
+    "lat": 41.005999,
+    "lon": 28.844674,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL FİZİK TEDAVİ VE REHABİLİTASYON EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "İstanbul EAH (Samatya)",
+    "lat": 41.006436,
+    "lon": 28.844459,
+    "level": 3,
+    "specializations": [
+      "rehabilitation",
+      "general"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL MEDİCAL PARK BAHÇELİEVLER HASTANESİ",
+    "short_name": "Özel Medical Park Bahç.",
+    "lat": 40.995849,
+    "lon": 28.863453,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL YENİBOSNA SAFA HASTANESİ",
+    "short_name": "Özel Yenibosna Safa",
+    "lat": 40.999364,
+    "lon": 28.838351,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL ATAKÖY HASTANESİ",
+    "short_name": "ÖZEL ATAKÖY HASTANESİ",
+    "lat": 40.9929,
+    "lon": 28.840789,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MEDİPOL BAHÇELİEVLER HASTANESİ",
+    "short_name": "Özel Medipol Bahçelievler ",
+    "lat": 40.998426,
+    "lon": 28.830498,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL MEDİCANA HOSPİTALS BAHÇELİEVLER HASTANESİ",
+    "short_name": "Özel Medicana Bahç.",
+    "lat": 41.007142,
+    "lon": 28.870234,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL MEMORİAL HİZMET HASTANESİ",
+    "short_name": "Özel Memorial Hizmet",
+    "lat": 41.001272,
+    "lon": 28.880444,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL İSTANBUL GÖZ HASTANESİ",
+    "short_name": "İst. Tema (BHT CLINIC)",
+    "lat": 41.001301,
+    "lon": 28.871108,
+    "level": 2,
+    "specializations": [
+      "ophthalmology"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL AİLE HASTANESİ",
+    "short_name": "ÖZEL AİLE HASTANESİ",
+    "lat": 40.997904,
+    "lon": 28.866917,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL VİTAL HOSPİTAL HASTANESİ",
+    "short_name": "Özel Bahat Hospital",
+    "lat": 41.007259,
+    "lon": 28.869601,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL MEMORİAL BAHÇELİEVLER HASTANESİ",
+    "short_name": "Özel  Memorial Bahçelievler",
+    "lat": 40.993133,
+    "lon": 28.852246,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL A HASTANESİ",
+    "short_name": "ÖZEL A HASTANESİ",
+    "lat": 41.022306,
+    "lon": 28.839229,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI BAKIRKÖY DR. SADİ KONUK EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Dr Sadi Konuk EAH",
+    "lat": 40.993985,
+    "lon": 28.864948,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL MEDİCANA ATAKÖY HASTANESİ",
+    "short_name": "-",
+    "lat": 40.976873,
+    "lon": 28.856096,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "CERRAHPAŞA ÜNİVERSİTESİ  PROF. DR. MURAT DİLMENER HASTANESİ",
+    "short_name": "CERRAHPAŞA ÜNİVERSİTESİ  PROF. DR. MURAT DİLMENER ",
+    "lat": 40.971157,
+    "lon": 28.806922,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "PROF. DR. MAZHAR OSMAN RUH SAĞLIĞI VE SİNİR HASTALIKLARI EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Bakırköy Ruh Sinir EAH",
+    "lat": 40.992699,
+    "lon": 28.863854,
+    "level": 3,
+    "specializations": [
+      "psychiatric",
+      "general"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL LEPRA DERİ VE ZÜHREVİ HASTALIKLARI HASTANESİ",
+    "short_name": "İSTANBUL LEPRA DERİ VE ZÜHREVİ HASTALIKLARI HASTAN",
+    "lat": 40.989621,
+    "lon": 28.859028,
+    "level": 1,
+    "specializations": [
+      "dermatology"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ACIBADEM BAKIRKÖY HASTANESİ",
+    "short_name": "Özel Acıbadem Bakırköy ",
+    "lat": 40.97773,
+    "lon": 28.872838,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL DÜNYA GÖZ HASTANESİ ATAKÖY",
+    "short_name": "ÖZEL DÜNYA GÖZ HASTANESİ ATAKÖY",
+    "lat": 40.9742,
+    "lon": 28.872666,
+    "level": 1,
+    "specializations": [
+      "ophthalmology"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ÇAMLIK HASTANESİ",
+    "short_name": "ÖZEL ÇAMLIK HASTANESİ",
+    "lat": 40.989641,
+    "lon": 28.869874,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MEDİVİTA İNCİRLİ HASTANESİ",
+    "short_name": "Özel Medivita İncirli",
+    "lat": 40.997506,
+    "lon": 28.872691,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL YAŞAR HASTANESİ",
+    "short_name": "ÖZEL YAŞAR HASTANESİ",
+    "lat": 40.983913,
+    "lon": 28.872677,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ACIBADEM İNTERNATİONAL HASTANESİ",
+    "short_name": "Özel Acıbadem Int Y.Köy",
+    "lat": 40.959289,
+    "lon": 28.835308,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "BAŞAKŞEHİR DEVLET HASTANESİ",
+    "short_name": "BAŞAKŞEHİR DEVLET HASTANESİ",
+    "lat": 41.118421,
+    "lon": 28.808704,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI BAŞAKŞEHİR ÇAM VE SAKURA ŞEHİR HASTANESİ",
+    "short_name": "Başakşehir Şehir Hast.",
+    "lat": 41.104294,
+    "lon": 28.778504,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI BAYRAMPAŞA DEVLET HASTANESİ",
+    "short_name": "Bayrampaşa Devlet",
+    "lat": 41.042196,
+    "lon": 28.902354,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL GÖZ NURUNU KORUMA VAKFI BAYRAMPAŞA GÖZ HASTANESİ",
+    "short_name": "ÖZEL GÖZ NURUNU KORUMA VAKFI BAYRAMPAŞA GÖZ HASTAN",
+    "lat": 41.039532,
+    "lon": 28.912195,
+    "level": 1,
+    "specializations": [
+      "ophthalmology"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL BAYPARK HOSPİTAL HASTANESİ",
+    "short_name": "Özel Bayrampaşa Baypark",
+    "lat": 41.063102,
+    "lon": 28.890987,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL BAYRAMPAŞA KOLAN HOSPITAL HASTANESİ",
+    "short_name": "Özel Bayrampaşa Kolan ",
+    "lat": 41.033049,
+    "lon": 28.901108,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "SAİT ÇİFTÇİ DEVLET HASTANESİ",
+    "short_name": "SAİT ÇİFTÇİ DEVLET HASTANESİ",
+    "lat": 41.052155,
+    "lon": 29.008359,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL DÜNYA GÖZ HASTANESİ ETİLER",
+    "short_name": "ÖZEL DÜNYA GÖZ HASTANESİ ETİLER",
+    "lat": 41.082509,
+    "lon": 29.037036,
+    "level": 1,
+    "specializations": [
+      "ophthalmology"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL DENTİSTANBUL DİŞ HASTANESİ",
+    "short_name": "ÖZEL DENTİSTANBUL DİŞ HASTANESİ",
+    "lat": 41.051301,
+    "lon": 29.007891,
+    "level": 1,
+    "specializations": [
+      "dental"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ESTETHİCA LEVENT HASTANESİ",
+    "short_name": "Özel Levent",
+    "lat": 41.086259,
+    "lon": 29.017815,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL GAYRETTEPE FLORENCE NIGTINGALE HASTANESİ",
+    "short_name": "Özel Gayrettepe Fng",
+    "lat": 41.06328,
+    "lon": 29.00426,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL OTA-JİNEMED HASTANESİ",
+    "short_name": "ÖZEL OTA-JİNEMED HASTANESİ",
+    "lat": 41.048928,
+    "lon": 29.000502,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ACIBADEM FULYA HASTANESİ",
+    "short_name": "Özel Acıbadem Fulya ",
+    "lat": 41.055823,
+    "lon": 28.999557,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL LİV HOSPİTAL ULUS HASTANESİ",
+    "short_name": "Özel Liv Hospital Ulus ",
+    "lat": 41.061077,
+    "lon": 29.028695,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL ETİLER HASTANESİ",
+    "short_name": "ÖZEL ETİLER HASTANESİ",
+    "lat": 41.072708,
+    "lon": 29.018473,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI BEYKOZ DEVLET HASTANESİ",
+    "short_name": "-",
+    "lat": 41.117492,
+    "lon": 29.098085,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "BEYKOZ DEVLET HASTANESİ TEPEÜSTÜ EK HİZMET BİNASI",
+    "short_name": "BEYKOZ DEVLET HASTANESİ TEPEÜSTÜ EK HİZMET BİNASI",
+    "lat": 41.110862,
+    "lon": 29.086395,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MEDİSTATE KAVACIK HASTANESİ",
+    "short_name": "ÖZEL MEDİSTATE KAVACIK HASTANESİ",
+    "lat": 41.094452,
+    "lon": 29.101385,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL BEYLİKDÜZÜ KOLAN HOSPİTAL HASTANESİ",
+    "short_name": "Özel Beylikdüzü Kolan ",
+    "lat": 41.006859,
+    "lon": 28.629422,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL MEDİCANA İNTERNATİONAL İSTANBUL HASTANESİ",
+    "short_name": "Özel Medicana İnter.",
+    "lat": 41.013159,
+    "lon": 28.645349,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL BİRİNCİ GÖZ HASTANESİ",
+    "short_name": "ÖZEL BİRİNCİ GÖZ HASTANESİ",
+    "lat": 41.011384,
+    "lon": 28.642704,
+    "level": 1,
+    "specializations": [
+      "ophthalmology"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL BEYLİKDÜZÜ MEDİLİFE HASTANESİ",
+    "short_name": "ÖZEL BEYLİKDÜZÜ MEDİLİFE HASTANESİ",
+    "lat": 41.009134,
+    "lon": 28.661607,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL BİRİNCİ HASTANESİ",
+    "short_name": "ÖZEL BİRİNCİ HASTANESİ",
+    "lat": 40.990293,
+    "lon": 28.667294,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI TAKSİM EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Taksim EAH",
+    "lat": 41.033393,
+    "lon": 28.983093,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "BEYOĞLU GÖZ EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Beyoğlu Göz EAH",
+    "lat": 41.025441,
+    "lon": 28.973971,
+    "level": 3,
+    "specializations": [
+      "ophthalmology",
+      "general"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL AVUSTURYA SEN JORJ HASTANESİ",
+    "short_name": "ÖZEL AVUSTURYA SEN JORJ HASTANESİ",
+    "lat": 41.024641,
+    "lon": 28.974339,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL OKMEYDANI HASTANESİ",
+    "short_name": "ÖZEL OKMEYDANI HASTANESİ",
+    "lat": 41.052675,
+    "lon": 28.960174,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI BEYLİKDÜZÜ DEVLET HASTANESİ",
+    "short_name": "Beylikdüzü Devlet",
+    "lat": 41.01497,
+    "lon": 28.624889,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI BÜYÜKÇEKMECE MİMAR SİNAN DEVLET HASTANESİ",
+    "short_name": "Mimar Sinan Devlet Hastanesi",
+    "lat": 41.017178,
+    "lon": 28.556053,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL BÜYÜKÇEKMECE KOLAN HOSPİTAL HASTANESİ",
+    "short_name": "Özel Büyükçekmece Kolan ",
+    "lat": 41.021736,
+    "lon": 28.58593,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL BEYKENT HASTANESİ",
+    "short_name": "Özel Beykent Hastanesi",
+    "lat": 41.017638,
+    "lon": 28.626353,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI ÇATALCA İLYAS ÇOKAY DEVLET HASTANESİ",
+    "short_name": "Çatalca İlyas Ç. Devlet",
+    "lat": 41.135609,
+    "lon": 28.466586,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ŞEHİT PROF. DR. İLHAN VARANK E.A.H. BAĞLI CEKMEKÖY DEVLET HASTANESİ",
+    "short_name": "ŞEHİT PROF. DR. İLHAN VARANK E.A.H. BAĞLI CEKMEKÖY",
+    "lat": 41.037992,
+    "lon": 29.234965,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ESENLER KADIN DOĞUM VE ÇOCUK HASTALIKLARI HASTANESİ",
+    "short_name": "Esenler Kadın D. Çocuk ",
+    "lat": 41.056111,
+    "lon": 28.869216,
+    "level": 3,
+    "specializations": [
+      "pediatric",
+      "obstetric"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL AVİCENNA HASTANESİ",
+    "short_name": "Özel Avicenna Esenler",
+    "lat": 41.040945,
+    "lon": 28.881273,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL ESENLER ENSAR HASTANESİ",
+    "short_name": "ÖZEL ESENLER ENSAR HASTANESİ",
+    "lat": 41.050018,
+    "lon": 28.875689,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL GÜNEY HASTANESİ",
+    "short_name": "ÖZEL GÜNEY HASTANESİ",
+    "lat": 41.044507,
+    "lon": 28.880056,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "İSTANBUL MEDİPOL ÜNİVERSİTESİ ESENLER SAĞLIK EĞİTİM UYGULAMA MERKEZİ",
+    "short_name": "Özel Medipol Esenler",
+    "lat": 41.051564,
+    "lon": 28.865899,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI ESENYURT NECMİ KADIOĞLU DEVLET HASTANESİ",
+    "short_name": "Esenyurt Devlet",
+    "lat": 41.028908,
+    "lon": 28.668254,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL DOĞA HOSPİTAL HASTANESİ",
+    "short_name": "Özel Bahat Hospital",
+    "lat": 41.01316,
+    "lon": 28.696491,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL ESENCAN HASTANESİ",
+    "short_name": "Özel Esencan",
+    "lat": 41.033505,
+    "lon": 28.676564,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL REYAP İSTANBUL HASTANESİ",
+    "short_name": "İst. Tema (BHT CLINIC)",
+    "lat": 41.026113,
+    "lon": 28.659495,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "İSTANBUL İSTİNYE ÜNİVERSİTESİ SAĞLIK UYGULAMA VE ARAŞTIRMA MERKEZİ\nBAHÇEŞEHİR ESENYURT (LİV HOSPİTAL)",
+    "short_name": "İstinye Üniv Ek Kampüs (GOP M.Park)",
+    "lat": 41.056456,
+    "lon": 28.67176,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "EYÜPSULTAN DEVLET HASTANESİ",
+    "short_name": "EYÜPSULTAN DEVLET HASTANESİ",
+    "lat": 41.057438,
+    "lon": 28.940758,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ALİBEY HOSPİTAL HASTANESİ",
+    "short_name": "Özel Bahat Hospital",
+    "lat": 41.079052,
+    "lon": 28.927358,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL RAMİ HASTANESİ",
+    "short_name": "ÖZEL RAMİ HASTANESİ",
+    "lat": 41.048167,
+    "lon": 28.919977,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI İSTANBUL EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "İstanbul EAH (Samatya)",
+    "lat": 41.003341,
+    "lon": 28.937916,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL EAH'NE BAĞLI SÜLEYMANİYE EK HİZMET BİNASI",
+    "short_name": "İSTANBUL EAH'NE BAĞLI SÜLEYMANİYE EK HİZMET BİNASI",
+    "lat": 41.011323,
+    "lon": 28.942855,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ÇAPA MEDİLİFE HASTANESİ",
+    "short_name": "ÖZEL ÇAPA MEDİLİFE HASTANESİ",
+    "lat": 41.015021,
+    "lon": 28.933472,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL BALAT OR-AHAYİM MUSEVİ HASTANESİ VAKFI İKTİSADİ İŞLETMESİ",
+    "short_name": "ÖZEL BALAT OR-AHAYİM MUSEVİ HASTANESİ VAKFI İKTİSA",
+    "lat": 41.03849,
+    "lon": 28.945347,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ÇAPA HASTANESİ",
+    "short_name": "ÖZEL ÇAPA HASTANESİ",
+    "lat": 41.013597,
+    "lon": 28.934049,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL FATİH HASTANESİ",
+    "short_name": "ÖZEL FATİH HASTANESİ",
+    "lat": 41.015678,
+    "lon": 28.950525,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "İSTANBUL ÜNİVERSİTESİ TIP FAKÜLTESİ HASTANESİ",
+    "short_name": "Özel Beykent Hastanesi",
+    "lat": 41.017061,
+    "lon": 28.933548,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL ÜNVERSİTESİ ONKOLOJİ ENSTİTÜSÜ",
+    "short_name": "İstanbul Ünv.Onkoloji Ens.",
+    "lat": 41.01582,
+    "lon": 28.934051,
+    "level": 2,
+    "specializations": [
+      "oncology"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "İSTANBUL TIP FAKÜLTESİ GÖZ & KBB CERRAHİ HASTANESİ",
+    "short_name": "İSTANBUL TIP FAKÜLTESİ GÖZ & KBB CERRAHİ HASTANESİ",
+    "lat": 41.020613,
+    "lon": 28.937651,
+    "level": 1,
+    "specializations": [
+      "ophthalmology"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "DİŞ HEKİMLİĞİ FAKÜLTESİ DİŞ HASTALIKLARI HASTANESİ",
+    "short_name": "DİŞ HEKİMLİĞİ FAKÜLTESİ DİŞ HASTALIKLARI HASTANESİ",
+    "lat": 41.012711,
+    "lon": 28.960753,
+    "level": 1,
+    "specializations": [
+      "dental"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "İSTANBUL ÜNİVERSİTESİ -CERRAHPAŞA KARDİYOLOJİ ENSTİTÜSÜ HASTANESİ",
+    "short_name": "Cerrahpaşa Tıp",
+    "lat": 41.009776,
+    "lon": 28.943385,
+    "level": 3,
+    "specializations": [
+      "cardiac",
+      "general"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL BEZMİALEM VAKIF ÜNİVERSİTESİ SAĞLIK UYGULAMA VE ARAŞTIRMA MERKEZİ",
+    "short_name": "Bezmi Alem EAH",
+    "lat": 41.019408,
+    "lon": 28.935743,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL MEDİPOL ÜNİVERSİTESİ AĞIZ VE DİŞ SAĞLIĞI EĞİTİMİ UYGULAMA ARAŞTIRMA MERKEZİ (UNKAPANI)",
+    "short_name": "İSTANBUL MEDİPOL ÜNİVERSİTESİ AĞIZ VE DİŞ SAĞLIĞI ",
+    "lat": 41.021851,
+    "lon": 28.959811,
+    "level": 1,
+    "specializations": [
+      "dental",
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI GAZİOSMANPAŞA EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Gop EAH",
+    "lat": 41.086457,
+    "lon": 28.897854,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "GAZİOSMANPAŞA EĞİTİM VE ARAŞTIRMA HASTANESİNE BAĞLI GAZİOSMANPAŞA FİZİK TEDEVİ VE REHABİLİTASYON EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "GAZİOSMANPAŞA EĞİTİM VE ARAŞTIRMA HASTANESİNE BAĞL",
+    "lat": 41.089383,
+    "lon": 28.908364,
+    "level": 1,
+    "specializations": [
+      "rehabilitation",
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL YENİ YÜZYIL ÜNİVERSİTESİ GAZİOSMANPAŞA HASTANESİ",
+    "short_name": "Özel Yy.Üniversitesi Gop",
+    "lat": 41.059167,
+    "lon": 28.907872,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL DUYGU HASTANESİ",
+    "short_name": "ÖZEL DUYGU HASTANESİ",
+    "lat": 41.071562,
+    "lon": 28.900919,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL BİLGE HASTANESİ",
+    "short_name": "ÖZEL BİLGE HASTANESİ",
+    "lat": 41.06973,
+    "lon": 28.907372,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL İSTANBUL ŞAFAK HASTANESİ",
+    "short_name": "Özel Avrupa Şafak ",
+    "lat": 41.065759,
+    "lon": 28.899949,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL AVRUPA ŞAFAK HASTANESİ",
+    "short_name": "Özel Avrupa Şafak ",
+    "lat": 41.059698,
+    "lon": 28.912256,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL BAŞARI HASTANESİ",
+    "short_name": "Özel Başarı ",
+    "lat": 41.079972,
+    "lon": 28.906739,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL ASYA HASTANESİ",
+    "short_name": "ÖZEL ASYA HASTANESİ",
+    "lat": 41.074168,
+    "lon": 28.90399,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL AVRASYA GAZİOSMANPAŞA HASTANESİ",
+    "short_name": "Özel Avrasya Gop",
+    "lat": 41.076982,
+    "lon": 28.906589,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL İSTİNYE ÜNİVERSİTESİ SAĞLIK UYGULAMA VE ARAŞTIRMA MERKEZİ \nGAZİOSMANPAŞA ŞUBESİ (GOP MEDİCALPARK)",
+    "short_name": "İstinye Üniv Ek Kampüs (GOP M.Park)",
+    "lat": 41.058995,
+    "lon": 28.907386,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL MELTEM HASTANESİ VE DOĞUM HASTANESİ",
+    "short_name": "ÖZEL MELTEM HASTANESİ VE DOĞUM HASTANESİ",
+    "lat": 41.010893,
+    "lon": 28.867238,
+    "level": 1,
+    "specializations": [
+      "obstetric"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL GÜNGÖREN HASTANESİ",
+    "short_name": "Özel Güngören",
+    "lat": 41.027161,
+    "lon": 28.87177,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL İLGİ HASTANESİ",
+    "short_name": "ÖZEL İLGİ HASTANESİ",
+    "lat": 41.021154,
+    "lon": 28.86676,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ERENKÖY RUH VE SİNİR HASTALIKLARI EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "-",
+    "lat": 40.973895,
+    "lon": 29.088778,
+    "level": 2,
+    "specializations": [
+      "psychiatric",
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI GÖZTEPE PROF. DR. SÜLEYMAN YALÇIN ŞEHİR HASTANESİ",
+    "short_name": "-",
+    "lat": 40.986921,
+    "lon": 29.055467,
+    "level": 2,
+    "specializations": [
+      "ophthalmology",
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL ACIBADEM KOZYATAĞI HASTANESİ",
+    "short_name": "Özel Acıbadem Fulya ",
+    "lat": 40.976551,
+    "lon": 29.092851,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL İSTANBUL MEDİPOL HASTANESİ",
+    "short_name": "Özel Medipol Bahçelievler ",
+    "lat": 41.004815,
+    "lon": 29.034211,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL GÖZTEPE HASTANESİ",
+    "short_name": "ÖZEL GÖZTEPE HASTANESİ",
+    "lat": 40.987813,
+    "lon": 29.061887,
+    "level": 1,
+    "specializations": [
+      "ophthalmology"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL KADIKÖY FLORENCE NİGHTGALE HASTANESİ",
+    "short_name": "ÖZEL KADIKÖY FLORENCE NİGHTGALE HASTANESİ",
+    "lat": 40.981828,
+    "lon": 29.041646,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MEDİKAL PARK GÖZTEPE HASTANE KOMPLEKSİ\n(GENEL-KANSER-DENTİSTANBUL AĞIZ VE DİŞ HASTANESİ)",
+    "short_name": "ÖZEL MEDİKAL PARK GÖZTEPE HASTANE KOMPLEKSİ\n(GENEL",
+    "lat": 40.990414,
+    "lon": 29.077805,
+    "level": 1,
+    "specializations": [
+      "oncology",
+      "ophthalmology",
+      "dental"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ACIBADEM DR. ŞİNASİ CAN HASTANESİ",
+    "short_name": "ÖZEL ACIBADEM DR. ŞİNASİ CAN HASTANESİ",
+    "lat": 41.007341,
+    "lon": 29.042955,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL KOZYATAĞI CENTRAL HOSPITAL HASTANESİ",
+    "short_name": "ÖZEL KOZYATAĞI CENTRAL HOSPITAL HASTANESİ",
+    "lat": 40.966163,
+    "lon": 29.100265,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL DOKTOR NAZİF BAĞRIAÇIK KADIKÖY HASTANESİ",
+    "short_name": "ÖZEL DOKTOR NAZİF BAĞRIAÇIK KADIKÖY HASTANESİ",
+    "lat": 40.99837,
+    "lon": 29.033406,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MEDİPOL ACIBADEM BÖLGE HASTANESİ",
+    "short_name": "ÖZEL MEDİPOL ACIBADEM BÖLGE HASTANESİ",
+    "lat": 41.002489,
+    "lon": 29.045503,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MEDİCANA KADIKÖY HASTANESİ",
+    "short_name": "-",
+    "lat": 40.985446,
+    "lon": 29.038143,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "OKMEYDANI AĞIZ VE DİŞ SAĞLIĞI HASTANESİ",
+    "short_name": "-",
+    "lat": 41.066482,
+    "lon": 28.974044,
+    "level": 2,
+    "specializations": [
+      "dental"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL AVİCENNA HASTANESİ GÜLTEPE",
+    "short_name": "Özel Avicenna Gültepe ",
+    "lat": 41.053898,
+    "lon": 28.989427,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL LEVENT HASTANESİ",
+    "short_name": "Özel Levent",
+    "lat": 41.081501,
+    "lon": 29.007048,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL KIZILAY KAĞITHANE HASTANESİ\n(ESKİ DERİNDERE HAST.)",
+    "short_name": "ÖZEL KIZILAY KAĞITHANE HASTANESİ\n(ESKİ DERİNDERE H",
+    "lat": 41.082918,
+    "lon": 28.97086,
+    "level": 1,
+    "specializations": [
+      "dermatology"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI KARTAL DR. LÜTFİ KIRDAR ŞEHİR HASTANESİ",
+    "short_name": "Cemil Taşcıoğlu (Okmeydanı)",
+    "lat": 40.916048,
+    "lon": 29.175158,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "KOŞUYOLU YÜKSEK İHTİSAS EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "-",
+    "lat": 40.915399,
+    "lon": 29.171915,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL VERA HASTANESİ",
+    "short_name": "ÖZEL VERA HASTANESİ",
+    "lat": 40.90732,
+    "lon": 29.15985,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL AVİCENNA UMUT HASTANESİ",
+    "short_name": "Özel Avicenna Esenler",
+    "lat": 40.8908,
+    "lon": 29.17763,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL MEGAPOL HASTANESİ",
+    "short_name": "ÖZEL MEGAPOL HASTANESİ",
+    "lat": 40.916314,
+    "lon": 29.199606,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "TÜRK KIZILAYI ÖZEL KARTAL HASTANESİ",
+    "short_name": "TÜRK KIZILAYI ÖZEL KARTAL HASTANESİ",
+    "lat": 40.891058,
+    "lon": 29.181882,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ACIBADEM KARTAL HASTANESİ",
+    "short_name": "Özel Acıbadem Fulya ",
+    "lat": 40.886409,
+    "lon": 29.206938,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI İSTANBUL KANUNİ SULTAN SÜLEYMAN EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Kanuni S. S. EAH",
+    "lat": 41.054635,
+    "lon": 28.759636,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "MEHMET AKİF ERSOY GÖĞÜS KALP VE DAMAR CERRAHİSİ EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Mehmet Akif Ersoy EAH",
+    "lat": 41.033915,
+    "lon": 28.777717,
+    "level": 3,
+    "specializations": [
+      "cardiac",
+      "respiratory",
+      "general"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "KÜÇÜKÇEKMECE AĞIZ VE DİŞ SAĞLIĞI HASTANESİ",
+    "short_name": "-",
+    "lat": 41.021954,
+    "lon": 28.790511,
+    "level": 2,
+    "specializations": [
+      "dental"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL HALKALI KENT HASTANESİ",
+    "short_name": "ÖZEL HALKALI KENT HASTANESİ",
+    "lat": 41.035474,
+    "lon": 28.79399,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL RUMELİ HOSPİTAL HASTANESİ",
+    "short_name": "Özel Rumeli",
+    "lat": 41.007913,
+    "lon": 28.798094,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL DOĞAN HASTANESİ",
+    "short_name": "ÖZEL DOĞAN HASTANESİ",
+    "lat": 40.987018,
+    "lon": 28.783798,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL İSTANBUL HOSPİTAL HASTANESİ",
+    "short_name": "Özel Bahat Hospital",
+    "lat": 41.050487,
+    "lon": 28.802964,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL İKİTELLİ BATI BAHAT HASTANESİ",
+    "short_name": "ÖZEL İKİTELLİ BATI BAHAT HASTANESİ",
+    "lat": 41.051075,
+    "lon": 28.796513,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ACIBADEM ÜNİVERSİTESİ ÖZEL ACIBADEM ATAKENT HASTANESİ",
+    "short_name": "Özel Acıbadem Atakent ",
+    "lat": 41.035307,
+    "lon": 28.778974,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL İSTANBUL TEMA HASTANESİ",
+    "short_name": "İst. Tema (BHT CLINIC)",
+    "lat": 41.059245,
+    "lon": 28.774427,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL KÜÇÜKÇEKMECE HASTANESİ (YENİ)",
+    "short_name": "ÖZEL KÜÇÜKÇEKMECE HASTANESİ (YENİ)",
+    "lat": 40.999911,
+    "lon": 28.780455,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "İSTANBUL BİRUNİ ÜNİVERSİTESİ SAĞLIK EĞİTİMİ UYGULAMA VE ARAŞTIRMA MERKEZİ",
+    "short_name": "İstinye Üniv Ek Kampüs (GOP M.Park)",
+    "lat": 40.989367,
+    "lon": 28.796237,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL AYDIN ÜNİVERSİTESİ SAĞLIK UYGULAMA VE ARAŞTIRMA MERKEZİ",
+    "short_name": "Aydın Üniv. Medical Park",
+    "lat": 40.990399,
+    "lon": 28.797574,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL MEDİPOL ÜNİVERSİTESİ SEFAKÖY SAĞLIK EĞİTİM UYGULAMA MERKEZİ",
+    "short_name": "Özel Medipol Esenler",
+    "lat": 41.015133,
+    "lon": 28.797864,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "SÜREYYAPAŞA GÖĞÜS HASTALIKLARI VE GÖĞÜS CERRAHİSİ EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "SÜREYYAPAŞA GÖĞÜS HASTALIKLARI VE GÖĞÜS CERRAHİSİ ",
+    "lat": 40.949695,
+    "lon": 29.140181,
+    "level": 1,
+    "specializations": [
+      "respiratory",
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "MALTEPE DEVLET HASTANESİ",
+    "short_name": "MALTEPE DEVLET HASTANESİ",
+    "lat": 40.93741,
+    "lon": 29.135191,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL DELTA HOSPITAL HASTANESİ",
+    "short_name": "Özel  Avrupa Hospital",
+    "lat": 40.94638,
+    "lon": 29.125016,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL MALTEPE ERSOY HASTANESİ",
+    "short_name": "ÖZEL MALTEPE ERSOY HASTANESİ",
+    "lat": 40.933296,
+    "lon": 29.134837,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL İSTANBUL ONKOLOJİ HASTANESİ",
+    "short_name": "İst. Tema (BHT CLINIC)",
+    "lat": 40.922576,
+    "lon": 29.153812,
+    "level": 2,
+    "specializations": [
+      "oncology"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL VM MEDİCALPARK MALTEPE HASTANESİ",
+    "short_name": "ÖZEL VM MEDİCALPARK MALTEPE HASTANESİ",
+    "lat": 40.917078,
+    "lon": 29.145205,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "MALTEPE ÜNİVERSİTESİ TIP FAKÜLTESİ EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "MALTEPE ÜNİVERSİTESİ TIP FAKÜLTESİ EĞİTİM VE ARAŞT",
+    "lat": 40.927669,
+    "lon": 29.136032,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "BEZMİALEM VAKIF ÜNİVERSİTESİ DRAGOS HASTANESİ",
+    "short_name": "BEZMİALEM VAKIF ÜNİVERSİTESİ DRAGOS HASTANESİ",
+    "lat": 40.913071,
+    "lon": 29.136585,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI MARMARA ÜNİVERSİTESİ PENDİK EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Dr Sadi Konuk EAH",
+    "lat": 40.890534,
+    "lon": 29.260293,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI PENDİK DEVLET HASTANESİ",
+    "short_name": "Başakşehir Devlet",
+    "lat": 40.877292,
+    "lon": 29.229538,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "PENDİK AĞIZ VE DİŞ SAĞLIĞI HASTANESİ",
+    "short_name": "-",
+    "lat": 40.872433,
+    "lon": 29.268361,
+    "level": 2,
+    "specializations": [
+      "dental"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL YÜZYIL HASTANESİ PENDİK",
+    "short_name": "ÖZEL YÜZYIL HASTANESİ PENDİK",
+    "lat": 40.879559,
+    "lon": 29.261518,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL PENDİK BÖLGE HASTANESİ",
+    "short_name": "ÖZEL PENDİK BÖLGE HASTANESİ",
+    "lat": 40.882926,
+    "lon": 29.24597,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL HAYAT ŞİFA HASTANESİ",
+    "short_name": "ÖZEL HAYAT ŞİFA HASTANESİ",
+    "lat": 40.883238,
+    "lon": 29.236223,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL EMSEY HOSPİTAL HASTANESİ",
+    "short_name": "Özel Bahat Hospital",
+    "lat": 40.924131,
+    "lon": 29.28943,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL KURTKÖY ERSOY HASTANESİ",
+    "short_name": "ÖZEL KURTKÖY ERSOY HASTANESİ",
+    "lat": 40.910729,
+    "lon": 29.297737,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL LOKMAN HEKİM İSTANBUL HASTANESİ",
+    "short_name": "ÖZEL LOKMAN HEKİM İSTANBUL HASTANESİ",
+    "lat": 40.925891,
+    "lon": 29.291016,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL VM MEDİCALPARK PENDİK HASTANESİ",
+    "short_name": "ÖZEL VM MEDİCALPARK PENDİK HASTANESİ",
+    "lat": 40.880529,
+    "lon": 29.25669,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "İSTANBUL MEDİPOL ÜNİVERSİTESİ PENDİK SAĞLIK EĞİTİM UYGULAMA MERKEZİ",
+    "short_name": "Özel Medipol Esenler",
+    "lat": 40.884558,
+    "lon": 29.235339,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI SANCAKTEPE ŞEHİT PROF. DR. İLHAN VARANK EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Dr Sadi Konuk EAH",
+    "lat": 41.005295,
+    "lon": 29.196698,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ŞEHİT PROF. DR. İLHAN VARANK E.A.H. BAĞLI PROF.DR. FERİHA ÖZ ACİL DURUM HASTANESİ",
+    "short_name": "ŞEHİT PROF. DR. İLHAN VARANK E.A.H. BAĞLI PROF.DR.",
+    "lat": 41.000451,
+    "lon": 29.210501,
+    "level": 1,
+    "specializations": [
+      "trauma"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL İSTANBUL BÖLGE HASTANESİ",
+    "short_name": "İst. Tema (BHT CLINIC)",
+    "lat": 41.005629,
+    "lon": 29.215605,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "METİN SABANCI KEMİK HASTALIKLARI EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "METİN SABANCI KEMİK HASTALIKLARI EĞİTİM VE ARAŞTIR",
+    "lat": 41.095621,
+    "lon": 29.053865,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "İSTİNYE DEVLET HASTANESİ",
+    "short_name": "İSTİNYE DEVLET HASTANESİ",
+    "lat": 41.115165,
+    "lon": 29.055573,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "HAMİDİYE ETFAL EAH'NE BAĞLI SARIYER EK HİZMET BİNASI",
+    "short_name": "Sarıyer Hamidiye Etfal ",
+    "lat": 41.156902,
+    "lon": 29.027021,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL LİV HOSPİTAL VADİ İSTANBUL HASTANESİ",
+    "short_name": "Liv Hospital Vadistanbul",
+    "lat": 41.110838,
+    "lon": 28.987168,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL ACIBADEM MASLAK HASTANESİ",
+    "short_name": "Özel Acıbadem Maslak",
+    "lat": 41.127275,
+    "lon": 29.024582,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI MARMARA CEZA İNFAZ KURUMU DEVLET HASTANESİ",
+    "short_name": "-",
+    "lat": 41.091654,
+    "lon": 28.157519,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI SİLİVRİ DEVLET HASTANESİ",
+    "short_name": "Silivri Devlet",
+    "lat": 41.05452,
+    "lon": 28.379294,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "SİLİVRİ DEVLET HASTANESİ'NE BAĞLI SELİMPAŞA EK HİZMET BİNASI",
+    "short_name": "SİLİVRİ DEVLET HASTANESİ'NE BAĞLI SELİMPAŞA EK HİZ",
+    "lat": 41.054314,
+    "lon": 28.379145,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL SİLİVRİ ANADOLU HASTANESİ",
+    "short_name": "Özel Silivri Anadolu",
+    "lat": 41.082402,
+    "lon": 28.22488,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL SİLİVRİ KOLAN HOSPİTAL HASTANESİ",
+    "short_name": "Özel Büyükçekmece Kolan ",
+    "lat": 41.072041,
+    "lon": 28.25848,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "TACİRLER EĞİTİM VAKFI SULTANBEYLİ AĞIZ VE DİŞ SAĞLIĞI EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "TACİRLER EĞİTİM VAKFI SULTANBEYLİ AĞIZ VE DİŞ SAĞL",
+    "lat": 40.964921,
+    "lon": 29.26589,
+    "level": 1,
+    "specializations": [
+      "dental",
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI SULTANBEYLİ DEVLET HASTANESİ",
+    "short_name": "Başakşehir Devlet",
+    "lat": 40.986043,
+    "lon": 29.284078,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL SAYGI HASTANESİ",
+    "short_name": "ÖZEL SAYGI HASTANESİ",
+    "lat": 40.969755,
+    "lon": 29.257962,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ERSOY HASTANESİ",
+    "short_name": "ÖZEL ERSOY HASTANESİ",
+    "lat": 40.966634,
+    "lon": 29.26954,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "(EK KAMPÜS SULTANGAZİ) T.C. SAĞLIK BAKANLIĞI SBÜ İSTANBUL HASEKİ EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Sultangazi Haseki EAH",
+    "lat": 41.104956,
+    "lon": 28.872487,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "SULTANGAZİ AĞIZ VE DİŞ SAĞLIĞI HASTANESİ",
+    "short_name": "-",
+    "lat": 41.08838,
+    "lon": 28.871831,
+    "level": 2,
+    "specializations": [
+      "dental"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL GAZİ HASTANESİ",
+    "short_name": "ÖZEL GAZİ HASTANESİ",
+    "lat": 41.100984,
+    "lon": 28.898658,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL BAHAT HOSPİTAL HASTANESİ",
+    "short_name": "Özel Bahat Hospital",
+    "lat": 41.106118,
+    "lon": 28.860327,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL MEDİSTANBUL HASTANESİ",
+    "short_name": "Özel Mediistanbul",
+    "lat": 41.093143,
+    "lon": 28.904948,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL MEDİGOLD SULTAN HASTANESİ",
+    "short_name": "Özel Medigold Sultan",
+    "lat": 41.099481,
+    "lon": 28.863404,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI ŞİLE DEVLET HASTANESİ",
+    "short_name": "Başakşehir Devlet",
+    "lat": 41.162242,
+    "lon": 29.572302,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI İSTANBUL PROF. DR. CEMİL TAŞCIOĞLU ŞEHİR HASTANESİ",
+    "short_name": "Cemil Taşcıoğlu (Okmeydanı)",
+    "lat": 41.064195,
+    "lon": 28.975004,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "(EK KAMPÜS) SEYRANTEPE HAMİDİYE ETFAL EK HİZMET BİNASI",
+    "short_name": "Seyrantepe Hamidiye Etfal (Ek Kampüs)",
+    "lat": 41.104034,
+    "lon": 28.996373,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL FRANSIZ LAPE HASTANESİ",
+    "short_name": "ÖZEL FRANSIZ LAPE HASTANESİ",
+    "lat": 41.062481,
+    "lon": 28.990177,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL DORA HOSPİTAL HASTANESİ",
+    "short_name": "Özel Bahat Hospital",
+    "lat": 41.058957,
+    "lon": 29.000771,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL VEHBİ KOÇ VAKFI AMERİKAN HASTANESİ",
+    "short_name": "Özel Amerikan",
+    "lat": 41.052995,
+    "lon": 28.995533,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL OSMANOĞLU HASTANESİ",
+    "short_name": "ÖZEL OSMANOĞLU HASTANESİ",
+    "lat": 41.063065,
+    "lon": 28.988408,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MEMORİAL ŞİŞLİ HASTANESİ",
+    "short_name": "Özel Memorial Şişli",
+    "lat": 41.061484,
+    "lon": 28.97237,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL TANFER HASTANESİ",
+    "short_name": "ÖZEL TANFER HASTANESİ",
+    "lat": 41.062912,
+    "lon": 28.994568,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL TÜRKİYE GAZETESİ HASTANESİ",
+    "short_name": "ÖZEL TÜRKİYE GAZETESİ HASTANESİ",
+    "lat": 41.066512,
+    "lon": 28.981064,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MECİDİYEKÖY ÇEVRE HASTANESİ",
+    "short_name": "ÖZEL MECİDİYEKÖY ÇEVRE HASTANESİ",
+    "lat": 41.067296,
+    "lon": 29.001454,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL İSTANBUL CERRAHİ HASTANESİ",
+    "short_name": "İst. Tema (BHT CLINIC)",
+    "lat": 41.05556,
+    "lon": 28.99795,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL İSTANBUL FLORENCE NİGTINGALE HASTANESİ",
+    "short_name": "Özel İstanbul Fng",
+    "lat": 41.068953,
+    "lon": 28.983695,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL NİŞANTAŞI HASTANESİ",
+    "short_name": "ÖZEL NİŞANTAŞI HASTANESİ",
+    "lat": 41.054867,
+    "lon": 28.996185,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ŞİŞLİ KOLAN İNTERNATİONAL HOSPİTAL HASTANESİ",
+    "short_name": "Özel Büyükçekmece Kolan ",
+    "lat": 41.064912,
+    "lon": 28.980439,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL ACIBADEM TAKSİM HASTANESİ",
+    "short_name": "Özel Acıbadem Taksim ",
+    "lat": 41.041195,
+    "lon": 28.982001,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI TUZLA DEVLET HASTANESİ",
+    "short_name": "Başakşehir Devlet",
+    "lat": 40.844172,
+    "lon": 29.303437,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL TUSA HASTANESİ",
+    "short_name": "ÖZEL TUSA HASTANESİ",
+    "lat": 40.847818,
+    "lon": 29.29391,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL MERCAN HASTANESİ",
+    "short_name": "ÖZEL MERCAN HASTANESİ",
+    "lat": 40.82862,
+    "lon": 29.307825,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "OKAN ÜNİVERSİTESİ SAĞLIK UYGULAMA VE ARAŞTIRMA MERKEZİ",
+    "short_name": "İstinye Üniv Ek Kampüs (GOP M.Park)",
+    "lat": 40.8496,
+    "lon": 29.301698,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI ÜMRANİYE EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "-",
+    "lat": 41.03213,
+    "lon": 29.102056,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL NP BEYİN HASTANESİ",
+    "short_name": "ÖZEL NP BEYİN HASTANESİ",
+    "lat": 41.028905,
+    "lon": 29.114221,
+    "level": 1,
+    "specializations": [
+      "neurological"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL AFİYET HASTANESİ",
+    "short_name": "ÖZEL AFİYET HASTANESİ",
+    "lat": 41.024058,
+    "lon": 29.084036,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ERDEM HASTANESİ",
+    "short_name": "Özel Güneşli Erdem",
+    "lat": 41.027926,
+    "lon": 29.120229,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL ATLAS HASTANESİ",
+    "short_name": "ÖZEL ATLAS HASTANESİ",
+    "lat": 41.024194,
+    "lon": 29.104266,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL HİSAR İNTERCONTİNENTAL HOSPİTAL HASTANESİ",
+    "short_name": "ÖZEL HİSAR İNTERCONTİNENTAL HOSPİTAL HASTANESİ",
+    "lat": 41.016895,
+    "lon": 29.094193,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL HİSAR ÇAMLICA HASTANESİ",
+    "short_name": "ÖZEL HİSAR ÇAMLICA HASTANESİ",
+    "lat": 41.016774,
+    "lon": 29.094301,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "DR. SİYAMİ ERSEK GÖĞÜS KALP VE DAMAR CERRAHİSİ EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "-",
+    "lat": 41.003912,
+    "lon": 29.024343,
+    "level": 2,
+    "specializations": [
+      "cardiac",
+      "respiratory",
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI İSTANBUL HAYDARPAŞA NUMUNE EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "-",
+    "lat": 41.004715,
+    "lon": 29.023823,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "HAYDARPAŞA NUMUNE EĞİTİM VE ARAŞTIRMA HASTANESİ VALİDEBAĞ EK HİZMET BİNASI",
+    "short_name": "-",
+    "lat": 41.011926,
+    "lon": 29.040753,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ZEYNEP KAMİL KADIN VE ÇOCUK HASTALIKLARI EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "ZEYNEP KAMİL KADIN VE ÇOCUK HASTALIKLARI EĞİTİM VE",
+    "lat": 41.015279,
+    "lon": 29.025708,
+    "level": 1,
+    "specializations": [
+      "pediatric",
+      "obstetric",
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "SULTAN 2.ABDÜLHAMİD HAN EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "SULTAN 2.ABDÜLHAMİD HAN EĞİTİM VE ARAŞTIRMA HASTAN",
+    "lat": 41.00131,
+    "lon": 29.019755,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÜSKÜDAR DEVLET HASTANESİ",
+    "short_name": "ÜSKÜDAR DEVLET HASTANESİ",
+    "lat": 41.015131,
+    "lon": 29.038193,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ACADEMİC HOSPITAL HASTANESİ",
+    "short_name": "Özel  Avrupa Hospital",
+    "lat": 41.019985,
+    "lon": 29.034685,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL ÜSKÜDAR HOSPİTALTÜRK HASTANESİ",
+    "short_name": "ÖZEL ÜSKÜDAR HOSPİTALTÜRK HASTANESİ",
+    "lat": 41.025948,
+    "lon": 29.021841,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL VENİ VİDİ HASTANESİ ÜSKÜDAR",
+    "short_name": "ÖZEL VENİ VİDİ HASTANESİ ÜSKÜDAR",
+    "lat": 41.021442,
+    "lon": 29.015884,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL HÜRREM SULTAN HASTANESİ",
+    "short_name": "Özel Medigold Sultan",
+    "lat": 41.023066,
+    "lon": 29.017305,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL MEDİCANA HOSPITALS ÇAMLICA HASTANESİ",
+    "short_name": "ÖZEL MEDİCANA HOSPITALS ÇAMLICA HASTANESİ",
+    "lat": 41.024572,
+    "lon": 29.083873,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ÇAMLICA ERDEM HASTANESİ",
+    "short_name": "Özel Güneşli Erdem",
+    "lat": 41.025529,
+    "lon": 29.082573,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL MOODİST HASTANESİ",
+    "short_name": "ÖZEL MOODİST HASTANESİ",
+    "lat": 41.002197,
+    "lon": 29.053339,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL ACIBADEM ALTUNİZADE HASTANESİ",
+    "short_name": "Özel Acıbadem Fulya ",
+    "lat": 41.019223,
+    "lon": 29.045675,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ÖZEL MEDİVİA HOSPİTAL HASTANESİ",
+    "short_name": "Özel Bahat Hospital",
+    "lat": 41.052332,
+    "lon": 29.076033,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "İSTANBUL BAŞKENT ÜNİVERSİTESİ İSTANBUL SAĞLIK UYGULAMA VE ARAŞTIRMA MERKEZİ",
+    "short_name": "İstinye Üniv Ek Kampüs (GOP M.Park)",
+    "lat": 41.024265,
+    "lon": 29.040932,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL YEDİTEPE ÜNİVERSİTESİ KOŞUYOLU HASTANESİ",
+    "short_name": "İSTANBUL YEDİTEPE ÜNİVERSİTESİ KOŞUYOLU HASTANESİ",
+    "lat": 41.004069,
+    "lon": 29.031714,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "İSTANBUL MEDİPOL ÜNİVERSİTESİ ÇAMLICA SAĞLIK EĞİTİM UYGULAMA MERKEZİ",
+    "short_name": "Özel Medipol Esenler",
+    "lat": 41.023591,
+    "lon": 29.081988,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "YEDİKULE GÖĞÜS HASTALIKLARI VE GÖĞÜS CERRAHİSİ EĞİTİM VE RAŞTIRMA HASTANESİ",
+    "short_name": "YEDİKULE GÖĞÜS HASTALIKLARI VE GÖĞÜS CERRAHİSİ EĞİ",
+    "lat": 41.003583,
+    "lon": 28.915446,
+    "level": 1,
+    "specializations": [
+      "respiratory",
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL SURP PIRGİÇ ERMENİ HASTANESİ",
+    "short_name": "Özel Yed. Surp Pırgiç Erm ",
+    "lat": 40.994085,
+    "lon": 28.914829,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "ÖZEL İSTANBUL BALIKLI RUM HASTANESİ",
+    "short_name": "ÖZEL İSTANBUL BALIKLI RUM HASTANESİ",
+    "lat": 40.999721,
+    "lon": 28.917769,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL SANTE PLUS HASTANESİ",
+    "short_name": "ÖZEL SANTE PLUS HASTANESİ",
+    "lat": 40.998661,
+    "lon": 28.894283,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "ÖZEL AVRASYA HASTANESİ",
+    "short_name": "Özel Avrasya Zeytinburnu",
+    "lat": 41.00332,
+    "lon": 28.906653,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "İSTANBUL KOÇ ÜNİVERSİTESİ SAĞLIK EĞİTİM VE UYGULAMA MERKEZİ",
+    "short_name": "Koç Üniversitesi",
+    "lat": 41.02386,
+    "lon": 28.917469,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "BİRUNİ ÜNİVERSİTESİ DİŞ HASTANESİ",
+    "short_name": "Özel Biruni Üniversitesi ",
+    "lat": 41.018162,
+    "lon": 28.917081,
+    "level": 3,
+    "specializations": [
+      "dental",
+      "general"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "(EK KAMPÜS ADALAR) İSTANBUL KARTAL DR.LÜTFİ KIRDAR ŞEHİR HASTANESİ  DR.HÜSAMETTİN KURAL BÜYÜKADA DH",
+    "short_name": "(EK KAMPÜS ADALAR) İSTANBUL KARTAL DR.LÜTFİ KIRDAR",
+    "lat": 40.870191,
+    "lon": 29.12802,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  },
+  {
+    "name": "(EK KAMPÜS) PROF. DR. ASAF ATASEVEN EK HİZMET BİNASI",
+    "short_name": "Cerrahpaşa Tıp Fakültesi Prof. Dr. Murat Dilmener Hastanesi",
+    "lat": 40.950894,
+    "lon": 29.138601,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI İSTANBUL SULTAN 2. ABDÜLHAMİD HAN EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Sultangazi Haseki EAH",
+    "lat": 41.001247,
+    "lon": 29.019804,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI İSTANBUL SULTAN 2. ABDÜLHAMİD HAN EĞİTİM VE ARAŞTIRMA HASTANESİ",
+    "short_name": "Sultangazi Haseki EAH",
+    "lat": 41.001247,
+    "lon": 29.019804,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "T.C. SAĞLIK BAKANLIĞI ÇERKEZKÖY DEVLET HASTANESİ",
+    "short_name": "-",
+    "lat": 41.284,
+    "lon": 28.011,
+    "level": 2,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.12,
+    "avg_approval_min": 6
+  },
+  {
+    "name": "İSTANBUL İSTİNYE ÜNİVERSİTESİ SAĞLIK UYGULAMA VE ARAŞTIRMA MERKEZİ",
+    "short_name": "İstinye Üniv Ek Kampüs (GOP M.Park)",
+    "lat": 41.056225,
+    "lon": 28.671953,
+    "level": 3,
+    "specializations": [
+      "general",
+      "cardiac",
+      "trauma",
+      "neurological"
+    ],
+    "refusal_rate": 0.08,
+    "avg_approval_min": 4
+  },
+  {
+    "name": "ESENYURT DEVLET HASTANESİ HALE İSHAKOĞLU KIZILAY EK BİNASI",
+    "short_name": "ESENYURT DEVLET HASTANESİ HALE İSHAKOĞLU KIZILAY E",
+    "lat": 41.032313,
+    "lon": 28.68306,
+    "level": 1,
+    "specializations": [
+      "general"
+    ],
+    "refusal_rate": 0.15,
+    "avg_approval_min": 8
+  }
+]

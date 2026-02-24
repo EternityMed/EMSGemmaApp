@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: gemma112-dispatch
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.fastapi_app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: INFERENCE_MODE
+        value: dr7ai
+      - key: DR7AI_API_KEY
+        sync: false
+      - key: DR7AI_MODEL
+        value: medgemma-27b-it

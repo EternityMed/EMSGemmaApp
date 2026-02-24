@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TriageGemma — 112 Call Simulator</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+body{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+}
+:root{
+  --bubble-dispatcher:#E3F2FD;
+  --bubble-caller:#F5F5F5;
+}
+
+/* Header */
+.header{
+  width:100%;padding:24px 24px 16px;
+  background:linear-gradient(135deg,#1565C0,#1E88E5);
+  border-radius:0;box-shadow:0 4px 16px rgba(21,101,192,.2);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.header-left{text-align:left}
+.header h1{font-size:1.3rem;font-weight:700;letter-spacing:-.5px;color:#fff;-webkit-text-fill-color:#fff;background:none}
+.header .subtitle{color:rgba(255,255,255,.7);font-size:.78rem;margin-top:3px}
+.header .badge{
+  display:inline-block;margin-top:6px;
+  border-radius:20px;padding:3px 12px;font-size:.68rem;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);
+  color:#fff;font-weight:700;letter-spacing:.5px;
+}
+.header-right{display:flex;align-items:center;gap:10px}
+.header-nav-link{
+  display:inline-flex;align-items:center;gap:4px;padding:6px 14px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  border-radius:6px;font-size:.78rem;font-weight:600;
+  text-decoration:none;color:rgba(255,255,255,.9);transition:background .15s;
+}
+.header-nav-link:hover{background:rgba(255,255,255,.25)}
+
+/* Chat container */
+.chat-wrap{
+  flex:1;width:100%;max-width:900px;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.chat-messages{
+  flex:1;overflow-y:auto;padding:16px;
+  display:flex;flex-direction:column;gap:10px;
+}
+
+/* Bubbles */
+.bubble{
+  max-width:80%;padding:12px 16px;border-radius:16px;
+  font-size:.88rem;line-height:1.6;word-wrap:break-word;
+  animation:fadeIn .3s ease;box-shadow:var(--shadow-sm);
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.bubble.dispatcher{
+  align-self:flex-start;background:linear-gradient(135deg,#E3F2FD,#BBDEFB);
+  border-bottom-left-radius:4px;border:1px solid rgba(30,136,229,.1);
+}
+.bubble.caller{
+  align-self:flex-end;background:var(--bg-card);
+  border:1.5px solid var(--border);border-bottom-right-radius:4px;
+}
+.bubble .label{
+  font-size:.68rem;font-weight:600;letter-spacing:.5px;
+  margin-bottom:4px;text-transform:uppercase;
+}
+.bubble.dispatcher .label{color:var(--accent)}
+.bubble.caller .label{color:var(--text-muted)}
+
+/* Status indicator */
+.status-indicator{
+  align-self:center;font-size:.78rem;color:var(--text-muted);
+  padding:6px 14px;background:var(--bg-input);border-radius:16px;
+  display:none;align-items:center;gap:6px;
+}
+.status-indicator.active{display:flex}
+.status-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--accent);
+}
+.status-dot.recording{background:var(--red);animation:pulse 1s infinite}
+.status-dot.processing{background:var(--yellow);animation:pulse .6s infinite}
+.status-dot.speaking{background:var(--green);animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* Input area */
+.input-area{
+  width:100%;max-width:900px;padding:14px 16px;
+  border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:10px;
+  background:var(--bg-card);box-shadow:0 -2px 8px rgba(0,0,0,.04);
+}
+.input-row{display:flex;gap:8px;align-items:center}
+
+/* Mic button */
+.mic-btn{
+  width:56px;height:56px;border-radius:50%;border:2px solid var(--border);
+  background:var(--bg-card);color:var(--text);font-size:1.4rem;
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;box-shadow:var(--shadow-md);
+}
+.mic-btn:hover{border-color:var(--accent);background:var(--bg-input);box-shadow:0 4px 12px rgba(30,136,229,.15)}
+.mic-btn.recording{
+  border-color:var(--red);background:rgba(229,57,53,.15);
+  animation:mic-pulse 1s infinite;
+}
+@keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.3)}50%{box-shadow:0 0 0 12px rgba(229,57,53,0)}}
+.mic-btn:disabled{opacity:.4;cursor:not-allowed;animation:none}
+
+/* Text input */
+.text-input{
+  flex:1;background:var(--bg-input);border:1.5px solid var(--border);
+  border-radius:var(--radius-sm);padding:10px 14px;color:var(--text);font-size:.88rem;
+  font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.text-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,136,229,.1)}
+.text-input:disabled{opacity:.4}
+.send-btn{
+  padding:10px 20px;background:linear-gradient(135deg,#1565C0,#1E88E5);color:#fff;border:none;
+  border-radius:var(--radius-sm);font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:all .2s;flex-shrink:0;box-shadow:0 3px 10px rgba(21,101,192,.3);
+}
+.send-btn:hover{box-shadow:0 4px 10px rgba(30,136,229,.35);transform:translateY(-1px)}
+.send-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Dispatch card */
+.dispatch-card{
+  width:100%;max-width:900px;margin:0 auto;padding:0 16px 20px;
+  display:none;
+}
+.dispatch-card.visible{display:block}
+.dispatch-inner{
+  background:var(--bg-card);border:1px solid var(--border-light);
+  border-radius:var(--radius);padding:20px;
+  animation:fadeIn .5s ease;box-shadow:var(--shadow-md);
+}
+.dispatch-inner h3{font-size:1rem;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.dispatch-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dispatch-item{
+  background:var(--bg-input);border-radius:var(--radius-sm);padding:12px 14px;
+  border:1px solid var(--border-light);
+}
+.dispatch-item .di-label{font-size:.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.dispatch-item .di-val{font-size:.92rem;font-weight:600}
+.dispatch-item.full{grid-column:1/-1}
+
+/* Case ID banner */
+.case-id-banner{
+  background:var(--accent-light);border:1.5px solid rgba(30,136,229,.2);
+  border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:14px;
+  text-align:center;
+}
+.case-id-banner .case-id{
+  font-family:'Courier New',monospace;font-size:1.4rem;font-weight:700;
+  color:var(--accent);letter-spacing:2px;
+}
+.case-id-banner .case-id-hint{
+  font-size:.7rem;color:var(--text-muted);margin-top:4px;
+}
+
+/* Fraud warning */
+.fraud-banner{
+  border-radius:8px;padding:10px 14px;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;font-size:.82rem;
+}
+.fraud-banner.flagged{
+  background:rgba(255,193,7,.1);border:1px solid rgba(255,193,7,.3);color:var(--yellow);
+}
+.fraud-banner.clear{
+  background:rgba(76,175,80,.08);border:1px solid rgba(76,175,80,.2);color:var(--green);
+}
+
+/* TTS toggle */
+.tts-toggle{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;padding:6px 12px;cursor:pointer;
+  font-size:.75rem;color:rgba(255,255,255,.9);transition:all .15s;
+  user-select:none;
+}
+.tts-toggle:hover{background:rgba(255,255,255,.25);color:#fff}
+.tts-toggle.active{border-color:rgba(76,175,80,.7);color:#fff;background:rgba(76,175,80,.25)}
+.tts-toggle .tts-icon{font-size:1rem}
+
+/* Speaking glow on dispatcher bubbles */
+.bubble.dispatcher.speaking{
+  box-shadow:0 0 12px rgba(76,175,80,.25);
+  border:1px solid rgba(76,175,80,.3);
+}
+
+/* Action buttons */
+.action-row{
+  display:flex;gap:10px;justify-content:center;
+  padding:8px 16px 16px;max-width:900px;width:100%;
+}
+.action-btn{
+  padding:10px 20px;border-radius:8px;font-size:.85rem;font-weight:600;
+  cursor:pointer;border:1px solid var(--border);transition:all .15s;
+  text-decoration:none;
+}
+.action-btn.primary{background:linear-gradient(135deg,var(--accent),#1565C0);color:#fff;border-color:transparent;box-shadow:0 2px 6px rgba(30,136,229,.25)}
+.action-btn.primary:hover{background:var(--accent-hover)}
+.action-btn.secondary{background:var(--bg-card);color:var(--text)}
+.action-btn.secondary:hover{background:var(--bg-input)}
+
+/* Responsive */
+@media(max-width:480px){
+  .bubble{max-width:90%}
+  .dispatch-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <h1>TriageGemma &mdash; 112 Call Simulator</h1>
+    <div class="subtitle">MedASR + MedGemma Voice Pipeline</div>
+    <span class="badge">TEAM ETERNITY</span>
+  </div>
+  <div class="header-right">
+    <button class="tts-toggle active" id="tts-toggle" title="Toggle dispatcher voice">
+      <span class="tts-icon" id="tts-icon">&#128266;</span>
+      <span id="tts-label">Voice ON</span>
+    </button>
+    <a href="/" class="header-nav-link">&larr; Dashboard</a>
+  </div>
+</div>
+
+<div class="chat-wrap">
+  <div class="chat-messages" id="chat-messages">
+    <div id="empty-chat" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--text-muted)">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--bg-input);border:2px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:1.8rem">📞</div>
+      <div style="font-size:.92rem;font-weight:600">Start a conversation</div>
+      <div style="font-size:.78rem;max-width:280px;text-align:center;line-height:1.5">Type a message or use the microphone to simulate a 112 emergency call</div>
+    </div>
+  </div>
+  <div class="status-indicator" id="status-indicator">
+    <span class="status-dot" id="status-dot"></span>
+    <span id="status-text">Ready</span>
+  </div>
+</div>
+
+<div class="input-area" id="input-area">
+  <div class="input-row">
+    <button class="mic-btn" id="mic-btn" title="Click to start/stop recording">&#127908;</button>
+    <input class="text-input" id="text-input" type="text" placeholder="Type your message..." autocomplete="off">
+    <button class="send-btn" id="send-btn">Send</button>
+  </div>
+</div>
+
+<div class="dispatch-card" id="dispatch-card"></div>
+
+<div class="action-row" id="action-row">
+  <a href="/" class="action-btn secondary" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--bg-input);border:1px solid var(--border);border-radius:6px;color:var(--text);text-decoration:none;font-size:.82rem;font-weight:600">&larr; Back to Dashboard</a>
+  <button class="action-btn secondary" id="end-call-btn" style="display:none" onclick="endCall()">End Call</button>
+  <button class="action-btn primary" id="new-call-btn" style="display:none" onclick="startNewCall()">New Call</button>
+</div>
+
+<script>
+/* ── State ── */
+let sessionId = null;
+let mediaRecorder = null;
+let audioChunks = [];
+let isRecording = false;
+let isProcessing = false;
+
+const chatMessages = document.getElementById('chat-messages');
+const micBtn = document.getElementById('mic-btn');
+const textInput = document.getElementById('text-input');
+const sendBtn = document.getElementById('send-btn');
+const statusIndicator = document.getElementById('status-indicator');
+const statusDot = document.getElementById('status-dot');
+const statusText = document.getElementById('status-text');
+const dispatchCard = document.getElementById('dispatch-card');
+const newCallBtn = document.getElementById('new-call-btn');
+const endCallBtn = document.getElementById('end-call-btn');
+const inputArea = document.getElementById('input-area');
+
+/* ── Helpers ── */
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+function addBubble(text, type) {
+  document.getElementById('empty-chat').style.display='none';
+  const bubble = document.createElement('div');
+  bubble.className = `bubble ${type}`;
+  const label = type === 'dispatcher' ? '112 Dispatcher' : 'Caller';
+  bubble.innerHTML = `<div class="label">${label}</div>${esc(text)}`;
+  chatMessages.appendChild(bubble);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  return bubble;
+}
+
+function setStatus(mode, text) {
+  if (!mode) {
+    statusIndicator.classList.remove('active');
+    return;
+  }
+  statusIndicator.classList.add('active');
+  statusDot.className = `status-dot ${mode}`;
+  statusText.textContent = text;
+}
+
+function setInputEnabled(enabled) {
+  micBtn.disabled = !enabled;
+  textInput.disabled = !enabled;
+  sendBtn.disabled = !enabled;
+}
+
+function disableInputPermanently() {
+  setInputEnabled(false);
+  inputArea.style.opacity = '0.4';
+  newCallBtn.style.display = 'inline-block';
+}
+
+/* ── TTS (Text-to-Speech for dispatcher voice) ── */
+let ttsEnabled = true;
+let ttsVoice = null;
+let currentSpeakingBubble = null;
+
+const ttsToggle = document.getElementById('tts-toggle');
+const ttsIcon = document.getElementById('tts-icon');
+const ttsLabel = document.getElementById('tts-label');
+
+ttsToggle.addEventListener('click', () => {
+  ttsEnabled = !ttsEnabled;
+  if (ttsEnabled) {
+    ttsToggle.classList.add('active');
+    ttsIcon.innerHTML = '&#128266;';
+    ttsLabel.textContent = 'Voice ON';
+  } else {
+    ttsToggle.classList.remove('active');
+    ttsIcon.innerHTML = '&#128263;';
+    ttsLabel.textContent = 'Voice OFF';
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (currentSpeakingBubble) currentSpeakingBubble.classList.remove('speaking');
+    setStatus(null);
+  }
+});
+
+function pickVoice() {
+  if (ttsVoice) return ttsVoice;
+  if (!window.speechSynthesis) return null;
+  const voices = speechSynthesis.getVoices();
+  // Prefer a female English voice for professional dispatcher feel
+  ttsVoice = voices.find(v => v.lang.startsWith('en') && v.name.toLowerCase().includes('female'))
+    || voices.find(v => v.lang.startsWith('en-US'))
+    || voices.find(v => v.lang.startsWith('en-GB'))
+    || voices.find(v => v.lang.startsWith('en'))
+    || voices[0] || null;
+  return ttsVoice;
+}
+
+function speak(text, bubbleEl) {
+  if (!ttsEnabled || !window.speechSynthesis || !text) return;
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  const voice = pickVoice();
+  if (voice) utterance.voice = voice;
+  utterance.rate = 0.95;
+  utterance.pitch = 1.0;
+  utterance.onstart = () => {
+    setStatus('speaking', 'Dispatcher speaking...');
+    if (bubbleEl) { bubbleEl.classList.add('speaking'); currentSpeakingBubble = bubbleEl; }
+  };
+  utterance.onend = () => {
+    setStatus(null);
+    if (currentSpeakingBubble) { currentSpeakingBubble.classList.remove('speaking'); currentSpeakingBubble = null; }
+  };
+  utterance.onerror = () => {
+    setStatus(null);
+    if (currentSpeakingBubble) { currentSpeakingBubble.classList.remove('speaking'); currentSpeakingBubble = null; }
+  };
+  speechSynthesis.speak(utterance);
+}
+
+// Preload voices
+if (window.speechSynthesis) {
+  speechSynthesis.onvoiceschanged = () => { ttsVoice = null; pickVoice(); };
+  speechSynthesis.getVoices();
+}
+
+/* ── Browser Geolocation ── */
+let callerGPS = null;
+function getCallerLocation() {
+  return new Promise(resolve => {
+    if (!navigator.geolocation) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      pos => { callerGPS = {lat: pos.coords.latitude, lon: pos.coords.longitude}; resolve(callerGPS); },
+      () => resolve(null),
+      {timeout: 5000, maximumAge: 60000}
+    );
+  });
+}
+
+/* ── Session Start ── */
+async function startSession() {
+  setStatus('processing', 'Getting location...');
+  setInputEnabled(false);
+
+  // Get caller location from browser
+  await getCallerLocation();
+
+  setStatus('processing', 'Connecting to dispatcher...');
+  try {
+    const body = callerGPS ? callerGPS : {};
+    const res = await fetch('/api/call/start', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    sessionId = data.session_id;
+    const greetBubble = addBubble(data.greeting_text, 'dispatcher');
+    setStatus(null);
+    setInputEnabled(true);
+    textInput.focus();
+    speak(data.greeting_text, greetBubble);
+  } catch (e) {
+    console.error('Failed to start session', e);
+    setStatus(null);
+    addBubble('Failed to connect to dispatcher. Please refresh the page.', 'dispatcher');
+  }
+}
+
+/* ── Handle Response ── */
+function handleResponse(data) {
+  if (data.error) {
+    addBubble('Error: ' + data.error, 'dispatcher');
+    setStatus(null);
+    setInputEnabled(true);
+    return;
+  }
+
+  // Show caller transcript
+  addBubble(data.transcript, 'caller');
+
+  if (data.type === 'urgent_dispatch') {
+    // URGENT: Show dispatch card but KEEP CHAT ACTIVE for first-aid instructions
+    const urgentBubble = addBubble('URGENT — Ambulance dispatched immediately!', 'dispatcher');
+    speak('URGENT — Ambulance dispatched immediately!', urgentBubble);
+    if (data.response_text) {
+      const instrBubble = addBubble(data.response_text, 'dispatcher');
+      // Speak instructions after urgent announcement
+      setTimeout(() => speak(data.response_text, instrBubble), 2500);
+    }
+    setStatus('processing', 'Dispatching...');
+    renderDispatchCard(data.patient_data, data.dispatch_result);
+    // Show address warning for urgent dispatches (always GPS-based)
+    const addrWarn = addBubble('Address unconfirmed — dispatched to GPS location. Command center will confirm the address.', 'dispatcher');
+    addrWarn.style.borderLeft = '3px solid #FF9800';
+    addrWarn.style.background = 'rgba(255, 152, 0, 0.15)';
+    // Keep input active — call continues for briefing
+    setTimeout(() => { setStatus(null); setInputEnabled(true); textInput.focus(); }, 1500);
+
+  } else if (data.type === 'briefing') {
+    // Continued first-aid briefing after urgent dispatch
+    const briefBubble = addBubble(data.response_text, 'dispatcher');
+    speak(data.response_text, briefBubble);
+    setStatus(null);
+    setInputEnabled(true);
+    textInput.focus();
+
+  } else if (data.type === 'redirect_to_consultant') {
+    // Redirected to consultant — show awaiting-consultant card (NO ambulance dispatched)
+    const reason = data.redirect_reason === 'fraud_flagged'
+      ? 'Fraud indicators detected — redirecting to consultant doctor.'
+      : 'Non-emergency case — redirecting to consultant doctor for assessment.';
+    const redirBubble = addBubble(reason, 'dispatcher');
+    speak(reason, redirBubble);
+
+    // Build awaiting-consultant card instead of dispatch card
+    const dr = data.dispatch_result || {};
+    const pd = data.patient_data || {};
+    const t = dr.triage || {};
+    const f = dr.fraud || {};
+    const caseId = dr.case_id || '';
+    const fraudBanner = f.is_flagged
+      ? `<div style="background:rgba(255,193,7,.15);border:1px solid #FFC107;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:.82rem;color:#FFC107">Fraud flagged: ${(f.flags||[]).join(', ')}</div>`
+      : '';
+    const consultantCard = `
+      <div style="background:var(--surface);border:1px solid #FF9800;border-radius:10px;padding:14px 16px;margin:10px 0;max-width:420px">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span class="pulse-dot" style="width:10px;height:10px;border-radius:50%;background:#FF9800;display:inline-block"></span>
+          <strong style="color:#FF9800;font-size:.95rem">Awaiting Consultant Review</strong>
+        </div>
+        ${fraudBanner}
+        <div style="font-size:.82rem;color:var(--text-muted);line-height:1.5">
+          ${caseId ? `<div><strong>Case:</strong> ${caseId}</div>` : ''}
+          <div><strong>Triage:</strong> ${t.triage_level || 'GREEN'} — Urgency ${t.urgency_score || '?'}/10</div>
+          <div><strong>Reasoning:</strong> ${t.clinical_reasoning || 'N/A'}</div>
+        </div>
+        <div style="margin-top:10px;padding:8px;background:rgba(255,152,0,.1);border-radius:6px;font-size:.8rem;color:#FF9800">
+          Waiting for consultant approval — no ambulance dispatched yet.
+        </div>
+      </div>
+      <style>.pulse-dot{animation:pulse-glow 1.5s ease-in-out infinite}@keyframes pulse-glow{0%,100%{opacity:1;box-shadow:0 0 4px #FF9800}50%{opacity:.4;box-shadow:0 0 8px #FF9800}}</style>
+    `;
+    const cardWrap = document.createElement('div');
+    cardWrap.innerHTML = consultantCard;
+    document.getElementById('chat-messages').appendChild(cardWrap);
+
+    if (caseId) {
+      const waitMsg = `Case ${caseId} — A consultant doctor will review your call shortly. Please stay on the line.`;
+      const waitBubble = addBubble(waitMsg, 'dispatcher');
+      setTimeout(() => speak(waitMsg, waitBubble), 3000);
+    }
+    setStatus('processing', 'Waiting for consultant...');
+    // Keep input active — consultant may message through the session
+    setInputEnabled(true);
+
+  } else if (data.type === 'fraud_warning') {
+    // Fraud warning — warn the caller, keep input active for one more chance
+    const warnBubble = addBubble(data.response_text, 'dispatcher');
+    warnBubble.style.borderLeft = '3px solid #FFC107';
+    warnBubble.style.background = 'rgba(255, 193, 7, 0.15)';
+    speak(data.response_text, warnBubble);
+    setStatus('warning', 'Non-emergency detected');
+    setTimeout(() => { setStatus(null); setInputEnabled(true); textInput.focus(); }, 2000);
+
+  } else if (data.type === 'fraud_termination') {
+    // Fraud termination — call terminated, disable input
+    const termBubble = addBubble(data.response_text, 'dispatcher');
+    termBubble.style.borderLeft = '3px solid #E53935';
+    termBubble.style.background = 'rgba(229, 57, 53, 0.15)';
+    speak(data.response_text, termBubble);
+    if (data.case_id) {
+      addBubble('Call logged as: ' + data.case_id, 'dispatcher');
+    }
+    setStatus('error', 'Call terminated — no emergency reported');
+    disableInputPermanently();
+
+  } else if (data.type === 'dispatch_address_unconfirmed') {
+    // Address unconfirmed — dispatched to GPS, command center will confirm
+    addBubble('Ambulance dispatched to GPS — address unconfirmed.', 'dispatcher');
+    setStatus('processing', 'Dispatching...');
+    renderDispatchCard(data.patient_data, data.dispatch_result);
+    const warnBanner = addBubble('Address unconfirmed — dispatched to GPS location. Command center will confirm the address.', 'dispatcher');
+    warnBanner.style.borderLeft = '3px solid #FF9800';
+    warnBanner.style.background = 'rgba(255, 152, 0, 0.15)';
+    if (data.response_text) {
+      const briefBubble = addBubble(data.response_text, 'dispatcher');
+      speak(data.response_text, briefBubble);
+    }
+    setTimeout(() => { setStatus(null); setInputEnabled(true); textInput.focus(); }, 1500);
+
+  } else if (data.type === 'duplicate_suspected') {
+    // Duplicate incident suspected — under review by command center
+    const dupBubble = addBubble(data.response_text, 'dispatcher');
+    dupBubble.style.borderLeft = '3px solid #FF9800';
+    dupBubble.style.background = 'rgba(255, 152, 0, 0.15)';
+    speak(data.response_text, dupBubble);
+    const match = data.duplicate_match || {};
+    const infoHtml = `<div class="dispatch-inner" style="border-color:#FF9800">
+      <h3>Duplicate Incident Review</h3>
+      <div class="dispatch-grid">
+        <div class="dispatch-item"><div class="di-label">Original Case</div><div class="di-val">${esc(match.original_case_id || '?')}</div></div>
+        <div class="dispatch-item"><div class="di-label">Similarity</div><div class="di-val">${match.similarity_score ? (match.similarity_score * 100).toFixed(0) + '%' : '?'}</div></div>
+        <div class="dispatch-item"><div class="di-label">Distance</div><div class="di-val">${match.distance_m ? match.distance_m.toFixed(0) + 'm' : '?'}</div></div>
+        <div class="dispatch-item full"><div class="di-label">Status</div><div class="di-val" style="color:#FF9800">Under review by Command Center</div></div>
+      </div>
+    </div>`;
+    dispatchCard.innerHTML = infoHtml;
+    dispatchCard.classList.add('visible');
+    setStatus(null);
+    setInputEnabled(true);
+
+  } else if (data.type === 'disaster_queued') {
+    // Disaster mode — case triaged and queued
+    const respBubble = addBubble(data.response_text, 'dispatcher');
+    speak(data.response_text, respBubble);
+
+    // Show disaster queue info card
+    const qe = data.queue_entry || {};
+    const level = data.triage_level || 'UNKNOWN';
+    const score = data.priority_score || 0;
+    const queueId = qe.queue_id || '';
+    const teamInfo = qe.assigned_team ? `Team ${qe.assigned_team} dispatched` : 'Waiting for available team';
+    const clusterNote = data.cluster_info ? `Merged with ${data.cluster_info.caller_count} reports in area` : '';
+    const selfEvac = qe.status === 'self_evacuate';
+
+    let cardHtml = `<div class="dispatch-inner">
+      <h3><span style="font-size:1.2rem">${selfEvac ? '&#128694;' : '&#128680;'}</span> Disaster Triage Result</h3>
+      ${queueId ? `<div class="case-id-banner"><div class="case-id">${esc(queueId)}</div><div class="case-id-hint">Disaster Queue ID</div></div>` : ''}
+      <div class="dispatch-grid">
+        <div class="dispatch-item">
+          <div class="di-label">Triage Level</div>
+          <div class="di-val"><span class="triage-pill ${level}">${level}</span></div>
+        </div>
+        <div class="dispatch-item">
+          <div class="di-label">Priority Score</div>
+          <div class="di-val">${score}</div>
+        </div>
+        <div class="dispatch-item full">
+          <div class="di-label">Status</div>
+          <div class="di-val">${selfEvac ? 'Self-Evacuate' : teamInfo}</div>
+        </div>
+        ${selfEvac && qe.auto_response ? `<div class="dispatch-item full"><div class="di-label">Instructions</div><div class="di-val" style="font-weight:400;font-size:.82rem">${esc(qe.auto_response)}</div></div>` : ''}
+        ${clusterNote ? `<div class="dispatch-item full"><div class="di-label">Cluster</div><div class="di-val" style="font-weight:400;font-size:.82rem">${esc(clusterNote)}</div></div>` : ''}
+      </div>
+    </div>`;
+    dispatchCard.innerHTML = cardHtml;
+    dispatchCard.classList.add('visible');
+
+    setStatus(null);
+    disableInputPermanently();
+
+  } else if (data.type === 'dispatch') {
+    // Normal dispatch — show result but KEEP CALL ACTIVE for details collection
+    addBubble('Ambulance dispatched — continuing call for additional details.', 'dispatcher');
+    setStatus('processing', 'Dispatching...');
+    renderDispatchCard(data.patient_data, data.dispatch_result);
+    // Keep input active — dispatcher will continue asking for details useful for paramedic
+    setTimeout(() => { setStatus(null); setInputEnabled(true); textInput.focus(); }, 1500);
+
+  } else {
+    // Normal question/answer
+    const qaBubble = addBubble(data.response_text, 'dispatcher');
+    speak(data.response_text, qaBubble);
+  }
+}
+
+/* ── Audio Recording (Click-to-Toggle) ── */
+let micStream = null; // Persistent mic stream
+const micMimeType = (function() {
+  const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4'];
+  for (const t of types) {
+    if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(t)) return t;
+  }
+  return '';
+})();
+
+async function acquireMic() {
+  if (micStream) return true;
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    return true;
+  } catch (e) {
+    addBubble('Microphone access denied. Please use text input.', 'dispatcher');
+    return false;
+  }
+}
+
+async function toggleRecording() {
+  if (isProcessing) return;
+
+  if (isRecording) {
+    // Stop recording
+    isRecording = false;
+    micBtn.classList.remove('recording');
+    micBtn.innerHTML = '&#127908;';
+    if (mediaRecorder && mediaRecorder.state === 'recording') {
+      mediaRecorder.stop();
+    }
+    return;
+  }
+
+  // Start recording
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  if (!await acquireMic()) return;
+
+  audioChunks = [];
+  const options = micMimeType ? { mimeType: micMimeType } : {};
+  mediaRecorder = new MediaRecorder(micStream, options);
+
+  mediaRecorder.ondataavailable = (e) => {
+    if (e.data.size > 0) audioChunks.push(e.data);
+  };
+
+  mediaRecorder.onstop = async () => {
+    if (audioChunks.length === 0) {
+      addBubble('No audio captured. Click mic, speak, then click again to stop.', 'dispatcher');
+      setStatus(null);
+      setInputEnabled(true);
+      return;
+    }
+    const blob = new Blob(audioChunks, { type: micMimeType || 'audio/webm' });
+    if (blob.size < 100) {
+      addBubble('Recording too short. Speak longer before stopping.', 'dispatcher');
+      setStatus(null);
+      setInputEnabled(true);
+      return;
+    }
+    await sendAudio(blob);
+  };
+
+  mediaRecorder.start(250);
+  isRecording = true;
+  micBtn.classList.add('recording');
+  micBtn.innerHTML = '&#9632;';
+  setStatus('recording', 'Listening... click mic to stop');
+}
+
+async function sendAudio(blob) {
+  isProcessing = true;
+  setInputEnabled(false);
+  setStatus('processing', 'Transcribing...');
+  const formData = new FormData();
+  formData.append('session_id', sessionId);
+  formData.append('audio', blob, 'recording.webm');
+  try {
+    const res = await fetch('/api/call/audio', { method: 'POST', body: formData });
+    if (!res.ok) {
+      const errText = await res.text();
+      addBubble(`Server error (${res.status}): ${errText.substring(0, 200)}`, 'dispatcher');
+    } else {
+      const data = await res.json();
+      handleResponse(data);
+    }
+  } catch (e) {
+    addBubble('Failed to process audio. Try again or use text input.', 'dispatcher');
+  }
+  isProcessing = false;
+  if (!dispatchCard.classList.contains('visible')) {
+    setStatus(null);
+    setInputEnabled(true);
+  }
+}
+
+/* ── Text Input ── */
+async function sendText() {
+  const text = textInput.value.trim();
+  if (!text || isProcessing || !sessionId) return;
+  textInput.value = '';
+  isProcessing = true;
+  setInputEnabled(false);
+  setStatus('processing', 'Processing...');
+  try {
+    const res = await fetch('/api/call/text', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: sessionId, text }),
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      addBubble(`Server error (${res.status}): ${errText.substring(0, 200)}`, 'dispatcher');
+    } else {
+      const data = await res.json();
+      handleResponse(data);
+    }
+  } catch (e) {
+    addBubble('Failed to process message. Try again.', 'dispatcher');
+  }
+  isProcessing = false;
+  if (!dispatchCard.classList.contains('visible')) {
+    setStatus(null);
+    setInputEnabled(true);
+    textInput.focus();
+  }
+}
+
+/* ── Dispatch Card (Phase 1 — no hospital) ── */
+function renderDispatchCard(patientData, result) {
+  const t = result.triage;
+  const f = result.fraud;
+  const r = result.resource;
+  const caseId = result.case_id || '';
+  const teamId = r.recommendations && r.recommendations.length > 0 ? r.recommendations[0].team_id : 'N/A';
+  const teamEta = r.recommendations && r.recommendations.length > 0 ? r.recommendations[0].eta_min.toFixed(1) : '?';
+  const teamCap = r.recommendations && r.recommendations.length > 0 ? r.recommendations[0].capability : '';
+  const teamStation = r.recommendations && r.recommendations.length > 0 ? r.recommendations[0].station_name : '';
+
+  // Fraud banner
+  const fraudHtml = f.is_flagged
+    ? `<div class="fraud-banner flagged">
+        <span style="font-size:1.2rem">&#9888;</span>
+        <div><strong>${esc(f.risk_level)} RISK</strong> — ${esc(f.flags.join(', '))}</div>
+      </div>`
+    : `<div class="fraud-banner clear">
+        <span style="font-size:1rem">&#10003;</span>
+        <div>Fraud check clear — ${f.legitimacy_score.toFixed(0)}% legitimacy</div>
+      </div>`;
+
+  dispatchCard.innerHTML = `
+    <div class="dispatch-inner">
+      <h3><span style="font-size:1.2rem">&#128680;</span> Phase 1 — Dispatch Result</h3>
+      ${caseId ? `<div class="case-id-banner">
+        <div class="case-id">${esc(caseId)}</div>
+        <div class="case-id-hint">Share this Case ID with the paramedic team</div>
+      </div>` : ''}
+      ${fraudHtml}
+      <div class="dispatch-grid">
+        <div class="dispatch-item">
+          <div class="di-label">Triage Level</div>
+          <div class="di-val"><span class="triage-pill ${t.triage_level}">${t.triage_level}</span></div>
+        </div>
+        <div class="dispatch-item">
+          <div class="di-label">Urgency</div>
+          <div class="di-val">${t.urgency_score} / 10</div>
+        </div>
+        <div class="dispatch-item">
+          <div class="di-label">ICD-10</div>
+          <div class="di-val">${esc(t.icd10_code)} &mdash; ${esc(t.icd10_name)}</div>
+        </div>
+        <div class="dispatch-item">
+          <div class="di-label">Complaint</div>
+          <div class="di-val">${esc(patientData.complaint || '-')}</div>
+        </div>
+        <div class="dispatch-item full">
+          <div class="di-label">Team Assigned</div>
+          <div class="di-val">${esc(teamId)} <span style="font-size:.72rem;padding:2px 6px;border-radius:4px;background:rgba(30,136,229,.15);color:var(--accent);font-weight:700">${teamCap}</span><br><span style="font-size:.75rem;color:var(--text-muted)">${esc(teamStation)} &mdash; ETA ${teamEta} min</span></div>
+        </div>
+        <div class="dispatch-item full">
+          <div class="di-label">Clinical Reasoning</div>
+          <div class="di-val" style="font-weight:400;font-size:.82rem;line-height:1.5">${esc(t.clinical_reasoning)}</div>
+        </div>
+        <div class="dispatch-item full">
+          <div class="di-label">Pipeline Time</div>
+          <div class="di-val">${result.pipeline_time_sec.toFixed(2)}s</div>
+        </div>
+      </div>
+    </div>
+  `;
+  dispatchCard.classList.add('visible');
+  endCallBtn.style.display = 'inline-block';
+}
+
+/* ── End Call ── */
+function endCall() {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  addBubble('Call ended by dispatcher.', 'dispatcher');
+  disableInputPermanently();
+  endCallBtn.style.display = 'none';
+}
+
+/* ── New Call ── */
+function startNewCall() {
+  sessionId = null;
+  chatMessages.innerHTML = '';
+  dispatchCard.innerHTML = '';
+  dispatchCard.classList.remove('visible');
+  newCallBtn.style.display = 'none';
+  endCallBtn.style.display = 'none';
+  inputArea.style.opacity = '1';
+  setInputEnabled(false);
+  startSession();
+}
+
+/* ── Event Listeners ── */
+// Mic: click-to-toggle (click to start, click again to stop)
+micBtn.addEventListener('click', (e) => { e.preventDefault(); toggleRecording(); });
+
+// Text: send on Enter or button click
+textInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') sendText(); });
+sendBtn.addEventListener('click', sendText);
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', startSession);
+</script>
+</body>
+</html>

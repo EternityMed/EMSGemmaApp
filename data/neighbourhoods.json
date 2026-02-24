@@ -1,0 +1,4900 @@
+{
+  "ADALAR": [
+    {
+      "name": "Burgazada Mahallesi",
+      "lat": 40.880306,
+      "lon": 29.023942
+    },
+    {
+      "name": "Heybeliada Mahallesi",
+      "lat": 40.876111,
+      "lon": 29.08943
+    },
+    {
+      "name": "Kınalıada Mahallesi",
+      "lat": 40.888823,
+      "lon": 29.023648
+    },
+    {
+      "name": "Maden Mahallesi",
+      "lat": 40.846573,
+      "lon": 29.12962
+    },
+    {
+      "name": "Nizam Mahallesi",
+      "lat": 40.856561,
+      "lon": 29.119112
+    }
+  ],
+  "ARNAVUTKÖY": [
+    {
+      "name": "Adnan Menderes Mahallesi",
+      "lat": 41.211267,
+      "lon": 28.699179
+    },
+    {
+      "name": "Akpınar Mahallesi",
+      "lat": 41.27614,
+      "lon": 28.808585
+    },
+    {
+      "name": "Anadolu Mahallesi",
+      "lat": 41.185521,
+      "lon": 28.749739
+    },
+    {
+      "name": "Arnavutköy Merkez Mahallesi",
+      "lat": 41.172589,
+      "lon": 28.743903
+    },
+    {
+      "name": "Atatürk Mahallesi",
+      "lat": 41.191799,
+      "lon": 28.759926
+    },
+    {
+      "name": "Ağaçlı Mahallesi",
+      "lat": 41.263038,
+      "lon": 28.867218
+    },
+    {
+      "name": "Baklalı Mahallesi",
+      "lat": 41.272176,
+      "lon": 28.65804
+    },
+    {
+      "name": "Balaban Mahallesi",
+      "lat": 41.352188,
+      "lon": 28.560365
+    },
+    {
+      "name": "Bolluca Mahallesi",
+      "lat": 41.221567,
+      "lon": 28.777061
+    },
+    {
+      "name": "Boyalık Mahallesi",
+      "lat": 41.271009,
+      "lon": 28.614843
+    },
+    {
+      "name": "Boğazköy İstiklal Mahallesi",
+      "lat": 41.179644,
+      "lon": 28.786945
+    },
+    {
+      "name": "Dursunköy Mahallesi",
+      "lat": 41.203275,
+      "lon": 28.640643
+    },
+    {
+      "name": "Durusu Mahallesi",
+      "lat": 41.30376,
+      "lon": 28.681202
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 41.223867,
+      "lon": 28.695154
+    },
+    {
+      "name": "Hacımaşlı Mahallesi",
+      "lat": 41.140345,
+      "lon": 28.73707
+    },
+    {
+      "name": "Hadımköy Mahallesi",
+      "lat": 41.162688,
+      "lon": 28.621814
+    },
+    {
+      "name": "Haraççı Mahallesi",
+      "lat": 41.186615,
+      "lon": 28.698282
+    },
+    {
+      "name": "Hastane Mahallesi",
+      "lat": 41.161941,
+      "lon": 28.604825
+    },
+    {
+      "name": "Hicret Mahallesi",
+      "lat": 41.205354,
+      "lon": 28.75915
+    },
+    {
+      "name": "Işıklar Mahallesi",
+      "lat": 41.228015,
+      "lon": 28.822473
+    },
+    {
+      "name": "Karaburun Mahallesi",
+      "lat": 41.341965,
+      "lon": 28.660059
+    },
+    {
+      "name": "Karlıbayır Mahallesi",
+      "lat": 41.179533,
+      "lon": 28.717069
+    },
+    {
+      "name": "Mareşal Fevzi Çakmak Mahallesi",
+      "lat": 41.207977,
+      "lon": 28.720978
+    },
+    {
+      "name": "Mavigöl Mahallesi",
+      "lat": 41.208639,
+      "lon": 28.764209
+    },
+    {
+      "name": "Mehmet Akif Ersoy Mahallesi",
+      "lat": 41.203609,
+      "lon": 28.709476
+    },
+    {
+      "name": "Mustafa Kemal Paşa Mahallesi",
+      "lat": 41.189523,
+      "lon": 28.729723
+    },
+    {
+      "name": "Nene hatun Mahallesi",
+      "lat": 41.197119,
+      "lon": 28.734213
+    },
+    {
+      "name": "Odayeri Mahallesi",
+      "lat": 41.228526,
+      "lon": 28.863896
+    },
+    {
+      "name": "Sazlıbosna Mahallesi",
+      "lat": 41.143096,
+      "lon": 28.669486
+    },
+    {
+      "name": "Tayakadın Mahallesi",
+      "lat": 41.257852,
+      "lon": 28.707383
+    },
+    {
+      "name": "Taşoluk Mahallesi",
+      "lat": 41.191491,
+      "lon": 28.71519
+    },
+    {
+      "name": "Terkos Mahallesi",
+      "lat": 41.322292,
+      "lon": 28.654597
+    },
+    {
+      "name": "Yassıören Mahallesi",
+      "lat": 41.249032,
+      "lon": 28.584725
+    },
+    {
+      "name": "Yavuz Selim Mahallesi",
+      "lat": 41.21038,
+      "lon": 28.733387
+    },
+    {
+      "name": "Yeniköy Mahallesi",
+      "lat": 41.29908,
+      "lon": 28.719426
+    },
+    {
+      "name": "Yunus Emre Mahallesi",
+      "lat": 41.182463,
+      "lon": 28.757518
+    },
+    {
+      "name": "Çilingir Mahallesi",
+      "lat": 41.193269,
+      "lon": 28.669677
+    },
+    {
+      "name": "İhsaniye Mahallesi",
+      "lat": 41.238312,
+      "lon": 28.805294
+    },
+    {
+      "name": "İmrahor Mahallesi",
+      "lat": 41.26264,
+      "lon": 28.744856
+    },
+    {
+      "name": "İslambey Mahallesi",
+      "lat": 41.196899,
+      "lon": 28.745179
+    },
+    {
+      "name": "Şamlar Mahallesi",
+      "lat": 41.120786,
+      "lon": 28.721101
+    }
+  ],
+  "ATAŞEHİR": [
+    {
+      "name": "19 Mayıs Mahallesi",
+      "lat": 40.973475,
+      "lon": 29.088989
+    },
+    {
+      "name": "Atatürk Mahallesi",
+      "lat": 40.989686,
+      "lon": 29.126181
+    },
+    {
+      "name": "Aşıkveysel Mahallesi",
+      "lat": 41.00331,
+      "lon": 29.092738
+    },
+    {
+      "name": "Barbaros Mahallesi",
+      "lat": 40.992542,
+      "lon": 29.102867
+    },
+    {
+      "name": "Bostancı Mahallesi",
+      "lat": 40.957822,
+      "lon": 29.096935
+    },
+    {
+      "name": "Dudullu OSB Mahallesi",
+      "lat": 40.999278,
+      "lon": 29.172312
+    },
+    {
+      "name": "Esatpaşa Mahallesi",
+      "lat": 41.002567,
+      "lon": 29.084753
+    },
+    {
+      "name": "Esenkent Mahallesi",
+      "lat": 40.998314,
+      "lon": 29.175639
+    },
+    {
+      "name": "Esenşehir Mahallesi",
+      "lat": 41.003898,
+      "lon": 29.167358
+    },
+    {
+      "name": "Finanskent Mahallesi",
+      "lat": 41.003747,
+      "lon": 29.108181
+    },
+    {
+      "name": "Fındıklı Mahallesi",
+      "lat": 40.968652,
+      "lon": 29.132734
+    },
+    {
+      "name": "Kayışdağı Mahallesi",
+      "lat": 40.98201,
+      "lon": 29.143424
+    },
+    {
+      "name": "Kozyatağı Mahallesi",
+      "lat": 40.968824,
+      "lon": 29.095884
+    },
+    {
+      "name": "Küçükbakkalköy Mahallesi",
+      "lat": 40.983237,
+      "lon": 29.116075
+    },
+    {
+      "name": "Mevlana Mahallesi",
+      "lat": 40.987325,
+      "lon": 29.153224
+    },
+    {
+      "name": "Mimar Sinan Mahallesi",
+      "lat": 40.98484,
+      "lon": 29.161526
+    },
+    {
+      "name": "Mustafa Kemal Mahallesi",
+      "lat": 41.000765,
+      "lon": 29.095489
+    },
+    {
+      "name": "Sahrayıcedit Mahallesi",
+      "lat": 40.982827,
+      "lon": 29.084951
+    },
+    {
+      "name": "Suadiye Mahallesi",
+      "lat": 40.960629,
+      "lon": 29.081556
+    },
+    {
+      "name": "Tatlısu Mahallesi",
+      "lat": 41.002886,
+      "lon": 29.133694
+    },
+    {
+      "name": "Yeni Çamlıca Mahallesi",
+      "lat": 40.989812,
+      "lon": 29.161188
+    },
+    {
+      "name": "Yenisahra Mahallesi",
+      "lat": 40.990795,
+      "lon": 29.085851
+    },
+    {
+      "name": "Yenişehir Mahallesi",
+      "lat": 40.993097,
+      "lon": 29.143102
+    },
+    {
+      "name": "Çamlık Mahallesi",
+      "lat": 41.003529,
+      "lon": 29.1236
+    },
+    {
+      "name": "Örnek Mahallesi",
+      "lat": 40.996881,
+      "lon": 29.081362
+    },
+    {
+      "name": "İnönü Mahallesi",
+      "lat": 40.975826,
+      "lon": 29.139679
+    },
+    {
+      "name": "İçerenköy Mahallesi",
+      "lat": 40.97053,
+      "lon": 29.110902
+    },
+    {
+      "name": "Şerifali Mahallesi",
+      "lat": 41.000328,
+      "lon": 29.147551
+    }
+  ],
+  "AVCILAR": [
+    {
+      "name": "Ambarlı Mahallesi",
+      "lat": 40.976914,
+      "lon": 28.711836
+    },
+    {
+      "name": "Cihangir Mahallesi",
+      "lat": 40.991369,
+      "lon": 28.700956
+    },
+    {
+      "name": "Denizköşkler Mahallesi",
+      "lat": 40.97594,
+      "lon": 28.738947
+    },
+    {
+      "name": "Gümüşpala Mahallesi",
+      "lat": 40.981381,
+      "lon": 28.742313
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 40.982924,
+      "lon": 28.723372
+    },
+    {
+      "name": "Mustafa Kemal Paşa Mahallesi",
+      "lat": 41.002323,
+      "lon": 28.704537
+    },
+    {
+      "name": "Yakuplu Mahallesi",
+      "lat": 40.988667,
+      "lon": 28.679623
+    },
+    {
+      "name": "Üniversite Mahallesi",
+      "lat": 40.991768,
+      "lon": 28.72317
+    }
+  ],
+  "BAĞCILAR": [
+    {
+      "name": "15 Temmuz Mahallesi",
+      "lat": 41.036227,
+      "lon": 28.816555
+    },
+    {
+      "name": "Barbaros Mahallesi",
+      "lat": 41.026177,
+      "lon": 28.839493
+    },
+    {
+      "name": "Bağlar Mahallesi",
+      "lat": 41.02575,
+      "lon": 28.820141
+    },
+    {
+      "name": "Demirkapı Mahallesi",
+      "lat": 41.048488,
+      "lon": 28.838747
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 41.041883,
+      "lon": 28.865943
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 41.049899,
+      "lon": 28.843577
+    },
+    {
+      "name": "Fevzi Çakmak Mahallesi",
+      "lat": 41.047163,
+      "lon": 28.854926
+    },
+    {
+      "name": "Göztepe Mahallesi",
+      "lat": 41.060906,
+      "lon": 28.838551
+    },
+    {
+      "name": "Güneşli Mahallesi",
+      "lat": 41.038196,
+      "lon": 28.828674
+    },
+    {
+      "name": "Hürriyet Mahallesi",
+      "lat": 41.026832,
+      "lon": 28.83228
+    },
+    {
+      "name": "Kemalpaşa Mahallesi",
+      "lat": 41.050909,
+      "lon": 28.852104
+    },
+    {
+      "name": "Kirazlı Mahallesi",
+      "lat": 41.035879,
+      "lon": 28.840817
+    },
+    {
+      "name": "Kâzım Karabekir Mahallesi",
+      "lat": 41.026904,
+      "lon": 28.843853
+    },
+    {
+      "name": "Mahmutbey Mahallesi",
+      "lat": 41.057485,
+      "lon": 28.820458
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 41.03235,
+      "lon": 28.864503
+    },
+    {
+      "name": "Sancaktepe Mahallesi",
+      "lat": 41.03886,
+      "lon": 28.854978
+    },
+    {
+      "name": "Tuna Mahallesi",
+      "lat": 41.049491,
+      "lon": 28.861656
+    },
+    {
+      "name": "Yavuz Selim Mahallesi",
+      "lat": 41.037892,
+      "lon": 28.851087
+    },
+    {
+      "name": "Yenigün Mahallesi",
+      "lat": 41.022587,
+      "lon": 28.860135
+    },
+    {
+      "name": "Yenimahalle Mahallesi",
+      "lat": 41.042471,
+      "lon": 28.838287
+    },
+    {
+      "name": "Yıldıztepe Mahallesi",
+      "lat": 41.024649,
+      "lon": 28.853004
+    },
+    {
+      "name": "Çınar Mahallesi",
+      "lat": 41.036937,
+      "lon": 28.864812
+    },
+    {
+      "name": "İnönü Mahallesi",
+      "lat": 41.02909,
+      "lon": 28.851676
+    }
+  ],
+  "BAHÇELİEVLER": [
+    {
+      "name": "Ataköy 7-8-9-10. Kısım Mahallesi",
+      "lat": 40.98473,
+      "lon": 28.837679
+    },
+    {
+      "name": "Bahçelievler Mahallesi",
+      "lat": 41.0042,
+      "lon": 28.868489
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 41.017398,
+      "lon": 28.855385
+    },
+    {
+      "name": "Fevzi Çakmak Mahallesi",
+      "lat": 41.000831,
+      "lon": 28.832429
+    },
+    {
+      "name": "Haznedar Mahallesi",
+      "lat": 41.010291,
+      "lon": 28.868725
+    },
+    {
+      "name": "Hürriyet Mahallesi",
+      "lat": 41.000428,
+      "lon": 28.840945
+    },
+    {
+      "name": "Kocasinan Merkez Mahallesi",
+      "lat": 41.014084,
+      "lon": 28.837948
+    },
+    {
+      "name": "Siyavuşpaşa Mahallesi",
+      "lat": 41.000713,
+      "lon": 28.854766
+    },
+    {
+      "name": "Soğanlı Mahallesi",
+      "lat": 41.010575,
+      "lon": 28.855809
+    },
+    {
+      "name": "Yenibosna Merkez Mahallesi",
+      "lat": 41.010442,
+      "lon": 28.820955
+    },
+    {
+      "name": "Zafer Mahallesi",
+      "lat": 41.003343,
+      "lon": 28.834892
+    },
+    {
+      "name": "Çobançeşme Mahallesi",
+      "lat": 41.001667,
+      "lon": 28.826457
+    },
+    {
+      "name": "Şirinevler Mahallesi",
+      "lat": 40.998998,
+      "lon": 28.847019
+    }
+  ],
+  "BAKIRKÖY": [
+    {
+      "name": "Ataköy 1. Kısım Mahallesi",
+      "lat": 40.97358,
+      "lon": 28.871547
+    },
+    {
+      "name": "Ataköy 2-5-6. Kısım Mahallesi",
+      "lat": 40.976563,
+      "lon": 28.855169
+    },
+    {
+      "name": "Ataköy 3-4-11. Kısım Mahallesi",
+      "lat": 40.983283,
+      "lon": 28.860539
+    },
+    {
+      "name": "Cevizlik Mahallesi",
+      "lat": 40.977544,
+      "lon": 28.876039
+    },
+    {
+      "name": "Kartaltepe Mahallesi",
+      "lat": 40.989368,
+      "lon": 28.877175
+    },
+    {
+      "name": "Sakızağacı Mahallesi",
+      "lat": 40.977954,
+      "lon": 28.884357
+    },
+    {
+      "name": "Yenimahalle Mahallesi",
+      "lat": 40.980616,
+      "lon": 28.883675
+    },
+    {
+      "name": "Yeşilyurt Mahallesi",
+      "lat": 40.968682,
+      "lon": 28.842593
+    },
+    {
+      "name": "Zeytinlik Mahallesi",
+      "lat": 40.976186,
+      "lon": 28.873019
+    },
+    {
+      "name": "Zuhuratbaba Mahallesi",
+      "lat": 40.988567,
+      "lon": 28.862553
+    }
+  ],
+  "BAŞAKŞEHİR": [
+    {
+      "name": "Altınşehir Mahallesi",
+      "lat": 41.067771,
+      "lon": 28.750695
+    },
+    {
+      "name": "Atatürk Mahallesi",
+      "lat": 41.054708,
+      "lon": 28.796509
+    },
+    {
+      "name": "Başak Mahallesi",
+      "lat": 41.106502,
+      "lon": 28.821861
+    },
+    {
+      "name": "Başakşehir Mahallesi",
+      "lat": 41.113138,
+      "lon": 28.786725
+    },
+    {
+      "name": "Güvercintepe Mahallesi",
+      "lat": 41.089864,
+      "lon": 28.751137
+    },
+    {
+      "name": "Kayabaşı Mahallesi",
+      "lat": 41.121754,
+      "lon": 28.758968
+    },
+    {
+      "name": "Mehmet Akif Mahallesi",
+      "lat": 41.05673,
+      "lon": 28.803899
+    },
+    {
+      "name": "Ziya Gökalp Mahallesi",
+      "lat": 41.078563,
+      "lon": 28.785314
+    },
+    {
+      "name": "İkitelli OSB Mahallesi",
+      "lat": 41.083821,
+      "lon": 28.797093
+    },
+    {
+      "name": "Şahintepe Mahallesi",
+      "lat": 41.085594,
+      "lon": 28.721083
+    }
+  ],
+  "BAYRAMPAŞA": [
+    {
+      "name": "Altıntepsi Mahallesi",
+      "lat": 41.040332,
+      "lon": 28.896162
+    },
+    {
+      "name": "Defterdar Mahallesi",
+      "lat": 41.036831,
+      "lon": 28.934309
+    },
+    {
+      "name": "Düğmeciler Mahallesi",
+      "lat": 41.045147,
+      "lon": 28.925449
+    },
+    {
+      "name": "Maltepe Mahallesi",
+      "lat": 41.020372,
+      "lon": 28.913432
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 41.054065,
+      "lon": 28.938323
+    },
+    {
+      "name": "Muratpaşa Mahallesi",
+      "lat": 41.049899,
+      "lon": 28.906035
+    },
+    {
+      "name": "Namık Kemal Mahallesi",
+      "lat": 41.030746,
+      "lon": 28.895742
+    },
+    {
+      "name": "Nişancı Mahallesi",
+      "lat": 41.042607,
+      "lon": 28.932663
+    },
+    {
+      "name": "Orta Mahallesi",
+      "lat": 41.031564,
+      "lon": 28.914107
+    },
+    {
+      "name": "Rami Cuma Mahallesi",
+      "lat": 41.049315,
+      "lon": 28.922117
+    },
+    {
+      "name": "Rami Yeni Mahallesi",
+      "lat": 41.05041,
+      "lon": 28.916754
+    },
+    {
+      "name": "Terazidere Mahallesi",
+      "lat": 41.032356,
+      "lon": 28.900379
+    },
+    {
+      "name": "Topçular Mahallesi",
+      "lat": 41.035493,
+      "lon": 28.925862
+    },
+    {
+      "name": "Vatan Mahallesi",
+      "lat": 41.03283,
+      "lon": 28.90688
+    },
+    {
+      "name": "Yenidoğan Mahallesi",
+      "lat": 41.042057,
+      "lon": 28.911251
+    },
+    {
+      "name": "İslambey Mahallesi",
+      "lat": 41.050964,
+      "lon": 28.927901
+    },
+    {
+      "name": "İsmet Paşa Mahallesi",
+      "lat": 41.043135,
+      "lon": 28.90573
+    }
+  ],
+  "BEŞİKTAŞ": [
+    {
+      "name": "Abbasağa Mahallesi",
+      "lat": 41.049584,
+      "lon": 29.005615
+    },
+    {
+      "name": "Anadolu Hisarı Mahallesi",
+      "lat": 41.087178,
+      "lon": 29.07168
+    },
+    {
+      "name": "Arnavutköy Mahallesi",
+      "lat": 41.068085,
+      "lon": 29.041241
+    },
+    {
+      "name": "Balmumcu Mahallesi",
+      "lat": 41.061411,
+      "lon": 29.016441
+    },
+    {
+      "name": "Baltalimanı Mahallesi",
+      "lat": 41.096369,
+      "lon": 29.04817
+    },
+    {
+      "name": "Bebek Mahallesi",
+      "lat": 41.078051,
+      "lon": 29.043887
+    },
+    {
+      "name": "Beylerbeyi Mahallesi",
+      "lat": 41.042108,
+      "lon": 29.045218
+    },
+    {
+      "name": "Cihannüma Mahallesi",
+      "lat": 41.046366,
+      "lon": 29.007805
+    },
+    {
+      "name": "Dikilitaş Mahallesi",
+      "lat": 41.056029,
+      "lon": 29.004398
+    },
+    {
+      "name": "Etiler Mahallesi",
+      "lat": 41.084119,
+      "lon": 29.035446
+    },
+    {
+      "name": "Gayrettepe Mahallesi",
+      "lat": 41.062062,
+      "lon": 29.006371
+    },
+    {
+      "name": "Göksu Mahallesi",
+      "lat": 41.077425,
+      "lon": 29.070906
+    },
+    {
+      "name": "Güzeltepe Mahallesi",
+      "lat": 41.050982,
+      "lon": 29.068682
+    },
+    {
+      "name": "Kandilli Mahallesi",
+      "lat": 41.069291,
+      "lon": 29.060147
+    },
+    {
+      "name": "Kavacık Mahallesi",
+      "lat": 41.089548,
+      "lon": 29.084747
+    },
+    {
+      "name": "Kuleli Mahallesi",
+      "lat": 41.058897,
+      "lon": 29.059002
+    },
+    {
+      "name": "Kuruçeşme Mahallesi",
+      "lat": 41.060862,
+      "lon": 29.03537
+    },
+    {
+      "name": "Kültür Mahallesi",
+      "lat": 41.071915,
+      "lon": 29.032085
+    },
+    {
+      "name": "Küçüksu Mahallesi",
+      "lat": 41.066536,
+      "lon": 29.072726
+    },
+    {
+      "name": "Levazım Mahallesi",
+      "lat": 41.062119,
+      "lon": 29.01924
+    },
+    {
+      "name": "Mecidiye Mahallesi",
+      "lat": 41.05212,
+      "lon": 29.018609
+    },
+    {
+      "name": "Muradiye Mahallesi",
+      "lat": 41.047752,
+      "lon": 28.998864
+    },
+    {
+      "name": "Nisbetiye Mahallesi",
+      "lat": 41.07181,
+      "lon": 29.022096
+    },
+    {
+      "name": "Ortaköy Mahallesi",
+      "lat": 41.054366,
+      "lon": 29.028541
+    },
+    {
+      "name": "Rumelihisarı Mahallesi",
+      "lat": 41.086085,
+      "lon": 29.049541
+    },
+    {
+      "name": "Sinanpaşa Mahallesi",
+      "lat": 41.042459,
+      "lon": 29.004439
+    },
+    {
+      "name": "Türkali Mahallesi",
+      "lat": 41.048322,
+      "lon": 29.002876
+    },
+    {
+      "name": "Ulus Mahallesi",
+      "lat": 41.065264,
+      "lon": 29.026471
+    },
+    {
+      "name": "Vişnezade Mahallesi",
+      "lat": 41.042076,
+      "lon": 28.99865
+    },
+    {
+      "name": "Yıldız Mahallesi",
+      "lat": 41.048523,
+      "lon": 29.016479
+    },
+    {
+      "name": "Çengelköy Mahallesi",
+      "lat": 41.049362,
+      "lon": 29.062326
+    }
+  ],
+  "BEYKOZ": [
+    {
+      "name": "Acarlar Mahallesi",
+      "lat": 41.109278,
+      "lon": 29.123426
+    },
+    {
+      "name": "Akbaba Mahallesi",
+      "lat": 41.156784,
+      "lon": 29.112101
+    },
+    {
+      "name": "Alibahadır Mahallesi",
+      "lat": 41.19427,
+      "lon": 29.201273
+    },
+    {
+      "name": "Anadolu Kavağı Mahallesi",
+      "lat": 41.164412,
+      "lon": 29.097479
+    },
+    {
+      "name": "Anadolufeneri Mahallesi",
+      "lat": 41.200692,
+      "lon": 29.169321
+    },
+    {
+      "name": "Bozhane Mahallesi",
+      "lat": 41.176544,
+      "lon": 29.294416
+    },
+    {
+      "name": "Demirciköy Mahallesi",
+      "lat": 41.2332,
+      "lon": 29.058221
+    },
+    {
+      "name": "Dereseki Mahallesi",
+      "lat": 41.1592,
+      "lon": 29.148529
+    },
+    {
+      "name": "Elmalı Mahallesi",
+      "lat": 41.136251,
+      "lon": 29.128126
+    },
+    {
+      "name": "Garipçe Mahallesi",
+      "lat": 41.208891,
+      "lon": 29.09506
+    },
+    {
+      "name": "Göllü Mahallesi",
+      "lat": 41.198282,
+      "lon": 29.283037
+    },
+    {
+      "name": "Görele Mahallesi",
+      "lat": 41.110437,
+      "lon": 29.14527
+    },
+    {
+      "name": "Gümüşsuyu Mahallesi",
+      "lat": 41.126707,
+      "lon": 29.112366
+    },
+    {
+      "name": "Karakiraz Mahallesi",
+      "lat": 41.17878,
+      "lon": 29.351185
+    },
+    {
+      "name": "Kaynarca Mahallesi",
+      "lat": 41.17365,
+      "lon": 29.150184
+    },
+    {
+      "name": "Mahmutşevketpaşa Mahallesi",
+      "lat": 41.155057,
+      "lon": 29.1945
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 41.13542,
+      "lon": 29.111095
+    },
+    {
+      "name": "Ortaçeşme Mahallesi",
+      "lat": 41.145493,
+      "lon": 29.093244
+    },
+    {
+      "name": "Paşamandıra Mahallesi",
+      "lat": 41.172281,
+      "lon": 29.238179
+    },
+    {
+      "name": "Poyrazköy Mahallesi",
+      "lat": 41.189656,
+      "lon": 29.131036
+    },
+    {
+      "name": "Riva Mahallesi",
+      "lat": 41.210648,
+      "lon": 29.239327
+    },
+    {
+      "name": "Rumelifeneri Mahallesi",
+      "lat": 41.222976,
+      "lon": 29.08906
+    },
+    {
+      "name": "Rumelikavağı Mahallesi",
+      "lat": 41.186726,
+      "lon": 29.06763
+    },
+    {
+      "name": "Soğuksu Mahallesi",
+      "lat": 41.111735,
+      "lon": 29.11
+    },
+    {
+      "name": "Tokatköy Mahallesi",
+      "lat": 41.161922,
+      "lon": 29.10118
+    },
+    {
+      "name": "Yalıköy Mahallesi",
+      "lat": 41.141483,
+      "lon": 29.08339
+    },
+    {
+      "name": "Zerzavatçı Mahallesi",
+      "lat": 41.132629,
+      "lon": 29.160176
+    },
+    {
+      "name": "Çamlıbahçe Mahallesi",
+      "lat": 41.147979,
+      "lon": 29.083608
+    },
+    {
+      "name": "Çiğdem Mahallesi",
+      "lat": 41.110622,
+      "lon": 29.095455
+    },
+    {
+      "name": "Örnekköy Mahallesi",
+      "lat": 41.141555,
+      "lon": 29.154579
+    },
+    {
+      "name": "Öğümce Mahallesi",
+      "lat": 41.160352,
+      "lon": 29.242726
+    },
+    {
+      "name": "İncirköy Mahallesi",
+      "lat": 41.119843,
+      "lon": 29.122187
+    }
+  ],
+  "BEYLIKDÜZÜ": [
+    {
+      "name": "Adnan Kahveci Mahallesi",
+      "lat": 41.001033,
+      "lon": 28.628134
+    },
+    {
+      "name": "Barbaros Hayrettin Paşa Mahallesi",
+      "lat": 41.022149,
+      "lon": 28.640248
+    },
+    {
+      "name": "Barış Mahallesi",
+      "lat": 40.998218,
+      "lon": 28.65077
+    },
+    {
+      "name": "Beylikdüzü Organize Sanayi Bölgesi",
+      "lat": 40.998669,
+      "lon": 28.661532
+    },
+    {
+      "name": "Büyükşehir Mahallesi",
+      "lat": 41.005318,
+      "lon": 28.643749
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 41.00983,
+      "lon": 28.638078
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 41.025567,
+      "lon": 28.616351
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 41.017204,
+      "lon": 28.6512
+    },
+    {
+      "name": "Dereağzı Mahallesi",
+      "lat": 40.976062,
+      "lon": 28.614687
+    },
+    {
+      "name": "Gökevler Mahallesi",
+      "lat": 41.025634,
+      "lon": 28.631714
+    },
+    {
+      "name": "Gürpınar Mahallesi",
+      "lat": 40.984876,
+      "lon": 28.60444
+    },
+    {
+      "name": "Kavaklı Mahallesi",
+      "lat": 40.9797,
+      "lon": 28.647451
+    },
+    {
+      "name": "Marmara Mahallesi",
+      "lat": 40.971174,
+      "lon": 28.668294
+    },
+    {
+      "name": "Mevlana Mahallesi",
+      "lat": 41.011778,
+      "lon": 28.654407
+    },
+    {
+      "name": "Pınartepe Mahallesi",
+      "lat": 41.004251,
+      "lon": 28.611686
+    },
+    {
+      "name": "Sahil Mahallesi",
+      "lat": 40.970777,
+      "lon": 28.644593
+    }
+  ],
+  "BEYOĞLU": [
+    {
+      "name": "Arap Cami Mahallesi",
+      "lat": 41.023817,
+      "lon": 28.971165
+    },
+    {
+      "name": "Asmalı Mescit Mahallesi",
+      "lat": 41.031239,
+      "lon": 28.975131
+    },
+    {
+      "name": "Bedrettin Mahallesi",
+      "lat": 41.028887,
+      "lon": 28.969211
+    },
+    {
+      "name": "Bereketzade Mahallesi",
+      "lat": 41.025596,
+      "lon": 28.973565
+    },
+    {
+      "name": "Bostan Mahallesi",
+      "lat": 41.03875,
+      "lon": 28.976217
+    },
+    {
+      "name": "Bozkurt Mahallesi",
+      "lat": 41.049433,
+      "lon": 28.983954
+    },
+    {
+      "name": "Bülbül Mahallesi",
+      "lat": 41.039256,
+      "lon": 28.980057
+    },
+    {
+      "name": "Camiikebir Mahallesi",
+      "lat": 41.034898,
+      "lon": 28.960181
+    },
+    {
+      "name": "Cihangir Mahallesi",
+      "lat": 41.033161,
+      "lon": 28.98548
+    },
+    {
+      "name": "Emekyemez Mahallesi",
+      "lat": 41.026024,
+      "lon": 28.970272
+    },
+    {
+      "name": "Ergenekon Mahallesi",
+      "lat": 41.04848,
+      "lon": 28.985731
+    },
+    {
+      "name": "Eskişehir Mahallesi",
+      "lat": 41.045137,
+      "lon": 28.98102
+    },
+    {
+      "name": "Evliya Çelebi Mahallesi",
+      "lat": 41.030599,
+      "lon": 28.973354
+    },
+    {
+      "name": "Feriköy Mahallesi",
+      "lat": 41.048626,
+      "lon": 28.97936
+    },
+    {
+      "name": "Fetihtepe Mahallesi",
+      "lat": 41.048265,
+      "lon": 28.956358
+    },
+    {
+      "name": "Firuzağa Mahallesi",
+      "lat": 41.029955,
+      "lon": 28.980574
+    },
+    {
+      "name": "Gümüşsuyu Mahallesi",
+      "lat": 41.036686,
+      "lon": 28.988472
+    },
+    {
+      "name": "Hacıahmet Mahallesi",
+      "lat": 41.042176,
+      "lon": 28.974295
+    },
+    {
+      "name": "Hacımimi Mahallesi",
+      "lat": 41.026632,
+      "lon": 28.978221
+    },
+    {
+      "name": "Halıcıoğlu Mahallesi",
+      "lat": 41.048848,
+      "lon": 28.949175
+    },
+    {
+      "name": "Harbiye Mahallesi",
+      "lat": 41.045467,
+      "lon": 28.991671
+    },
+    {
+      "name": "Hüseyinağa Mahallesi",
+      "lat": 41.03497,
+      "lon": 28.978489
+    },
+    {
+      "name": "Kadı Mehmet Efendi Mahallesi",
+      "lat": 41.034115,
+      "lon": 28.963603
+    },
+    {
+      "name": "Kalyoncu Kulluğu Mahallesi",
+      "lat": 41.036821,
+      "lon": 28.975566
+    },
+    {
+      "name": "Kamer Hatun Mahallesi",
+      "lat": 41.03481,
+      "lon": 28.975298
+    },
+    {
+      "name": "Kaptanpaşa Mahallesi",
+      "lat": 41.041794,
+      "lon": 28.963479
+    },
+    {
+      "name": "Katip Mustafa Çelebi Mahallesi",
+      "lat": 41.03449,
+      "lon": 28.982762
+    },
+    {
+      "name": "Kemankeş Karamustafa Paşa Mahallesi",
+      "lat": 41.024062,
+      "lon": 28.978394
+    },
+    {
+      "name": "Keçeci Piri Mahallesi",
+      "lat": 41.040597,
+      "lon": 28.954957
+    },
+    {
+      "name": "Kocatepe Mahallesi",
+      "lat": 41.03987,
+      "lon": 28.983228
+    },
+    {
+      "name": "Kulaksız Mahallesi",
+      "lat": 41.039064,
+      "lon": 28.961904
+    },
+    {
+      "name": "Kuloğlu Mahallesi",
+      "lat": 41.033041,
+      "lon": 28.980328
+    },
+    {
+      "name": "Küçük Piyale Mahallesi",
+      "lat": 41.036682,
+      "lon": 28.967376
+    },
+    {
+      "name": "Kılıçali Paşa Mahallesi",
+      "lat": 41.028418,
+      "lon": 28.984657
+    },
+    {
+      "name": "Mahmut Şevket Paşa Mahallesi",
+      "lat": 41.052019,
+      "lon": 28.965195
+    },
+    {
+      "name": "Müeyyedzade Mahallesi",
+      "lat": 41.024839,
+      "lon": 28.976377
+    },
+    {
+      "name": "Paşa Mahallesi",
+      "lat": 41.051366,
+      "lon": 28.973298
+    },
+    {
+      "name": "Piri Paşa Mahallesi",
+      "lat": 41.046266,
+      "lon": 28.950678
+    },
+    {
+      "name": "Piyalepaşa Mahallesi",
+      "lat": 41.048709,
+      "lon": 28.963209
+    },
+    {
+      "name": "Pürtelaş Hasan Efendi Mahallesi",
+      "lat": 41.030721,
+      "lon": 28.987714
+    },
+    {
+      "name": "Sururi Mehmet Efendi Mahallesi",
+      "lat": 41.036769,
+      "lon": 28.972341
+    },
+    {
+      "name": "Sütlüce Mahallesi",
+      "lat": 41.050558,
+      "lon": 28.945337
+    },
+    {
+      "name": "Tomtom Mahallesi",
+      "lat": 41.03039,
+      "lon": 28.977603
+    },
+    {
+      "name": "Yahya Kahya Mahallesi",
+      "lat": 41.033918,
+      "lon": 28.971624
+    },
+    {
+      "name": "Yayla Mahallesi",
+      "lat": 41.048641,
+      "lon": 28.975122
+    },
+    {
+      "name": "Yenişehir Mahallesi",
+      "lat": 41.042264,
+      "lon": 28.978473
+    },
+    {
+      "name": "Çatma Mescit Mahallesi",
+      "lat": 41.032177,
+      "lon": 28.971624
+    },
+    {
+      "name": "Çukur Mahallesi",
+      "lat": 41.037338,
+      "lon": 28.978214
+    },
+    {
+      "name": "Ömer Avni Mahallesi",
+      "lat": 41.034992,
+      "lon": 28.991914
+    },
+    {
+      "name": "İnönü Mahallesi",
+      "lat": 41.043271,
+      "lon": 28.983725
+    },
+    {
+      "name": "İstiklal Mahallesi",
+      "lat": 41.041839,
+      "lon": 28.96918
+    },
+    {
+      "name": "Şahkulu Mahallesi",
+      "lat": 41.027717,
+      "lon": 28.974611
+    },
+    {
+      "name": "Şehit Muhtar Mahallesi",
+      "lat": 41.036792,
+      "lon": 28.981888
+    }
+  ],
+  "BÜYÜKÇEKMECE": [
+    {
+      "name": "19 Mayıs Mahallesi",
+      "lat": 41.041108,
+      "lon": 28.600107
+    },
+    {
+      "name": "Alkent 2000 Mahallesi",
+      "lat": 41.072387,
+      "lon": 28.600859
+    },
+    {
+      "name": "Atatürk Mahallesi",
+      "lat": 41.012201,
+      "lon": 28.603767
+    },
+    {
+      "name": "Bahçelievler Mahallesi",
+      "lat": 41.028607,
+      "lon": 28.490773
+    },
+    {
+      "name": "Dizdariye Mahallesi",
+      "lat": 41.026578,
+      "lon": 28.579991
+    },
+    {
+      "name": "Ekinoba Mahallesi",
+      "lat": 41.007503,
+      "lon": 28.54394
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 41.020861,
+      "lon": 28.592693
+    },
+    {
+      "name": "Güzelce Mahallesi",
+      "lat": 41.010021,
+      "lon": 28.516283
+    },
+    {
+      "name": "Hürriyet Mahallesi",
+      "lat": 41.0466,
+      "lon": 28.531258
+    },
+    {
+      "name": "Karaağaç Mahallesi",
+      "lat": 41.094213,
+      "lon": 28.593686
+    },
+    {
+      "name": "Kumburgaz Mahallesi",
+      "lat": 41.037529,
+      "lon": 28.464583
+    },
+    {
+      "name": "Mimaroba Mahallesi",
+      "lat": 41.004859,
+      "lon": 28.537799
+    },
+    {
+      "name": "Mimarsinan Mahallesi",
+      "lat": 41.016843,
+      "lon": 28.558629
+    },
+    {
+      "name": "Murat Çesme Mahallesi",
+      "lat": 41.016822,
+      "lon": 28.536286
+    },
+    {
+      "name": "Sinanoba Mahallesi",
+      "lat": 40.992323,
+      "lon": 28.537572
+    },
+    {
+      "name": "Türkoba Mahallesi",
+      "lat": 41.044034,
+      "lon": 28.507713
+    },
+    {
+      "name": "Ulus Mahallesi",
+      "lat": 41.047681,
+      "lon": 28.545544
+    },
+    {
+      "name": "Yenimahalle Mahallesi",
+      "lat": 41.026381,
+      "lon": 28.474916
+    },
+    {
+      "name": "Çakmaklı Mahallesi",
+      "lat": 41.050656,
+      "lon": 28.613628
+    }
+  ],
+  "ÇATALCA": [
+    {
+      "name": "Ahmediye Mahallesi",
+      "lat": 41.086233,
+      "lon": 28.520326
+    },
+    {
+      "name": "Akalan Mahallesi",
+      "lat": 41.253159,
+      "lon": 28.419448
+    },
+    {
+      "name": "Akören Mahallesi",
+      "lat": 41.189775,
+      "lon": 28.334814
+    },
+    {
+      "name": "Aydınlar Mahallesi",
+      "lat": 41.372604,
+      "lon": 28.215051
+    },
+    {
+      "name": "Bahşayiş Mahallesi",
+      "lat": 41.123354,
+      "lon": 28.554551
+    },
+    {
+      "name": "Başak Mahallesi",
+      "lat": 41.340241,
+      "lon": 28.455298
+    },
+    {
+      "name": "Bekirli Mahallesi",
+      "lat": 41.239459,
+      "lon": 28.302627
+    },
+    {
+      "name": "Belgrat Mahallesi",
+      "lat": 41.364926,
+      "lon": 28.385432
+    },
+    {
+      "name": "Celaliye Mahallesi",
+      "lat": 41.063136,
+      "lon": 28.416115
+    },
+    {
+      "name": "Celepköy Mahallesi",
+      "lat": 41.357122,
+      "lon": 28.527317
+    },
+    {
+      "name": "Danamandıra Mahallesi",
+      "lat": 41.311309,
+      "lon": 28.248939
+    },
+    {
+      "name": "Dağyenice Mahallesi",
+      "lat": 41.274525,
+      "lon": 28.480694
+    },
+    {
+      "name": "Elbasan Mahallesi",
+      "lat": 41.148276,
+      "lon": 28.399149
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 41.484378,
+      "lon": 28.174804
+    },
+    {
+      "name": "Ferhatpaşa Mahallesi",
+      "lat": 41.130077,
+      "lon": 28.498734
+    },
+    {
+      "name": "Gökçeali Mahallesi",
+      "lat": 41.205717,
+      "lon": 28.436959
+    },
+    {
+      "name": "Gümüşpınar Mahallesi",
+      "lat": 41.313044,
+      "lon": 28.304055
+    },
+    {
+      "name": "Hisarbeyli Mahallesi",
+      "lat": 41.368237,
+      "lon": 28.476886
+    },
+    {
+      "name": "Kabakça Mahallesi",
+      "lat": 41.243977,
+      "lon": 28.371234
+    },
+    {
+      "name": "Kadıköy Mahallesi",
+      "lat": 41.152777,
+      "lon": 28.360381
+    },
+    {
+      "name": "Kaleiçi Mahallesi",
+      "lat": 41.160293,
+      "lon": 28.445517
+    },
+    {
+      "name": "Kalfa Mahallesi",
+      "lat": 41.286868,
+      "lon": 28.432917
+    },
+    {
+      "name": "Kamiloba Mahallesi",
+      "lat": 41.054262,
+      "lon": 28.453682
+    },
+    {
+      "name": "Karacaköy Merkez Mahallesi",
+      "lat": 41.419152,
+      "lon": 28.337634
+    },
+    {
+      "name": "Karamandere Mahallesi",
+      "lat": 41.370277,
+      "lon": 28.306167
+    },
+    {
+      "name": "Kestanelik Mahallesi",
+      "lat": 41.223485,
+      "lon": 28.493385
+    },
+    {
+      "name": "Kızılcaali Mahallesi",
+      "lat": 41.242359,
+      "lon": 28.557913
+    },
+    {
+      "name": "Muratbey Merkez Mahallesi",
+      "lat": 41.088869,
+      "lon": 28.498535
+    },
+    {
+      "name": "Nakkaş Mahallesi",
+      "lat": 41.179712,
+      "lon": 28.556077
+    },
+    {
+      "name": "Oklalı Mahallesi",
+      "lat": 41.220011,
+      "lon": 28.47402
+    },
+    {
+      "name": "Ormanlı Mahallesi",
+      "lat": 41.409985,
+      "lon": 28.444721
+    },
+    {
+      "name": "Ortaköy Mahallesi",
+      "lat": 41.102872,
+      "lon": 28.371522
+    },
+    {
+      "name": "Ovayenice Mahallesi",
+      "lat": 41.108883,
+      "lon": 28.419611
+    },
+    {
+      "name": "Subaşı Mahallesi",
+      "lat": 41.218105,
+      "lon": 28.455391
+    },
+    {
+      "name": "Yalıköy Mahallesi",
+      "lat": 41.472828,
+      "lon": 28.275907
+    },
+    {
+      "name": "Yaylacık Mahallesi",
+      "lat": 41.350631,
+      "lon": 28.221781
+    },
+    {
+      "name": "Yazlık Mahallesi",
+      "lat": 41.300546,
+      "lon": 28.525677
+    },
+    {
+      "name": "Yeşilbayır Mahallesi",
+      "lat": 41.134653,
+      "lon": 28.594018
+    },
+    {
+      "name": "Çakıl Mahallesi",
+      "lat": 41.103899,
+      "lon": 28.452682
+    },
+    {
+      "name": "Çanakça Mahallesi",
+      "lat": 41.258228,
+      "lon": 28.515174
+    },
+    {
+      "name": "Çiftlikköy",
+      "lat": 41.348074,
+      "lon": 28.425536
+    },
+    {
+      "name": "Örcünlü Mahallesi",
+      "lat": 41.224304,
+      "lon": 28.524923
+    },
+    {
+      "name": "Örencik Mahallesi",
+      "lat": 41.323732,
+      "lon": 28.499726
+    },
+    {
+      "name": "İhsaniye Mahallesi",
+      "lat": 41.290694,
+      "lon": 28.359071
+    },
+    {
+      "name": "İnceğiz Mahallesi",
+      "lat": 41.196006,
+      "lon": 28.402287
+    },
+    {
+      "name": "İzzettin Mahallesi",
+      "lat": 41.170101,
+      "lon": 28.502814
+    }
+  ],
+  "ÇEKMEKÖY": [
+    {
+      "name": "Adem Yavuz Mahallesi",
+      "lat": 41.021727,
+      "lon": 29.154932
+    },
+    {
+      "name": "Alemdağ Mahallesi",
+      "lat": 41.063403,
+      "lon": 29.222127
+    },
+    {
+      "name": "Aşağı Dudullu Mahallesi",
+      "lat": 41.024662,
+      "lon": 29.165159
+    },
+    {
+      "name": "Baklacı Mahallesi",
+      "lat": 41.059299,
+      "lon": 29.135636
+    },
+    {
+      "name": "Cumhuriyetköy Mahallesi",
+      "lat": 41.126634,
+      "lon": 29.255611
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 41.085908,
+      "lon": 29.120285
+    },
+    {
+      "name": "Güngören Mahallesi",
+      "lat": 41.023249,
+      "lon": 29.208632
+    },
+    {
+      "name": "Hamidiye Mahallesi",
+      "lat": 41.026165,
+      "lon": 29.188708
+    },
+    {
+      "name": "Huzur Mahallesi",
+      "lat": 41.029178,
+      "lon": 29.161258
+    },
+    {
+      "name": "Hüseyinli Mahallesi",
+      "lat": 41.115276,
+      "lon": 29.307461
+    },
+    {
+      "name": "Kılıçlı Mahallesi",
+      "lat": 41.160618,
+      "lon": 29.320255
+    },
+    {
+      "name": "Madenler Mahallesi",
+      "lat": 41.011861,
+      "lon": 29.185828
+    },
+    {
+      "name": "Mehmet Akif Mahallesi",
+      "lat": 41.019755,
+      "lon": 29.185125
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 41.042821,
+      "lon": 29.171014
+    },
+    {
+      "name": "Mimar Sinan Mahallesi",
+      "lat": 41.030385,
+      "lon": 29.182605
+    },
+    {
+      "name": "Necip Fazıl Mahallesi",
+      "lat": 41.020378,
+      "lon": 29.173087
+    },
+    {
+      "name": "Parseller Mahallesi",
+      "lat": 41.029719,
+      "lon": 29.153399
+    },
+    {
+      "name": "Polonezköy Mahallesi",
+      "lat": 41.106747,
+      "lon": 29.203625
+    },
+    {
+      "name": "Reşadiye Mahallesi",
+      "lat": 41.08954,
+      "lon": 29.245168
+    },
+    {
+      "name": "Sultançiftliği Mahallesi",
+      "lat": 41.040107,
+      "lon": 29.211441
+    },
+    {
+      "name": "Taşdelen Mahallesi",
+      "lat": 41.042985,
+      "lon": 29.222415
+    },
+    {
+      "name": "Yavuz Selim Mahallesi",
+      "lat": 41.075734,
+      "lon": 29.181753
+    },
+    {
+      "name": "Çamlık Mahallesi",
+      "lat": 41.019123,
+      "lon": 29.197394
+    },
+    {
+      "name": "Çatalmeşe Mahallesi",
+      "lat": 41.057818,
+      "lon": 29.254183
+    },
+    {
+      "name": "Çavuşbaşı Çiftlik Mahallesi",
+      "lat": 41.080978,
+      "lon": 29.138401
+    },
+    {
+      "name": "Çengeldere Mahallesi",
+      "lat": 41.097425,
+      "lon": 29.145587
+    },
+    {
+      "name": "İshaklı Mahallesi",
+      "lat": 41.13902,
+      "lon": 29.31522
+    }
+  ],
+  "ESENLER": [
+    {
+      "name": "100. Yıl Mahallesi",
+      "lat": 41.063678,
+      "lon": 28.850834
+    },
+    {
+      "name": "15 Temmuz Mahallesi",
+      "lat": 41.068994,
+      "lon": 28.875951
+    },
+    {
+      "name": "Atışalanı Mahallesi",
+      "lat": 41.057751,
+      "lon": 28.870185
+    },
+    {
+      "name": "Birlik Mahallesi",
+      "lat": 41.050197,
+      "lon": 28.871379
+    },
+    {
+      "name": "Fevzi Çakmak Mahallesi",
+      "lat": 41.043899,
+      "lon": 28.880766
+    },
+    {
+      "name": "Kazım Karabekir Mahallesi",
+      "lat": 41.045374,
+      "lon": 28.873838
+    },
+    {
+      "name": "Kemer Mahallesi",
+      "lat": 41.053027,
+      "lon": 28.880484
+    },
+    {
+      "name": "Kocatepe Mahallesi",
+      "lat": 41.051619,
+      "lon": 28.892431
+    },
+    {
+      "name": "Menderes Mahallesi",
+      "lat": 41.041493,
+      "lon": 28.876919
+    },
+    {
+      "name": "Mimar Sinan Mahallesi",
+      "lat": 41.035725,
+      "lon": 28.887971
+    },
+    {
+      "name": "Nine Hatun Mahallesi",
+      "lat": 41.035485,
+      "lon": 28.878999
+    },
+    {
+      "name": "Turgut Reis Mahallesi",
+      "lat": 41.060081,
+      "lon": 28.863946
+    },
+    {
+      "name": "Yavuz Selim Mahallesi",
+      "lat": 41.037734,
+      "lon": 28.889883
+    }
+  ],
+  "ESENYURT": [
+    {
+      "name": "Akevler Mahallesi 7 sokak",
+      "lat": 41.018003,
+      "lon": 28.675757
+    },
+    {
+      "name": "Akçaburgaz Mahallesi",
+      "lat": 41.071124,
+      "lon": 28.636707
+    },
+    {
+      "name": "Akşemseddin Mahallesi",
+      "lat": 41.019892,
+      "lon": 28.695851
+    },
+    {
+      "name": "Ardıçlı Mahallesi",
+      "lat": 41.048382,
+      "lon": 28.679953
+    },
+    {
+      "name": "Atatürk Mahallesi",
+      "lat": 41.035794,
+      "lon": 28.634832
+    },
+    {
+      "name": "Aşık Veysel Mahallesi",
+      "lat": 41.061847,
+      "lon": 28.674336
+    },
+    {
+      "name": "Bahçeşehir 1. Kısım Mahallesi",
+      "lat": 41.084362,
+      "lon": 28.681682
+    },
+    {
+      "name": "Bahçeşehir 2. Kısım Mahallesi",
+      "lat": 41.081213,
+      "lon": 28.665681
+    },
+    {
+      "name": "Balıkyolu Mahallesi",
+      "lat": 41.036217,
+      "lon": 28.691979
+    },
+    {
+      "name": "Battalgazi Mahallesi",
+      "lat": 41.038824,
+      "lon": 28.657187
+    },
+    {
+      "name": "Deliklikaya Mahallesi",
+      "lat": 41.116364,
+      "lon": 28.660571
+    },
+    {
+      "name": "Esenkent Mahallesi",
+      "lat": 41.058178,
+      "lon": 28.680934
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 41.029525,
+      "lon": 28.674408
+    },
+    {
+      "name": "Firuzköy Mahallesi",
+      "lat": 41.028048,
+      "lon": 28.718782
+    },
+    {
+      "name": "Güzelyurt Mahallesi",
+      "lat": 41.009913,
+      "lon": 28.67065
+    },
+    {
+      "name": "Hürriyet Mahallesi",
+      "lat": 41.031256,
+      "lon": 28.64651
+    },
+    {
+      "name": "Koza Mahallesi",
+      "lat": 41.06493,
+      "lon": 28.663349
+    },
+    {
+      "name": "Mehmet Akif Ersoy Mahallesi",
+      "lat": 41.016299,
+      "lon": 28.668448
+    },
+    {
+      "name": "Mehterçeşme Mahallesi",
+      "lat": 41.0198,
+      "lon": 28.663155
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 41.036696,
+      "lon": 28.674388
+    },
+    {
+      "name": "Namık Kemal Mahallesi",
+      "lat": 41.00974,
+      "lon": 28.689428
+    },
+    {
+      "name": "Necip Fazıl Kısakürek Mahallesi",
+      "lat": 41.030999,
+      "lon": 28.653962
+    },
+    {
+      "name": "Orhan Gazi Mahallesi",
+      "lat": 41.079239,
+      "lon": 28.648509
+    },
+    {
+      "name": "Osmangazi Mahallesi",
+      "lat": 41.048623,
+      "lon": 28.639066
+    },
+    {
+      "name": "Piri Reis Mahallesi",
+      "lat": 41.023889,
+      "lon": 28.64977
+    },
+    {
+      "name": "Pınar Mahallesi",
+      "lat": 41.034984,
+      "lon": 28.666506
+    },
+    {
+      "name": "Saadetdere Mahallesi",
+      "lat": 41.008903,
+      "lon": 28.697204
+    },
+    {
+      "name": "Selahaddin Eyyubi Mahallesi",
+      "lat": 41.053153,
+      "lon": 28.659676
+    },
+    {
+      "name": "Sultaniye Mahallesi",
+      "lat": 41.033519,
+      "lon": 28.684695
+    },
+    {
+      "name": "Süleymaniye Mahallesi",
+      "lat": 41.043755,
+      "lon": 28.683777
+    },
+    {
+      "name": "Tahtakale Mahallesi",
+      "lat": 41.076685,
+      "lon": 28.717338
+    },
+    {
+      "name": "Talatpaşa Mahallesi",
+      "lat": 41.023544,
+      "lon": 28.672058
+    },
+    {
+      "name": "Turgut Özal Mahallesi",
+      "lat": 41.00342,
+      "lon": 28.692504
+    },
+    {
+      "name": "Yenikent Mahallesi",
+      "lat": 41.038747,
+      "lon": 28.682398
+    },
+    {
+      "name": "Yeşilkent Mahallesi",
+      "lat": 41.04029,
+      "lon": 28.698649
+    },
+    {
+      "name": "Yeşilkent Mahallesi",
+      "lat": 41.025967,
+      "lon": 28.660987
+    },
+    {
+      "name": "Yunus Emre Mahallesi",
+      "lat": 41.027263,
+      "lon": 28.696203
+    },
+    {
+      "name": "Zafer Mahallesi",
+      "lat": 41.016152,
+      "lon": 28.685483
+    },
+    {
+      "name": "Çınar Mahallesi",
+      "lat": 41.040348,
+      "lon": 28.667091
+    },
+    {
+      "name": "Ömerli Mahallesi",
+      "lat": 41.115292,
+      "lon": 28.633076
+    },
+    {
+      "name": "Örnek Mahallesi",
+      "lat": 41.045175,
+      "lon": 28.670333
+    },
+    {
+      "name": "Üçevler Mahallesi",
+      "lat": 41.026353,
+      "lon": 28.6799
+    },
+    {
+      "name": "İncirtepe Mahallesi",
+      "lat": 41.020551,
+      "lon": 28.692549
+    },
+    {
+      "name": "İnönü Mahallesi",
+      "lat": 41.027336,
+      "lon": 28.688493
+    },
+    {
+      "name": "İstiklal Mahallesi",
+      "lat": 41.036804,
+      "lon": 28.649297
+    },
+    {
+      "name": "Şehitler Mahallesi",
+      "lat": 41.033638,
+      "lon": 28.656334
+    }
+  ],
+  "EYÜPSULTAN": [
+    {
+      "name": "5. Levent Mahallesi",
+      "lat": 41.099501,
+      "lon": 28.940108
+    },
+    {
+      "name": "75. Yıl Mahallesi",
+      "lat": 41.096081,
+      "lon": 28.909932
+    },
+    {
+      "name": "Akşemsettin Mahallesi",
+      "lat": 41.086384,
+      "lon": 28.926548
+    },
+    {
+      "name": "Alibeyköy Mahallesi",
+      "lat": 41.078825,
+      "lon": 28.944253
+    },
+    {
+      "name": "Emniyettepe Mahallesi",
+      "lat": 41.068723,
+      "lon": 28.949934
+    },
+    {
+      "name": "Esentepe Mahallesi",
+      "lat": 41.070619,
+      "lon": 28.939712
+    },
+    {
+      "name": "Karadolap Mahallesi",
+      "lat": 41.074505,
+      "lon": 28.933805
+    },
+    {
+      "name": "Mevlana Mahallesi",
+      "lat": 41.08823,
+      "lon": 28.914493
+    },
+    {
+      "name": "Mimar Sinan Mahallesi",
+      "lat": 41.135645,
+      "lon": 28.944758
+    },
+    {
+      "name": "Pazariçi Mahallesi",
+      "lat": 41.059698,
+      "lon": 28.934883
+    },
+    {
+      "name": "Sakarya Mahallesi",
+      "lat": 41.067369,
+      "lon": 28.940156
+    },
+    {
+      "name": "Silahtarağa Mahallesi",
+      "lat": 41.062532,
+      "lon": 28.940336
+    },
+    {
+      "name": "Yeşilpınar Mahallesi",
+      "lat": 41.074601,
+      "lon": 28.921688
+    },
+    {
+      "name": "Yıldıztabya Mahallesi",
+      "lat": 41.065533,
+      "lon": 28.92952
+    },
+    {
+      "name": "Çırçır Mahallesi",
+      "lat": 41.082505,
+      "lon": 28.93659
+    }
+  ],
+  "FATİH": [
+    {
+      "name": "Aksaray Mahallesi",
+      "lat": 41.002868,
+      "lon": 28.951468
+    },
+    {
+      "name": "Akşemsettin Mahallesi",
+      "lat": 41.018125,
+      "lon": 28.944058
+    },
+    {
+      "name": "Alemdar Mahallesi",
+      "lat": 41.009837,
+      "lon": 28.976049
+    },
+    {
+      "name": "Ali Kuşçu Mahallesi",
+      "lat": 41.020875,
+      "lon": 28.9491
+    },
+    {
+      "name": "Atikali Mahallesi",
+      "lat": 41.02478,
+      "lon": 28.944661
+    },
+    {
+      "name": "Ayvansaray Mahallesi",
+      "lat": 41.035297,
+      "lon": 28.943599
+    },
+    {
+      "name": "Balabanağa Mahallesi",
+      "lat": 41.010788,
+      "lon": 28.960829
+    },
+    {
+      "name": "Balat Mahallesi",
+      "lat": 41.029374,
+      "lon": 28.948869
+    },
+    {
+      "name": "Beyazıt Mahallesi",
+      "lat": 41.010573,
+      "lon": 28.967021
+    },
+    {
+      "name": "Binbirdirek Mahallesi",
+      "lat": 41.006553,
+      "lon": 28.974524
+    },
+    {
+      "name": "Cankurtaran Mahallesi",
+      "lat": 41.01038,
+      "lon": 28.982551
+    },
+    {
+      "name": "Cerrahpaşa Mahallesi",
+      "lat": 41.002503,
+      "lon": 28.939603
+    },
+    {
+      "name": "Cibali Mahallesi",
+      "lat": 41.02277,
+      "lon": 28.958202
+    },
+    {
+      "name": "Demirtaş Mahallesi",
+      "lat": 41.018075,
+      "lon": 28.965247
+    },
+    {
+      "name": "Derviş Ali Mahallesi",
+      "lat": 41.028632,
+      "lon": 28.941013
+    },
+    {
+      "name": "Emin Sinan Mahallesi",
+      "lat": 41.006846,
+      "lon": 28.969403
+    },
+    {
+      "name": "Hacı Kadın Mahallesi",
+      "lat": 41.018826,
+      "lon": 28.959125
+    },
+    {
+      "name": "Haseki Sultan Mahallesi",
+      "lat": 41.009499,
+      "lon": 28.942769
+    },
+    {
+      "name": "Hobyar Mahallesi",
+      "lat": 41.014671,
+      "lon": 28.97398
+    },
+    {
+      "name": "Hoca Gıyasettin Mahallesi",
+      "lat": 41.018035,
+      "lon": 28.961939
+    },
+    {
+      "name": "Hocapaşa Mahallesi",
+      "lat": 41.014222,
+      "lon": 28.980366
+    },
+    {
+      "name": "Hırka-i Şerif Mahallesi",
+      "lat": 41.022471,
+      "lon": 28.939311
+    },
+    {
+      "name": "Kalenderhane Mahallesi",
+      "lat": 41.013672,
+      "lon": 28.957867
+    },
+    {
+      "name": "Karagümrük Mahallesi",
+      "lat": 41.025767,
+      "lon": 28.934757
+    },
+    {
+      "name": "Katip Kasım Mahallesi",
+      "lat": 41.004355,
+      "lon": 28.955683
+    },
+    {
+      "name": "Kemalpaşa Mahallesi",
+      "lat": 41.012048,
+      "lon": 28.956342
+    },
+    {
+      "name": "Koca Mustafapaşa Mahallesi",
+      "lat": 40.999634,
+      "lon": 28.931847
+    },
+    {
+      "name": "Küçük Ayasofya Mahallesi",
+      "lat": 41.0035,
+      "lon": 28.972666
+    },
+    {
+      "name": "Mercan Mahallesi",
+      "lat": 41.013611,
+      "lon": 28.968108
+    },
+    {
+      "name": "Mesihpaşa Mahallesi",
+      "lat": 41.008376,
+      "lon": 28.955547
+    },
+    {
+      "name": "Mevlanakapı Mahallesi",
+      "lat": 41.012829,
+      "lon": 28.924827
+    },
+    {
+      "name": "Mimar Hayrettin Mahallesi",
+      "lat": 41.006821,
+      "lon": 28.966833
+    },
+    {
+      "name": "Mimar Kemalettin Mahallesi",
+      "lat": 41.008141,
+      "lon": 28.961207
+    },
+    {
+      "name": "Molla Fenari Mahallesi",
+      "lat": 41.00997,
+      "lon": 28.971016
+    },
+    {
+      "name": "Molla Gürani Mahallesi",
+      "lat": 41.013254,
+      "lon": 28.942297
+    },
+    {
+      "name": "Molla Hüsrev Mahallesi",
+      "lat": 41.015492,
+      "lon": 28.958611
+    },
+    {
+      "name": "Muhsine Hatun Mahallesi",
+      "lat": 41.00332,
+      "lon": 28.962503
+    },
+    {
+      "name": "Nişanca Mahallesi",
+      "lat": 41.004867,
+      "lon": 28.959565
+    },
+    {
+      "name": "Rüstempaşa Mahallesi",
+      "lat": 41.017133,
+      "lon": 28.970615
+    },
+    {
+      "name": "Saraç İshak Mahallesi",
+      "lat": 41.00662,
+      "lon": 28.963529
+    },
+    {
+      "name": "Sarıdemir Mahallesi",
+      "lat": 41.02016,
+      "lon": 28.965206
+    },
+    {
+      "name": "Seyyid Ömer Mahallesi",
+      "lat": 41.009255,
+      "lon": 28.931717
+    },
+    {
+      "name": "Silivrikapı Mahallesi",
+      "lat": 41.005277,
+      "lon": 28.927074
+    },
+    {
+      "name": "Sultan Ahmet Mahallesi",
+      "lat": 41.004128,
+      "lon": 28.978712
+    },
+    {
+      "name": "Sururi Mahallesi",
+      "lat": 41.013129,
+      "lon": 28.971841
+    },
+    {
+      "name": "Süleymaniye Mahallesi",
+      "lat": 41.013973,
+      "lon": 28.964453
+    },
+    {
+      "name": "Tahtakale Mahallesi",
+      "lat": 41.016263,
+      "lon": 28.968901
+    },
+    {
+      "name": "Taya Hatun Mahallesi",
+      "lat": 41.012489,
+      "lon": 28.969028
+    },
+    {
+      "name": "Topkapı Mahallesi",
+      "lat": 41.019517,
+      "lon": 28.933026
+    },
+    {
+      "name": "Yavuz Sinan Mahallesi",
+      "lat": 41.020951,
+      "lon": 28.962198
+    },
+    {
+      "name": "Yavuz Sultan Selim Mahallesi",
+      "lat": 41.026449,
+      "lon": 28.954858
+    },
+    {
+      "name": "Zeyrek Mahallesi",
+      "lat": 41.01882,
+      "lon": 28.954234
+    },
+    {
+      "name": "İskenderpaşa Mahallesi",
+      "lat": 41.013302,
+      "lon": 28.949495
+    },
+    {
+      "name": "Şehremini Mahallesi",
+      "lat": 41.014147,
+      "lon": 28.932457
+    },
+    {
+      "name": "Şehsuvar Bey Mahallesi",
+      "lat": 41.004245,
+      "lon": 28.966661
+    }
+  ],
+  "GAZİOSMANPAŞA": [
+    {
+      "name": "Barbaros Hayrettin Paşa Mahallesi",
+      "lat": 41.075587,
+      "lon": 28.891313
+    },
+    {
+      "name": "Bağlarbaşı Mahallesi",
+      "lat": 41.064141,
+      "lon": 28.915111
+    },
+    {
+      "name": "Cevatpaşa Mahallesi",
+      "lat": 41.072218,
+      "lon": 28.884257
+    },
+    {
+      "name": "Fevzi Çakmak Mahallesi",
+      "lat": 41.073431,
+      "lon": 28.908375
+    },
+    {
+      "name": "Hürriyet Mahallesi",
+      "lat": 41.067576,
+      "lon": 28.899364
+    },
+    {
+      "name": "Karadeniz Mahallesi",
+      "lat": 41.082275,
+      "lon": 28.883862
+    },
+    {
+      "name": "Karayolları Mahallesi",
+      "lat": 41.085611,
+      "lon": 28.897384
+    },
+    {
+      "name": "Karlıtepe Mahallesi",
+      "lat": 41.058106,
+      "lon": 28.927298
+    },
+    {
+      "name": "Kartaltepe Mahallesi",
+      "lat": 41.055529,
+      "lon": 28.900887
+    },
+    {
+      "name": "Kazım Karabekir Mahallesi",
+      "lat": 41.076568,
+      "lon": 28.913023
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 41.059269,
+      "lon": 28.911445
+    },
+    {
+      "name": "Sarıgöl Mahallesi",
+      "lat": 41.060192,
+      "lon": 28.918411
+    },
+    {
+      "name": "Yeni Mahalle Mahallesi",
+      "lat": 41.076437,
+      "lon": 28.899514
+    },
+    {
+      "name": "Yenidoğan Mahallesi",
+      "lat": 41.061846,
+      "lon": 28.924232
+    },
+    {
+      "name": "Yıldırım Mahallesi",
+      "lat": 41.063862,
+      "lon": 28.892226
+    },
+    {
+      "name": "Şemsipaşa Mahallesi",
+      "lat": 41.065083,
+      "lon": 28.906816
+    }
+  ],
+  "GÜNGÖREN": [
+    {
+      "name": "Akıncılar Mahallesi",
+      "lat": 41.016305,
+      "lon": 28.87039
+    },
+    {
+      "name": "Davutpaşa Mahallesi",
+      "lat": 41.032009,
+      "lon": 28.890291
+    },
+    {
+      "name": "Gençosman Mahallesi",
+      "lat": 41.030548,
+      "lon": 28.880964
+    },
+    {
+      "name": "Güneştepe Mahallesi",
+      "lat": 41.025191,
+      "lon": 28.865378
+    },
+    {
+      "name": "Güven Mahallesi",
+      "lat": 41.012149,
+      "lon": 28.874448
+    },
+    {
+      "name": "Mareşal Çakmak Mahallesi",
+      "lat": 41.018108,
+      "lon": 28.864802
+    },
+    {
+      "name": "Mehmet Nesih Özmen Mahallesi",
+      "lat": 41.01329,
+      "lon": 28.88722
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 41.021719,
+      "lon": 28.873293
+    },
+    {
+      "name": "Sanayi Mahallesi",
+      "lat": 41.021544,
+      "lon": 28.880493
+    },
+    {
+      "name": "Tozkoparan Mahallesi",
+      "lat": 41.013871,
+      "lon": 28.896731
+    },
+    {
+      "name": "Çifte Havuzlar Mahallesi",
+      "lat": 41.024268,
+      "lon": 28.893026
+    }
+  ],
+  "KADIKÖY": [
+    {
+      "name": "Acıbadem Mahallesi",
+      "lat": 41.001761,
+      "lon": 29.038719
+    },
+    {
+      "name": "Acıbadem Mahallesi",
+      "lat": 41.007981,
+      "lon": 29.054065
+    },
+    {
+      "name": "Caddebostan Mahallesi",
+      "lat": 40.966755,
+      "lon": 29.062895
+    },
+    {
+      "name": "Caferağa Mahallesi",
+      "lat": 40.985739,
+      "lon": 29.024534
+    },
+    {
+      "name": "Dumlupınar Mahallesi",
+      "lat": 40.992584,
+      "lon": 29.060516
+    },
+    {
+      "name": "Erenköy Mahallesi",
+      "lat": 40.972741,
+      "lon": 29.075482
+    },
+    {
+      "name": "Eğitim Mahallesi",
+      "lat": 40.989436,
+      "lon": 29.049469
+    },
+    {
+      "name": "Fenerbahçe Mahallesi",
+      "lat": 40.974598,
+      "lon": 29.043585
+    },
+    {
+      "name": "Feneryolu Mahallesi",
+      "lat": 40.981996,
+      "lon": 29.049525
+    },
+    {
+      "name": "Fetih Mahallesi",
+      "lat": 41.002051,
+      "lon": 29.076412
+    },
+    {
+      "name": "Fikirtepe Mahallesi",
+      "lat": 40.993704,
+      "lon": 29.050394
+    },
+    {
+      "name": "Göztepe Mahallesi",
+      "lat": 40.977159,
+      "lon": 29.062682
+    },
+    {
+      "name": "Hasanpaşa Mahallesi",
+      "lat": 40.996423,
+      "lon": 29.044688
+    },
+    {
+      "name": "Koşuyolu Mahallesi",
+      "lat": 41.00664,
+      "lon": 29.034998
+    },
+    {
+      "name": "Merdivenköy Mahallesi",
+      "lat": 40.987703,
+      "lon": 29.069222
+    },
+    {
+      "name": "Osmanağa Mahallesi",
+      "lat": 40.988247,
+      "lon": 29.029991
+    },
+    {
+      "name": "Rasimpaşa Mahallesi",
+      "lat": 40.996935,
+      "lon": 29.025134
+    },
+    {
+      "name": "Zühtüpaşa Mahallesi",
+      "lat": 40.986268,
+      "lon": 29.03875
+    },
+    {
+      "name": "Ünalan Mahallesi",
+      "lat": 41.000733,
+      "lon": 29.065285
+    }
+  ],
+  "KAĞITHANE": [
+    {
+      "name": "Ayazağa Mahallesi",
+      "lat": 41.127081,
+      "lon": 28.988693
+    },
+    {
+      "name": "Emniyetevleri Mahallesi",
+      "lat": 41.086551,
+      "lon": 29.003709
+    },
+    {
+      "name": "Gültepe Mahallesi",
+      "lat": 41.079384,
+      "lon": 28.993507
+    },
+    {
+      "name": "Gürsel Mahallesi",
+      "lat": 41.070603,
+      "lon": 28.972575
+    },
+    {
+      "name": "Güzeltepe Mahallesi",
+      "lat": 41.083093,
+      "lon": 28.958643
+    },
+    {
+      "name": "Hamidiye Mahallesi",
+      "lat": 41.095954,
+      "lon": 28.969419
+    },
+    {
+      "name": "Harmantepe Mahallesi",
+      "lat": 41.081969,
+      "lon": 28.99096
+    },
+    {
+      "name": "Huzur Mahallesi",
+      "lat": 41.102441,
+      "lon": 28.999281
+    },
+    {
+      "name": "Hürriyet Mahallesi",
+      "lat": 41.073889,
+      "lon": 28.984726
+    },
+    {
+      "name": "Konaklar Mahallesi",
+      "lat": 41.095009,
+      "lon": 29.019117
+    },
+    {
+      "name": "Mehmet Akif Ersoy Mahallesi",
+      "lat": 41.059397,
+      "lon": 28.956094
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 41.077655,
+      "lon": 28.966714
+    },
+    {
+      "name": "Nurtepe Mahallesi",
+      "lat": 41.075469,
+      "lon": 28.962129
+    },
+    {
+      "name": "Reşitpaşa Mahallesi",
+      "lat": 41.105558,
+      "lon": 29.033094
+    },
+    {
+      "name": "Seyrantepe Mahallesi",
+      "lat": 41.095611,
+      "lon": 28.991593
+    },
+    {
+      "name": "Sultan Selim Mahallesi",
+      "lat": 41.0906,
+      "lon": 28.997977
+    },
+    {
+      "name": "Talatpaşa Mahallesi",
+      "lat": 41.063444,
+      "lon": 28.963387
+    },
+    {
+      "name": "Yahya Kemal Mahallesi",
+      "lat": 41.085235,
+      "lon": 28.987954
+    },
+    {
+      "name": "Yeşilce Mahallesi",
+      "lat": 41.096275,
+      "lon": 28.999906
+    },
+    {
+      "name": "Çağlayan Mahallesi",
+      "lat": 41.077338,
+      "lon": 28.980525
+    },
+    {
+      "name": "Çeliktepe Mahallesi",
+      "lat": 41.084086,
+      "lon": 29.00029
+    },
+    {
+      "name": "Örnektepe Mahallesi",
+      "lat": 41.05826,
+      "lon": 28.952317
+    },
+    {
+      "name": "Şirintepe Mahallesi",
+      "lat": 41.089399,
+      "lon": 28.991192
+    }
+  ],
+  "KARTAL": [
+    {
+      "name": "Atalar Mahallesi",
+      "lat": 40.903825,
+      "lon": 29.172364
+    },
+    {
+      "name": "Cevizli Mahallesi",
+      "lat": 40.913052,
+      "lon": 29.173236
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 40.90546,
+      "lon": 29.219493
+    },
+    {
+      "name": "Esentepe Mahallesi",
+      "lat": 40.906051,
+      "lon": 29.194198
+    },
+    {
+      "name": "Gümüşpınar Mahallesi",
+      "lat": 40.921372,
+      "lon": 29.208857
+    },
+    {
+      "name": "Karlıktepe Mahallesi",
+      "lat": 40.89626,
+      "lon": 29.192472
+    },
+    {
+      "name": "Kordonboyu Mahallesi",
+      "lat": 40.890775,
+      "lon": 29.189925
+    },
+    {
+      "name": "Orhantepe Mahallesi",
+      "lat": 40.90562,
+      "lon": 29.1551
+    },
+    {
+      "name": "Orta Mahallesi",
+      "lat": 40.912008,
+      "lon": 29.20663
+    },
+    {
+      "name": "Petrol İş Mahallesi",
+      "lat": 40.895904,
+      "lon": 29.178811
+    },
+    {
+      "name": "Soğanlık Yeni Mahallesi",
+      "lat": 40.916739,
+      "lon": 29.186363
+    },
+    {
+      "name": "Topselvi Mahalesi",
+      "lat": 40.898199,
+      "lon": 29.213052
+    },
+    {
+      "name": "Uğur Mumcu Mahallesi",
+      "lat": 40.934965,
+      "lon": 29.213986
+    },
+    {
+      "name": "Yalı Mahallesi",
+      "lat": 40.89543,
+      "lon": 29.220945
+    },
+    {
+      "name": "Yukarı Mahallesi",
+      "lat": 40.891925,
+      "lon": 29.183428
+    },
+    {
+      "name": "Yunus Mahallesi",
+      "lat": 40.891723,
+      "lon": 29.212626
+    },
+    {
+      "name": "Çavuşoğlu Mahallesi",
+      "lat": 40.893329,
+      "lon": 29.199119
+    }
+  ],
+  "KÜÇÜKÇEKMECE": [
+    {
+      "name": "Atakent Mahallesi",
+      "lat": 41.048348,
+      "lon": 28.781146
+    },
+    {
+      "name": "Basınköy Mahallesi",
+      "lat": 40.978663,
+      "lon": 28.783469
+    },
+    {
+      "name": "Beşyol Mahallesi",
+      "lat": 40.992796,
+      "lon": 28.795458
+    },
+    {
+      "name": "Cennet Mahallesi",
+      "lat": 40.991067,
+      "lon": 28.778349
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 40.99957,
+      "lon": 28.776538
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 40.991253,
+      "lon": 28.76617
+    },
+    {
+      "name": "Fevzi Çakmak Mahallesi",
+      "lat": 41.008251,
+      "lon": 28.791246
+    },
+    {
+      "name": "Gültepe Mahallesi",
+      "lat": 40.994179,
+      "lon": 28.791814
+    },
+    {
+      "name": "Halkalı Merkez Mahallesi",
+      "lat": 41.034792,
+      "lon": 28.792638
+    },
+    {
+      "name": "Kanarya Mahallesi",
+      "lat": 41.01195,
+      "lon": 28.776286
+    },
+    {
+      "name": "Kartaltepe Mahallesi",
+      "lat": 41.000938,
+      "lon": 28.808076
+    },
+    {
+      "name": "Kemalpaşa Mahallesi",
+      "lat": 41.002255,
+      "lon": 28.793736
+    },
+    {
+      "name": "Sultan Murat Mahallesi",
+      "lat": 41.002784,
+      "lon": 28.787272
+    },
+    {
+      "name": "Söğütlü Çeşme Mahallesi",
+      "lat": 41.020331,
+      "lon": 28.78697
+    },
+    {
+      "name": "Tevfikbey Mahallesi",
+      "lat": 41.010713,
+      "lon": 28.800617
+    },
+    {
+      "name": "Yarımburgaz Mahallesi",
+      "lat": 41.036504,
+      "lon": 28.752604
+    },
+    {
+      "name": "Yeni Mahalle Mahallesi",
+      "lat": 40.996209,
+      "lon": 28.778178
+    },
+    {
+      "name": "Yeşilköy Mahallesi",
+      "lat": 40.977611,
+      "lon": 28.819515
+    },
+    {
+      "name": "Yeşilova Mahallesi",
+      "lat": 40.992531,
+      "lon": 28.786655
+    },
+    {
+      "name": "İnönü Mahallesi",
+      "lat": 41.021572,
+      "lon": 28.79951
+    },
+    {
+      "name": "İstasyon Mahallesi",
+      "lat": 41.024603,
+      "lon": 28.772555
+    },
+    {
+      "name": "Şenlikköy Mahallesi",
+      "lat": 40.975841,
+      "lon": 28.793156
+    }
+  ],
+  "MALTEPE": [
+    {
+      "name": "Altayçeşme Mahallesi",
+      "lat": 40.934279,
+      "lon": 29.130042
+    },
+    {
+      "name": "Altıntepe Mahallesi",
+      "lat": 40.953992,
+      "lon": 29.104943
+    },
+    {
+      "name": "Aydınevler Mahallesi",
+      "lat": 40.951928,
+      "lon": 29.123998
+    },
+    {
+      "name": "Bağlarbaşı Mahallesi",
+      "lat": 40.927152,
+      "lon": 29.140135
+    },
+    {
+      "name": "Başıbüyük Mahallesi",
+      "lat": 40.958928,
+      "lon": 29.147357
+    },
+    {
+      "name": "Büyükbakkalköy Mahallesi",
+      "lat": 40.949791,
+      "lon": 29.18295
+    },
+    {
+      "name": "Cevizli Mahallesi",
+      "lat": 40.91868,
+      "lon": 29.15449
+    },
+    {
+      "name": "Esenkent Mahallesi",
+      "lat": 40.929264,
+      "lon": 29.166352
+    },
+    {
+      "name": "Feyzullah Mahallesi",
+      "lat": 40.929821,
+      "lon": 29.124253
+    },
+    {
+      "name": "Girne Mahallesi",
+      "lat": 40.940877,
+      "lon": 29.137701
+    },
+    {
+      "name": "Gülensu Mahallesi",
+      "lat": 40.93801,
+      "lon": 29.163408
+    },
+    {
+      "name": "Gülsuyu Mahallesi",
+      "lat": 40.929191,
+      "lon": 29.159004
+    },
+    {
+      "name": "Küçükyalı Merkez Mahallesi",
+      "lat": 40.947363,
+      "lon": 29.109783
+    },
+    {
+      "name": "Yalı Mahallesi",
+      "lat": 40.920215,
+      "lon": 29.134125
+    },
+    {
+      "name": "Zümrütevler Mahallesi",
+      "lat": 40.93881,
+      "lon": 29.154798
+    },
+    {
+      "name": "Çınar Mahallesi",
+      "lat": 40.943805,
+      "lon": 29.115331
+    },
+    {
+      "name": "İdealtepe Mahallesi",
+      "lat": 40.938901,
+      "lon": 29.118741
+    }
+  ],
+  "PENDİK": [
+    {
+      "name": "Ahmet Yesevi Mahallesi",
+      "lat": 40.868958,
+      "lon": 29.307441
+    },
+    {
+      "name": "Bahçelievler Mahallesi",
+      "lat": 40.886177,
+      "lon": 29.236371
+    },
+    {
+      "name": "Batı Mahallesi",
+      "lat": 40.874672,
+      "lon": 29.227671
+    },
+    {
+      "name": "Doğu Mahallesi",
+      "lat": 40.87858,
+      "lon": 29.240989
+    },
+    {
+      "name": "Dumlupınar Mahallesi",
+      "lat": 40.888526,
+      "lon": 29.250755
+    },
+    {
+      "name": "Esenler Mahallesi",
+      "lat": 40.887105,
+      "lon": 29.270465
+    },
+    {
+      "name": "Esenyalı Mahallesi",
+      "lat": 40.86006,
+      "lon": 29.293116
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 40.867582,
+      "lon": 29.300506
+    },
+    {
+      "name": "Fevzi Çakmak Mahallesi",
+      "lat": 40.882089,
+      "lon": 29.261835
+    },
+    {
+      "name": "Güllü Bağlar Mahallesi",
+      "lat": 40.897182,
+      "lon": 29.273934
+    },
+    {
+      "name": "Güzelyalı Mahallesi",
+      "lat": 40.861163,
+      "lon": 29.278502
+    },
+    {
+      "name": "Hürriyet Mahallesi",
+      "lat": 40.903533,
+      "lon": 29.234743
+    },
+    {
+      "name": "Kavakpınar Mahallesi",
+      "lat": 40.879447,
+      "lon": 29.28509
+    },
+    {
+      "name": "Kaynarca Mahallesi",
+      "lat": 40.867555,
+      "lon": 29.26149
+    },
+    {
+      "name": "Mescit Mahallesi",
+      "lat": 40.894912,
+      "lon": 29.341527
+    },
+    {
+      "name": "Orhangazi Mahallesi",
+      "lat": 40.86836,
+      "lon": 29.289094
+    },
+    {
+      "name": "Orhanlı Mahallesi",
+      "lat": 40.898506,
+      "lon": 29.353582
+    },
+    {
+      "name": "Orta Mahallesi",
+      "lat": 40.889588,
+      "lon": 29.242434
+    },
+    {
+      "name": "Ramazanoğlu Mahallesi",
+      "lat": 40.892961,
+      "lon": 29.290559
+    },
+    {
+      "name": "Sanayi Mahallesi",
+      "lat": 40.902194,
+      "lon": 29.313728
+    },
+    {
+      "name": "Sapan Bağları Mahallesi",
+      "lat": 40.884932,
+      "lon": 29.221995
+    },
+    {
+      "name": "Sülüntepe Mahallesi",
+      "lat": 40.913612,
+      "lon": 29.276911
+    },
+    {
+      "name": "Velibaba Mahallesi",
+      "lat": 40.906705,
+      "lon": 29.25464
+    },
+    {
+      "name": "Yakacık Çarşı Mahallesi",
+      "lat": 40.92225,
+      "lon": 29.231754
+    },
+    {
+      "name": "Yayalar Mahallesi",
+      "lat": 40.905203,
+      "lon": 29.268559
+    },
+    {
+      "name": "Yeni Mahallesi",
+      "lat": 40.885453,
+      "lon": 29.228947
+    },
+    {
+      "name": "Yeşilbağlar Mahallesi",
+      "lat": 40.893498,
+      "lon": 29.227711
+    },
+    {
+      "name": "Çamçeşme Mahallesi",
+      "lat": 40.871756,
+      "lon": 29.272927
+    },
+    {
+      "name": "Çınardere Mahallesi",
+      "lat": 40.89655,
+      "lon": 29.243075
+    },
+    {
+      "name": "Şeyhli Mahallesi",
+      "lat": 40.90852,
+      "lon": 29.286248
+    }
+  ],
+  "SANCAKTEPE": [
+    {
+      "name": "Abdurrahmangazi Mahallesi",
+      "lat": 40.997164,
+      "lon": 29.238392
+    },
+    {
+      "name": "Atatürk Mahallesi",
+      "lat": 41.012575,
+      "lon": 29.224585
+    },
+    {
+      "name": "Aydınlar Mahallesi",
+      "lat": 41.018673,
+      "lon": 29.227151
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 41.022838,
+      "lon": 29.225729
+    },
+    {
+      "name": "Ekşioğlu Mahallesi",
+      "lat": 41.035075,
+      "lon": 29.245351
+    },
+    {
+      "name": "Emek Mahallesi",
+      "lat": 40.999169,
+      "lon": 29.198419
+    },
+    {
+      "name": "Eyüp Sultan Mahallesi",
+      "lat": 40.986674,
+      "lon": 29.215736
+    },
+    {
+      "name": "Ferhatpaşa Mahallesi",
+      "lat": 40.983902,
+      "lon": 29.182913
+    },
+    {
+      "name": "Hilal Mahallesi",
+      "lat": 41.025142,
+      "lon": 29.26003
+    },
+    {
+      "name": "Kemal Türkler Mahallesi",
+      "lat": 41.003946,
+      "lon": 29.22153
+    },
+    {
+      "name": "Kirazlıdere Mahallesi",
+      "lat": 41.018196,
+      "lon": 29.210807
+    },
+    {
+      "name": "Koçullu Mahallesi",
+      "lat": 41.07641,
+      "lon": 29.36877
+    },
+    {
+      "name": "Kömürlük Mahallesi",
+      "lat": 41.083621,
+      "lon": 29.422821
+    },
+    {
+      "name": "Meclis Mahallesi",
+      "lat": 41.010816,
+      "lon": 29.199783
+    },
+    {
+      "name": "Merve Mahallesi",
+      "lat": 41.004523,
+      "lon": 29.245095
+    },
+    {
+      "name": "Mevlana Mahallesi",
+      "lat": 41.010783,
+      "lon": 29.263907
+    },
+    {
+      "name": "Mimar Sinan Mahallesi",
+      "lat": 40.996377,
+      "lon": 29.27102
+    },
+    {
+      "name": "Nişantepe Mahallesi",
+      "lat": 41.048698,
+      "lon": 29.271935
+    },
+    {
+      "name": "Osmangazi Mahallesi",
+      "lat": 40.988883,
+      "lon": 29.244975
+    },
+    {
+      "name": "Paşaköy Mahallesi",
+      "lat": 41.027562,
+      "lon": 29.313242
+    },
+    {
+      "name": "Safa Mahallesi",
+      "lat": 41.009959,
+      "lon": 29.249246
+    },
+    {
+      "name": "Sarıgazi Mahallesi",
+      "lat": 41.003532,
+      "lon": 29.208999
+    },
+    {
+      "name": "Soğukpınar Mahallesi",
+      "lat": 41.023587,
+      "lon": 29.236183
+    },
+    {
+      "name": "Sırapınar Mahallesi",
+      "lat": 41.108935,
+      "lon": 29.330973
+    },
+    {
+      "name": "Yenidoğan Mahallesi",
+      "lat": 41.015251,
+      "lon": 29.237446
+    },
+    {
+      "name": "Yunus Emre Mahallesi",
+      "lat": 41.017694,
+      "lon": 29.251656
+    },
+    {
+      "name": "Ömerli Mahallesi",
+      "lat": 41.082149,
+      "lon": 29.333823
+    },
+    {
+      "name": "İnönü Mahallesi",
+      "lat": 41.012495,
+      "lon": 29.214507
+    }
+  ],
+  "SARIYER": [
+    {
+      "name": "Bahçeköy Kemer Mahallesi",
+      "lat": 41.165945,
+      "lon": 28.982069
+    },
+    {
+      "name": "Bahçeköy Merkez Mahallesi",
+      "lat": 41.197432,
+      "lon": 28.977029
+    },
+    {
+      "name": "Bahçeköy Yeni Mahalle",
+      "lat": 41.179061,
+      "lon": 29.003441
+    },
+    {
+      "name": "Büyükdere Mahallesi",
+      "lat": 41.163843,
+      "lon": 29.042241
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 41.146739,
+      "lon": 29.035087
+    },
+    {
+      "name": "Darüşşafaka Mahallesi",
+      "lat": 41.121062,
+      "lon": 29.032479
+    },
+    {
+      "name": "Emirgan Mahallesi",
+      "lat": 41.104732,
+      "lon": 29.048213
+    },
+    {
+      "name": "Ferahevler Mahallesi",
+      "lat": 41.129715,
+      "lon": 29.044373
+    },
+    {
+      "name": "Gümüşdere Mahallesi",
+      "lat": 41.234081,
+      "lon": 28.984809
+    },
+    {
+      "name": "Kanlıca Mahallesi",
+      "lat": 41.099335,
+      "lon": 29.07283
+    },
+    {
+      "name": "Kazım Karabekir Paşa Mahallesi",
+      "lat": 41.17243,
+      "lon": 29.015649
+    },
+    {
+      "name": "Kireçburnu Mahallesi",
+      "lat": 41.147308,
+      "lon": 29.046553
+    },
+    {
+      "name": "Kocataş Mahallesi",
+      "lat": 41.177435,
+      "lon": 29.02785
+    },
+    {
+      "name": "Kumköy (Kilyos) Mahallesi",
+      "lat": 41.243422,
+      "lon": 29.029827
+    },
+    {
+      "name": "Kısırkaya Mahallesi",
+      "lat": 41.241194,
+      "lon": 28.960778
+    },
+    {
+      "name": "Maden Mahallesi",
+      "lat": 41.182124,
+      "lon": 29.036745
+    },
+    {
+      "name": "Maslak Mahallesi",
+      "lat": 41.126919,
+      "lon": 29.012415
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 41.172696,
+      "lon": 29.049214
+    },
+    {
+      "name": "PTT Evleri Mahallesi",
+      "lat": 41.154106,
+      "lon": 29.014375
+    },
+    {
+      "name": "Paşabahçe Mahallesi",
+      "lat": 41.114634,
+      "lon": 29.092199
+    },
+    {
+      "name": "Poligon Mahallesi",
+      "lat": 41.11635,
+      "lon": 29.041545
+    },
+    {
+      "name": "Pınar Mahallesi",
+      "lat": 41.11479,
+      "lon": 29.030043
+    },
+    {
+      "name": "Tarabya Mahallesi",
+      "lat": 41.137357,
+      "lon": 29.04697
+    },
+    {
+      "name": "Uskumruköy Mahallesi",
+      "lat": 41.219995,
+      "lon": 29.010641
+    },
+    {
+      "name": "Yeni Mahalle",
+      "lat": 41.175411,
+      "lon": 29.06418
+    },
+    {
+      "name": "Yeniköy Mahallesi",
+      "lat": 41.121983,
+      "lon": 29.059889
+    },
+    {
+      "name": "Zekeriyaköy Mahallesi",
+      "lat": 41.202408,
+      "lon": 29.030985
+    },
+    {
+      "name": "Çamlıtepe Mahallesi",
+      "lat": 41.133773,
+      "lon": 29.032131
+    },
+    {
+      "name": "Çayırbaşı Mahallesi",
+      "lat": 41.159323,
+      "lon": 29.032942
+    },
+    {
+      "name": "Çiftalan Mahallesi",
+      "lat": 41.252226,
+      "lon": 28.913807
+    },
+    {
+      "name": "Çubuklu Mahallesi",
+      "lat": 41.102384,
+      "lon": 29.086798
+    },
+    {
+      "name": "İstinye Mahallesi",
+      "lat": 41.118762,
+      "lon": 29.049708
+    }
+  ],
+  "ŞİLE": [
+    {
+      "name": "Ahmetli Mahallesi",
+      "lat": 41.144203,
+      "lon": 29.573003
+    },
+    {
+      "name": "Akçakese Mahallesi",
+      "lat": 41.138695,
+      "lon": 29.713693
+    },
+    {
+      "name": "Alacalı Mahallesi",
+      "lat": 41.166578,
+      "lon": 29.457343
+    },
+    {
+      "name": "Avcıkoru Mahallesi",
+      "lat": 41.124329,
+      "lon": 29.399654
+    },
+    {
+      "name": "Ağaçdere Mahallesi",
+      "lat": 41.042166,
+      "lon": 29.705026
+    },
+    {
+      "name": "Ağva Merkez Mahallesi",
+      "lat": 41.132663,
+      "lon": 29.850587
+    },
+    {
+      "name": "Balibey Mahallesi",
+      "lat": 41.166815,
+      "lon": 29.634863
+    },
+    {
+      "name": "Bozgoca Mahallesi",
+      "lat": 41.136847,
+      "lon": 29.777196
+    },
+    {
+      "name": "Bucaklı Mahallesi",
+      "lat": 41.120615,
+      "lon": 29.885137
+    },
+    {
+      "name": "Bıçkıdere Mahallesi",
+      "lat": 41.076195,
+      "lon": 29.484679
+    },
+    {
+      "name": "Darlık Mahallesi",
+      "lat": 41.056504,
+      "lon": 29.576267
+    },
+    {
+      "name": "Değirmen Çayırı Mahallesi",
+      "lat": 40.978303,
+      "lon": 29.65828
+    },
+    {
+      "name": "Doğancılı Mahallesi",
+      "lat": 41.168574,
+      "lon": 29.426324
+    },
+    {
+      "name": "Erenler Mahallesi",
+      "lat": 41.096613,
+      "lon": 29.55338
+    },
+    {
+      "name": "Geredeli Mahallesi",
+      "lat": 41.077083,
+      "lon": 29.871887
+    },
+    {
+      "name": "Gökmaşlı Mahallesi",
+      "lat": 41.106404,
+      "lon": 29.799093
+    },
+    {
+      "name": "Göksu Mahallesi",
+      "lat": 41.089087,
+      "lon": 29.765732
+    },
+    {
+      "name": "Göçe Mahallesi",
+      "lat": 41.112719,
+      "lon": 29.845799
+    },
+    {
+      "name": "Hacı Kasım Mahallesi",
+      "lat": 41.178591,
+      "lon": 29.606808
+    },
+    {
+      "name": "Hacıllı Mahallesi",
+      "lat": 41.042082,
+      "lon": 29.764796
+    },
+    {
+      "name": "Hasanlı Mahallesi",
+      "lat": 41.029052,
+      "lon": 29.660297
+    },
+    {
+      "name": "Kabakoz Mahallesi",
+      "lat": 41.139172,
+      "lon": 29.685086
+    },
+    {
+      "name": "Kadıköy Mahallesi",
+      "lat": 41.120576,
+      "lon": 29.90617
+    },
+    {
+      "name": "Kalem Mahallesi",
+      "lat": 41.063328,
+      "lon": 29.855368
+    },
+    {
+      "name": "Karabeyli Mahallesi",
+      "lat": 41.108356,
+      "lon": 29.726829
+    },
+    {
+      "name": "Karacaköy Mahallesi",
+      "lat": 41.136649,
+      "lon": 29.76425
+    },
+    {
+      "name": "Karamandere Mahallesi",
+      "lat": 41.115063,
+      "lon": 29.602101
+    },
+    {
+      "name": "Korucu Mahallesi",
+      "lat": 41.116382,
+      "lon": 29.578841
+    },
+    {
+      "name": "Kumbaba Mahallesi",
+      "lat": 41.166133,
+      "lon": 29.580298
+    },
+    {
+      "name": "Kurfallı Mahallesi",
+      "lat": 41.131107,
+      "lon": 29.832715
+    },
+    {
+      "name": "Kurna Mahallesi",
+      "lat": 41.18347,
+      "lon": 29.371565
+    },
+    {
+      "name": "Kızılcaköy Mahallesi",
+      "lat": 41.1508,
+      "lon": 29.524928
+    },
+    {
+      "name": "Meşrutiyet Mahallesi",
+      "lat": 41.161575,
+      "lon": 29.564184
+    },
+    {
+      "name": "Oruçoğlu Mahallesi",
+      "lat": 41.052929,
+      "lon": 29.51852
+    },
+    {
+      "name": "Osmanköy Mahallesi",
+      "lat": 41.076425,
+      "lon": 29.724338
+    },
+    {
+      "name": "Ovacık Mahallesi",
+      "lat": 41.109064,
+      "lon": 29.621762
+    },
+    {
+      "name": "Sahilköy Mahallesi",
+      "lat": 41.177244,
+      "lon": 29.406397
+    },
+    {
+      "name": "Satmazlı Mahallesi",
+      "lat": 41.129223,
+      "lon": 29.542381
+    },
+    {
+      "name": "Sofular Mahallesi",
+      "lat": 41.162465,
+      "lon": 29.4936
+    },
+    {
+      "name": "Sortullu Mahallesi",
+      "lat": 41.056043,
+      "lon": 29.73444
+    },
+    {
+      "name": "Soğullu Mahallesi",
+      "lat": 41.062153,
+      "lon": 29.820903
+    },
+    {
+      "name": "Teke Mahallesi",
+      "lat": 41.047422,
+      "lon": 29.635005
+    },
+    {
+      "name": "Ulupelit Mahallesi",
+      "lat": 41.085956,
+      "lon": 29.52484
+    },
+    {
+      "name": "Yaka Mahallesi",
+      "lat": 41.003279,
+      "lon": 29.634583
+    },
+    {
+      "name": "Yaylalı Mahallesi",
+      "lat": 41.091476,
+      "lon": 29.681247
+    },
+    {
+      "name": "Yazımanayır Mahallesi",
+      "lat": 41.058005,
+      "lon": 29.686304
+    },
+    {
+      "name": "Yeniköy Mahallesi",
+      "lat": 41.109702,
+      "lon": 29.661914
+    },
+    {
+      "name": "Yeşilvadi Mahallesi",
+      "lat": 41.119035,
+      "lon": 29.49123
+    },
+    {
+      "name": "Çataklı Mahallesi",
+      "lat": 41.053969,
+      "lon": 29.812594
+    },
+    {
+      "name": "Çavuş Mahallesi",
+      "lat": 41.165357,
+      "lon": 29.61078
+    },
+    {
+      "name": "Çayırbaşı Mahallesi",
+      "lat": 41.147146,
+      "lon": 29.650637
+    },
+    {
+      "name": "Çelebi Mahallesi",
+      "lat": 41.093052,
+      "lon": 29.924041
+    },
+    {
+      "name": "Çengilli Mahallesi",
+      "lat": 41.008671,
+      "lon": 29.688203
+    },
+    {
+      "name": "Üvezli Mahallesi",
+      "lat": 41.113217,
+      "lon": 29.44229
+    },
+    {
+      "name": "İmrendere Mahallesi",
+      "lat": 41.140201,
+      "lon": 29.615423
+    },
+    {
+      "name": "İmrenli Mahallesi",
+      "lat": 41.14088,
+      "lon": 29.740805
+    },
+    {
+      "name": "İsaköy Mahallesi",
+      "lat": 41.115273,
+      "lon": 29.822938
+    },
+    {
+      "name": "Şuayipli Mahallesi",
+      "lat": 41.137071,
+      "lon": 29.799984
+    }
+  ],
+  "SİLİVRİ": [
+    {
+      "name": "Alibey Mahallesi",
+      "lat": 41.072866,
+      "lon": 28.256544
+    },
+    {
+      "name": "Alipaşa Mahallesi",
+      "lat": 41.110195,
+      "lon": 28.203245
+    },
+    {
+      "name": "Atatürk Mahallesi",
+      "lat": 41.39397,
+      "lon": 28.147232
+    },
+    {
+      "name": "Beyciler Mahallesi",
+      "lat": 41.21996,
+      "lon": 28.109695
+    },
+    {
+      "name": "Büyük Kılıçlı Mahallesi",
+      "lat": 41.190035,
+      "lon": 28.186229
+    },
+    {
+      "name": "Büyük Sinekli Mahallesi",
+      "lat": 41.210255,
+      "lon": 28.214897
+    },
+    {
+      "name": "Büyük Çavuşlu Mahallesi",
+      "lat": 41.224283,
+      "lon": 28.049633
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 41.066795,
+      "lon": 28.281876
+    },
+    {
+      "name": "Değirmenköy Fevzipaşa Mahallesi",
+      "lat": 41.088667,
+      "lon": 28.000009
+    },
+    {
+      "name": "Değirmenköy İsmetpaşa Mahallesi",
+      "lat": 41.133595,
+      "lon": 28.016405
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 41.068741,
+      "lon": 28.251162
+    },
+    {
+      "name": "Fener Mahallesi",
+      "lat": 41.158001,
+      "lon": 28.251033
+    },
+    {
+      "name": "Gazitepe Mahallesi",
+      "lat": 41.125141,
+      "lon": 28.312175
+    },
+    {
+      "name": "Gümüşyaka Mahallesi",
+      "lat": 41.059689,
+      "lon": 28.02187
+    },
+    {
+      "name": "Hallaçlı Mahallesi",
+      "lat": 41.340982,
+      "lon": 28.107746
+    },
+    {
+      "name": "Kavaklı Hürriyet Mahallesi",
+      "lat": 41.102053,
+      "lon": 28.34349
+    },
+    {
+      "name": "Kavaklı İstiklal Mahallesi",
+      "lat": 41.088077,
+      "lon": 28.314598
+    },
+    {
+      "name": "Kurfallı Mahallesi",
+      "lat": 41.209709,
+      "lon": 28.267139
+    },
+    {
+      "name": "Küçük Kılıçlı Mahallesi",
+      "lat": 41.136832,
+      "lon": 28.197428
+    },
+    {
+      "name": "Küçük Sinekli Mahallesi",
+      "lat": 41.248161,
+      "lon": 28.236424
+    },
+    {
+      "name": "Mimar Sinan Mahallesi",
+      "lat": 41.087692,
+      "lon": 28.220199
+    },
+    {
+      "name": "Piri Mehmet Paşa Mahallesi",
+      "lat": 41.074924,
+      "lon": 28.241464
+    },
+    {
+      "name": "Sayalar Mahallesi",
+      "lat": 41.315534,
+      "lon": 28.170678
+    },
+    {
+      "name": "Selimpaşa Mahallesi",
+      "lat": 41.06552,
+      "lon": 28.348662
+    },
+    {
+      "name": "Semizkumlar Mahallesi",
+      "lat": 41.083104,
+      "lon": 28.154551
+    },
+    {
+      "name": "Seymen Mahallesi",
+      "lat": 41.185511,
+      "lon": 28.146235
+    },
+    {
+      "name": "Yeni Mahalle",
+      "lat": 41.103859,
+      "lon": 28.275647
+    },
+    {
+      "name": "Yolçatı Mahallesi",
+      "lat": 41.124829,
+      "lon": 28.141978
+    },
+    {
+      "name": "Çanta Balaban Mahallesi",
+      "lat": 41.122461,
+      "lon": 28.062394
+    },
+    {
+      "name": "Çanta Sancaktepe Mahallesi",
+      "lat": 41.124793,
+      "lon": 28.096751
+    },
+    {
+      "name": "Çayırdere Mahallesi",
+      "lat": 41.27338,
+      "lon": 28.129961
+    },
+    {
+      "name": "Çeltik Mahallesi",
+      "lat": 41.127851,
+      "lon": 28.105546
+    }
+  ],
+  "ŞİŞLİ": [
+    {
+      "name": "19 Mayıs Mahallesi",
+      "lat": 41.060445,
+      "lon": 28.992056
+    },
+    {
+      "name": "Akat Mahallesi",
+      "lat": 41.085597,
+      "lon": 29.02658
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 41.05531,
+      "lon": 28.980985
+    },
+    {
+      "name": "Duatepe Mahallesi",
+      "lat": 41.053393,
+      "lon": 28.981077
+    },
+    {
+      "name": "Esentepe Mahallesi",
+      "lat": 41.078245,
+      "lon": 29.008455
+    },
+    {
+      "name": "Fatih Sultan Mehmet Mahallesi",
+      "lat": 41.096009,
+      "lon": 29.034306
+    },
+    {
+      "name": "Fulya Mahallesi",
+      "lat": 41.061125,
+      "lon": 28.997963
+    },
+    {
+      "name": "Gülbahar Mahallesi",
+      "lat": 41.071605,
+      "lon": 28.999404
+    },
+    {
+      "name": "Halaskargazi Mahallesi",
+      "lat": 41.050976,
+      "lon": 28.989334
+    },
+    {
+      "name": "Halide Edip Adıvar Mahallesi",
+      "lat": 41.061227,
+      "lon": 28.977837
+    },
+    {
+      "name": "Halil Rıfat Paşa Mahallesi",
+      "lat": 41.05865,
+      "lon": 28.967744
+    },
+    {
+      "name": "Kaptanpaşa Mahallesi",
+      "lat": 41.063993,
+      "lon": 28.973745
+    },
+    {
+      "name": "Kuştepe Mahallesi",
+      "lat": 41.072457,
+      "lon": 28.991284
+    },
+    {
+      "name": "Levent Mahallesi",
+      "lat": 41.081723,
+      "lon": 29.01597
+    },
+    {
+      "name": "Mecidiyeköy Mahallesi",
+      "lat": 41.071618,
+      "lon": 28.996937
+    },
+    {
+      "name": "Merkez Mahallesi",
+      "lat": 41.063029,
+      "lon": 28.986455
+    },
+    {
+      "name": "Meşrutiyet Mahallesi",
+      "lat": 41.054473,
+      "lon": 28.991608
+    },
+    {
+      "name": "Ortabayır Mahallesi",
+      "lat": 41.078469,
+      "lon": 29.003733
+    },
+    {
+      "name": "Telsizler Mahallesi",
+      "lat": 41.077964,
+      "lon": 28.997863
+    },
+    {
+      "name": "Teşvikiye Mahallesi",
+      "lat": 41.051977,
+      "lon": 28.996439
+    },
+    {
+      "name": "İzzetpaşa Mahallesi",
+      "lat": 41.069764,
+      "lon": 28.985752
+    }
+  ],
+  "SULTANBEYLİ": [
+    {
+      "name": "Abdurrahmangazi Mahallesi",
+      "lat": 40.960742,
+      "lon": 29.255523
+    },
+    {
+      "name": "Adil Mahallesi",
+      "lat": 40.980523,
+      "lon": 29.258717
+    },
+    {
+      "name": "Ahmet Yesevi Mahallesi",
+      "lat": 40.971555,
+      "lon": 29.276458
+    },
+    {
+      "name": "Akfırat Mahallesi",
+      "lat": 40.945619,
+      "lon": 29.424513
+    },
+    {
+      "name": "Akpınar Mahallesi",
+      "lat": 40.967929,
+      "lon": 29.231594
+    },
+    {
+      "name": "Akşemsettin Mahallesi",
+      "lat": 40.945878,
+      "lon": 29.299442
+    },
+    {
+      "name": "Anadolu Mahallesi",
+      "lat": 40.911495,
+      "lon": 29.36605
+    },
+    {
+      "name": "Ballıca Mahallesi",
+      "lat": 40.993376,
+      "lon": 29.413774
+    },
+    {
+      "name": "Battalgazi Mahallesi",
+      "lat": 40.987005,
+      "lon": 29.276566
+    },
+    {
+      "name": "Emirli Mahallesi",
+      "lat": 40.990487,
+      "lon": 29.345217
+    },
+    {
+      "name": "Ertuğrul Gazi Mahallesi",
+      "lat": 40.920782,
+      "lon": 29.260439
+    },
+    {
+      "name": "Esenceli Mahallesi",
+      "lat": 41.05271,
+      "lon": 29.402874
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 40.955059,
+      "lon": 29.26528
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 40.924757,
+      "lon": 29.346512
+    },
+    {
+      "name": "Fatih Mahallesi",
+      "lat": 40.961591,
+      "lon": 29.220031
+    },
+    {
+      "name": "Göçbeyli Mahallesi",
+      "lat": 40.993373,
+      "lon": 29.475163
+    },
+    {
+      "name": "Hamidiye Mahallesi",
+      "lat": 40.953892,
+      "lon": 29.288394
+    },
+    {
+      "name": "Harmandere Mahallesi",
+      "lat": 40.930385,
+      "lon": 29.3255
+    },
+    {
+      "name": "Hasanpaşa Mahallesi",
+      "lat": 40.966202,
+      "lon": 29.250001
+    },
+    {
+      "name": "Kervansaray Mahallesi",
+      "lat": 41.048083,
+      "lon": 29.452512
+    },
+    {
+      "name": "Kurna Mahallesi",
+      "lat": 40.957802,
+      "lon": 29.34466
+    },
+    {
+      "name": "Kurtdoğmuş Mahallesi",
+      "lat": 41.020163,
+      "lon": 29.345545
+    },
+    {
+      "name": "Kurtköy Mahallesi",
+      "lat": 40.914924,
+      "lon": 29.29774
+    },
+    {
+      "name": "Mecidiye Mahallesi",
+      "lat": 40.957369,
+      "lon": 29.300231
+    },
+    {
+      "name": "Mehmet Akif Mahallesi",
+      "lat": 40.959904,
+      "lon": 29.265923
+    },
+    {
+      "name": "Necip Fazıl Mahallesi",
+      "lat": 40.938599,
+      "lon": 29.267778
+    },
+    {
+      "name": "Orhangazi Mahallesi",
+      "lat": 40.941824,
+      "lon": 29.290167
+    },
+    {
+      "name": "Tepeören Mahallesi",
+      "lat": 40.9218,
+      "lon": 29.405648
+    },
+    {
+      "name": "Turgut Reis Mahallesi",
+      "lat": 40.965316,
+      "lon": 29.285686
+    },
+    {
+      "name": "Veysel Karani Mahallesi",
+      "lat": 40.962494,
+      "lon": 29.239581
+    },
+    {
+      "name": "Yakacık Yeni Mahallesi",
+      "lat": 40.935851,
+      "lon": 29.235251
+    },
+    {
+      "name": "Yavuz Selim Mahallesi",
+      "lat": 40.948564,
+      "lon": 29.267049
+    },
+    {
+      "name": "Yenişehir Mahallesi",
+      "lat": 40.932691,
+      "lon": 29.307723
+    },
+    {
+      "name": "Çamlık Mahallesi",
+      "lat": 40.926305,
+      "lon": 29.27502
+    }
+  ],
+  "SULTANGAZİ": [
+    {
+      "name": "50. Yıl Mahallesi",
+      "lat": 41.092236,
+      "lon": 28.873299
+    },
+    {
+      "name": "Cebeci Mahallesi",
+      "lat": 41.120824,
+      "lon": 28.87555
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 41.087793,
+      "lon": 28.879473
+    },
+    {
+      "name": "Esentepe Mahallesi",
+      "lat": 41.100854,
+      "lon": 28.883536
+    },
+    {
+      "name": "Eski Habipler Mahallesi",
+      "lat": 41.13099,
+      "lon": 28.832751
+    },
+    {
+      "name": "Gazi Mahallesi",
+      "lat": 41.1068,
+      "lon": 28.897072
+    },
+    {
+      "name": "Göktürk Merkez Mahallesi",
+      "lat": 41.187836,
+      "lon": 28.87377
+    },
+    {
+      "name": "Habibler Mahallesi",
+      "lat": 41.134135,
+      "lon": 28.861628
+    },
+    {
+      "name": "Malkoçoğlu Mahallesi",
+      "lat": 41.1195,
+      "lon": 28.842152
+    },
+    {
+      "name": "Mithatpaşa Mahallesi",
+      "lat": 41.1726,
+      "lon": 28.918261
+    },
+    {
+      "name": "Oruçreis Mahallesi",
+      "lat": 41.081209,
+      "lon": 28.854343
+    },
+    {
+      "name": "Pirinççi Mahallesi",
+      "lat": 41.172342,
+      "lon": 28.848389
+    },
+    {
+      "name": "Sultançiftliği Mahallesi",
+      "lat": 41.096891,
+      "lon": 28.859511
+    },
+    {
+      "name": "Uğur Mumcu Mahallesi",
+      "lat": 41.101536,
+      "lon": 28.870696
+    },
+    {
+      "name": "Yayla Mahallesi",
+      "lat": 41.146726,
+      "lon": 28.854169
+    },
+    {
+      "name": "Yunus Emre Mahallesi",
+      "lat": 41.096216,
+      "lon": 28.897779
+    },
+    {
+      "name": "Zübeyde Hanım Mahallesi",
+      "lat": 41.109434,
+      "lon": 28.908463
+    },
+    {
+      "name": "İsmetpaşa Mahallesi",
+      "lat": 41.108974,
+      "lon": 28.854552
+    }
+  ],
+  "TUZLA": [
+    {
+      "name": "Aydınlı Mahallesi",
+      "lat": 40.859767,
+      "lon": 29.354663
+    },
+    {
+      "name": "Aydıntepe Mahallesi",
+      "lat": 40.854044,
+      "lon": 29.305019
+    },
+    {
+      "name": "Cami Mahallesi",
+      "lat": 40.81752,
+      "lon": 29.313109
+    },
+    {
+      "name": "Evliya Çelebi Mahallesi",
+      "lat": 40.84094,
+      "lon": 29.284871
+    },
+    {
+      "name": "Mimar Sinan Mahallesi",
+      "lat": 40.838116,
+      "lon": 29.364886
+    },
+    {
+      "name": "Orta Mahallesi",
+      "lat": 40.89411,
+      "lon": 29.383412
+    },
+    {
+      "name": "Postane Mahallesi",
+      "lat": 40.821233,
+      "lon": 29.282591
+    },
+    {
+      "name": "Yayla Mahallesi",
+      "lat": 40.832009,
+      "lon": 29.309859
+    },
+    {
+      "name": "İstasyon Mahallesi",
+      "lat": 40.82335,
+      "lon": 29.329614
+    },
+    {
+      "name": "İçmeler Mahallesi",
+      "lat": 40.845827,
+      "lon": 29.305252
+    },
+    {
+      "name": "Şifa Mahallesi",
+      "lat": 40.829064,
+      "lon": 29.354243
+    }
+  ],
+  "ÜMRANİYE": [
+    {
+      "name": "Altınşehir Mahallesi",
+      "lat": 41.011326,
+      "lon": 29.142988
+    },
+    {
+      "name": "Armağanevler Mahallesi",
+      "lat": 41.014392,
+      "lon": 29.113112
+    },
+    {
+      "name": "Atakent Mahallesi",
+      "lat": 41.015839,
+      "lon": 29.107233
+    },
+    {
+      "name": "Atatürk Mahallesi",
+      "lat": 41.027308,
+      "lon": 29.092543
+    },
+    {
+      "name": "Bahçelievler Mahallesi",
+      "lat": 41.051949,
+      "lon": 29.079166
+    },
+    {
+      "name": "Bulgurlu Mahallesi",
+      "lat": 41.018942,
+      "lon": 29.078116
+    },
+    {
+      "name": "Cemil Meriç Mahallesi",
+      "lat": 41.026366,
+      "lon": 29.14383
+    },
+    {
+      "name": "Cumhuriyet Mahallesi",
+      "lat": 41.010435,
+      "lon": 29.081041
+    },
+    {
+      "name": "Dumlupınar Mahallesi",
+      "lat": 41.050697,
+      "lon": 29.091557
+    },
+    {
+      "name": "Elmalıkent Mahallesi",
+      "lat": 41.037191,
+      "lon": 29.096607
+    },
+    {
+      "name": "Esenevler Mahallesi",
+      "lat": 41.013293,
+      "lon": 29.091158
+    },
+    {
+      "name": "Fatih Sultan Mehmet Mahallesi",
+      "lat": 41.03707,
+      "lon": 29.13134
+    },
+    {
+      "name": "Ferah Mahallesi",
+      "lat": 41.033631,
+      "lon": 29.072587
+    },
+    {
+      "name": "Göztepe Mahallesi",
+      "lat": 41.079409,
+      "lon": 29.088561
+    },
+    {
+      "name": "Hekimbaşı Mahallesi",
+      "lat": 41.059368,
+      "lon": 29.098175
+    },
+    {
+      "name": "Ihlamurkuyu Mahallesi",
+      "lat": 41.025228,
+      "lon": 29.135356
+    },
+    {
+      "name": "Kazım Karabekir Mahallesi",
+      "lat": 41.040405,
+      "lon": 29.106125
+    },
+    {
+      "name": "Kısıklı Mahallesi",
+      "lat": 41.024778,
+      "lon": 29.072179
+    },
+    {
+      "name": "Mehmet Akif Ersoy Mahallesi",
+      "lat": 41.040443,
+      "lon": 29.071232
+    },
+    {
+      "name": "Mehmet Akif Mahallesi",
+      "lat": 41.007816,
+      "lon": 29.13797
+    },
+    {
+      "name": "Namık Kemal Mahallesi",
+      "lat": 41.020016,
+      "lon": 29.090221
+    },
+    {
+      "name": "Rüzgarlıbahçe Mahallesi",
+      "lat": 41.08965,
+      "lon": 29.101252
+    },
+    {
+      "name": "Site Mahallesi",
+      "lat": 41.009264,
+      "lon": 29.11451
+    },
+    {
+      "name": "Tantavi Mahallesi",
+      "lat": 41.031083,
+      "lon": 29.086884
+    },
+    {
+      "name": "Tepeüstü Mahallesi",
+      "lat": 41.016629,
+      "lon": 29.132348
+    },
+    {
+      "name": "Topağacı Mahallesi",
+      "lat": 41.052422,
+      "lon": 29.097362
+    },
+    {
+      "name": "Yamanevler Mahallesi",
+      "lat": 41.025902,
+      "lon": 29.108418
+    },
+    {
+      "name": "Yavuztürk Mahallesi",
+      "lat": 41.042841,
+      "lon": 29.085096
+    },
+    {
+      "name": "Yeni Mahalle Mahallesi",
+      "lat": 41.067756,
+      "lon": 29.091603
+    },
+    {
+      "name": "Yukarı Dudullu Mahallesi",
+      "lat": 41.009175,
+      "lon": 29.155293
+    },
+    {
+      "name": "Çakmak Mahallesi",
+      "lat": 41.015309,
+      "lon": 29.12774
+    },
+    {
+      "name": "İnkılap Mahallesi",
+      "lat": 41.044186,
+      "lon": 29.11093
+    },
+    {
+      "name": "İstiklal Mahallesi",
+      "lat": 41.017803,
+      "lon": 29.10137
+    }
+  ],
+  "ÜSKÜDAR": [
+    {
+      "name": "Ahmediye Mahallesi",
+      "lat": 41.018681,
+      "lon": 29.016025
+    },
+    {
+      "name": "Altunizade Mahallesi",
+      "lat": 41.01903,
+      "lon": 29.043722
+    },
+    {
+      "name": "Aziz Mahmut Hüdayi Mahallesi",
+      "lat": 41.022438,
+      "lon": 29.011392
+    },
+    {
+      "name": "Barbaros Mahallesi",
+      "lat": 41.011412,
+      "lon": 29.031748
+    },
+    {
+      "name": "Burhaniye Mahallesi",
+      "lat": 41.029358,
+      "lon": 29.052981
+    },
+    {
+      "name": "Kirazlıtepe Mahallesi",
+      "lat": 41.03914,
+      "lon": 29.060893
+    },
+    {
+      "name": "Kuzguncuk Mahallesi",
+      "lat": 41.032676,
+      "lon": 29.035233
+    },
+    {
+      "name": "Küplüce Mahallesi",
+      "lat": 41.034537,
+      "lon": 29.055981
+    },
+    {
+      "name": "Küçük Çamlıca Mahallesi",
+      "lat": 41.014412,
+      "lon": 29.061632
+    },
+    {
+      "name": "Mimar Sinan Mahallesi",
+      "lat": 41.024074,
+      "lon": 29.016563
+    },
+    {
+      "name": "Muratreis Mahallesi",
+      "lat": 41.021892,
+      "lon": 29.029948
+    },
+    {
+      "name": "Salacak Mahallesi",
+      "lat": 41.016957,
+      "lon": 29.010553
+    },
+    {
+      "name": "Selami Ali Mahallesi",
+      "lat": 41.025722,
+      "lon": 29.029577
+    },
+    {
+      "name": "Selimiye Mahallesi",
+      "lat": 41.005901,
+      "lon": 29.017393
+    },
+    {
+      "name": "Sultantepe Mahallesi",
+      "lat": 41.029148,
+      "lon": 29.022108
+    },
+    {
+      "name": "Valide-i Atik Mahallesi",
+      "lat": 41.018118,
+      "lon": 29.027561
+    },
+    {
+      "name": "Zeynep Kamil Mahallesi",
+      "lat": 41.015326,
+      "lon": 29.022291
+    },
+    {
+      "name": "İcadiye Mahallesi",
+      "lat": 41.028106,
+      "lon": 29.03427
+    }
+  ],
+  "ZEYTİNBURNU": [
+    {
+      "name": "Abdurrahman Nafiz Gürman Mahallesi",
+      "lat": 41.005794,
+      "lon": 28.88976
+    },
+    {
+      "name": "Beştelsiz Mahallesi",
+      "lat": 40.999196,
+      "lon": 28.906155
+    },
+    {
+      "name": "Gökalp Mahallesi",
+      "lat": 40.992612,
+      "lon": 28.907542
+    },
+    {
+      "name": "Kazlıçeşme Mahallesi",
+      "lat": 40.991968,
+      "lon": 28.906263
+    },
+    {
+      "name": "Merkezefendi Mahallesi",
+      "lat": 41.012879,
+      "lon": 28.914205
+    },
+    {
+      "name": "Nuripaşa Mahallesi",
+      "lat": 40.98663,
+      "lon": 28.901153
+    },
+    {
+      "name": "Osmaniye Mahallesi",
+      "lat": 40.99461,
+      "lon": 28.885027
+    },
+    {
+      "name": "Seyitnizam Mahallesi",
+      "lat": 41.006974,
+      "lon": 28.907079
+    },
+    {
+      "name": "Sümbül Efendi Mahallesi",
+      "lat": 41.001972,
+      "lon": 28.92524
+    },
+    {
+      "name": "Sümer Mahallesi",
+      "lat": 40.988183,
+      "lon": 28.894651
+    },
+    {
+      "name": "Telsiz Mahallesi",
+      "lat": 40.999723,
+      "lon": 28.911724
+    },
+    {
+      "name": "Veliefendi Mahallesi",
+      "lat": 40.996674,
+      "lon": 28.898192
+    },
+    {
+      "name": "Yedikule Mahallesi",
+      "lat": 40.994169,
+      "lon": 28.925591
+    },
+    {
+      "name": "Yenidoğan Mahallesi",
+      "lat": 40.988027,
+      "lon": 28.906584
+    },
+    {
+      "name": "Yeşiltepe Mahallesi",
+      "lat": 40.992257,
+      "lon": 28.900271
+    },
+    {
+      "name": "Çırpıcı Mahallesi",
+      "lat": 41.000421,
+      "lon": 28.897118
+    }
+  ]
+}

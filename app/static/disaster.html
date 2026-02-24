@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TriageGemma — Disaster Command Center</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+body{
+  min-height:100vh;
+}
+
+/* Top bar */
+.top-bar{
+  padding:16px 24px;display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,#B71C1C,#D32F2F);
+  box-shadow:0 4px 16px rgba(211,47,47,.2);
+}
+.top-bar .title-group{display:flex;align-items:center;gap:14px}
+.top-bar h1{font-size:1.6rem;font-weight:800;letter-spacing:1px;color:#fff;text-shadow:none}
+.top-bar a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.82rem;font-weight:600}
+.top-bar a:hover{color:#fff}
+.top-bar .type-badge{
+  background:rgba(255,255,255,.2);color:#fff;padding:4px 14px;border-radius:6px;
+  font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  border:1px solid rgba(255,255,255,.3);
+}
+.top-bar .active-since{font-size:.72rem;color:rgba(255,255,255,.6)}
+.deactivate-btn{
+  padding:8px 20px;background:transparent;border:2px solid rgba(255,255,255,.5);
+  color:#fff;border-radius:8px;font-size:.82rem;font-weight:700;
+  cursor:pointer;transition:all var(--transition);font-family:inherit;
+}
+.deactivate-btn:hover{background:rgba(255,255,255,.15);color:#fff}
+.nav-link{
+  color:rgba(255,255,255,.8);text-decoration:none;font-size:.78rem;
+  padding:6px 12px;border:1px solid rgba(255,255,255,.3);border-radius:6px;
+  transition:all .15s;
+}
+.nav-link:hover{border-color:rgba(255,255,255,.6);color:#fff}
+
+/* Stats row — 7 cards */
+.stats-row{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:10px;
+  padding:16px 24px;
+}
+.stat-card{
+  background:var(--bg-card);border:1px solid var(--border-light);border-radius:8px;
+  padding:12px 16px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.06);
+  border-top:3px solid var(--red);
+}
+.stat-card .s-val{font-size:1.7rem;font-weight:800}
+.stat-card .s-label{font-size:.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.stat-card.red .s-val{color:var(--red)}
+.stat-card.green .s-val{color:var(--green)}
+.stat-card.yellow .s-val{color:var(--yellow)}
+.stat-card.accent .s-val{color:var(--accent)}
+.stat-card.orange .s-val{color:var(--orange)}
+.stat-card.purple .s-val{color:var(--purple)}
+.stat-card.blue .s-val{color:var(--blue)}
+
+/* Main layout — single column when inactive, two columns when active */
+.main-layout{
+  display:grid;grid-template-columns:1fr;gap:16px;
+  padding:0 24px 24px;
+}
+.main-layout.active-mode{
+  grid-template-columns:1fr 1fr;
+}
+
+/* Cards */
+.card{
+  background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow-card);
+}
+.card h3{
+  font-size:.78rem;text-transform:uppercase;letter-spacing:1px;
+  color:var(--text-muted);margin-bottom:12px;
+}
+
+/* Activation panel */
+.activate-form{display:flex;flex-direction:column;gap:10px;max-width:500px;margin:0 auto}
+.form-group{display:flex;flex-direction:column;gap:3px}
+.form-group label{font-size:.72rem;color:var(--text-muted)}
+.form-group select{
+  background:var(--bg-input);border:1px solid var(--border);border-radius:6px;
+  padding:8px 10px;color:var(--text);font-size:.85rem;outline:none;font-family:inherit;
+}
+.form-group select:focus{border-color:var(--accent)}
+.activate-btn{
+  padding:12px 20px;background:linear-gradient(135deg,#B71C1C,#D32F2F);color:#fff;border:none;
+  border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer;
+  transition:all var(--transition);letter-spacing:.5px;box-shadow:0 4px 12px rgba(211,47,47,.3);
+}
+.activate-btn:hover{background:linear-gradient(135deg,#C62828,#B71C1C);box-shadow:0 4px 12px rgba(211,47,47,.4);transform:translateY(-1px)}
+.activate-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Call link card */
+.call-link-card{
+  display:none;padding:14px 18px;
+  background:rgba(30,136,229,.06);border:1px solid rgba(30,136,229,.2);
+  border-radius:var(--radius);text-align:center;
+}
+.call-link-card a{
+  color:var(--accent);font-weight:700;font-size:1rem;text-decoration:none;
+}
+.call-link-card a:hover{text-decoration:underline}
+.call-link-card .hint{font-size:.72rem;color:var(--text-muted);margin-top:4px}
+
+/* Queue list */
+.queue-list{display:flex;flex-direction:column;gap:8px;max-height:500px;overflow-y:auto}
+.queue-entry{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;background:var(--bg-input);border-radius:var(--radius-sm);
+  border-left:4px solid var(--text-muted);border:1px solid var(--border-light);border-left:4px solid var(--text-muted);box-shadow:var(--shadow-sm);transition:all var(--transition);
+}
+.queue-entry.RED{border-left-color:var(--red)}
+.queue-entry.YELLOW{border-left-color:var(--yellow)}
+.queue-entry.GREEN{border-left-color:var(--green)}
+.queue-entry.BLACK{border-left-color:var(--black-triage)}
+.queue-entry .qe-score{
+  font-size:1.3rem;font-weight:800;min-width:48px;text-align:center;
+}
+.queue-entry.RED .qe-score{color:var(--red)}
+.queue-entry.YELLOW .qe-score{color:var(--yellow)}
+.queue-entry.GREEN .qe-score{color:var(--green)}
+.queue-entry .qe-info{flex:1}
+.queue-entry .qe-complaint{font-size:.82rem;font-weight:600}
+.queue-entry .qe-meta{font-size:.7rem;color:var(--text-muted);margin-top:2px}
+.queue-entry .qe-status{
+  font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:4px;
+  text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;
+}
+.qe-status.waiting{background:rgba(255,193,7,.12);color:var(--yellow)}
+.qe-status.dispatched{background:rgba(30,136,229,.12);color:var(--accent)}
+.qe-status.on_scene{background:rgba(255,152,0,.12);color:var(--orange)}
+.qe-status.completed{background:rgba(76,175,80,.12);color:var(--green)}
+.qe-status.self_evacuate{background:rgba(123,31,162,.12);color:var(--purple)}
+.queue-entry .qe-team{font-size:.72rem;color:var(--accent);margin-top:2px}
+.queue-entry .qe-actions{display:flex;gap:4px}
+.qe-btn{
+  padding:4px 8px;border:1px solid var(--border);border-radius:4px;
+  background:var(--bg-card);color:var(--text-muted);font-size:.65rem;
+  cursor:pointer;transition:all .15s;
+}
+.qe-btn:hover{border-color:var(--accent);color:var(--text)}
+.qe-btn.cancel:hover{border-color:var(--red);color:var(--red)}
+
+/* Cluster badge */
+.cluster-badge{
+  display:inline-block;padding:2px 6px;border-radius:3px;
+  font-size:.62rem;font-weight:700;background:rgba(123,31,162,.15);
+  color:var(--purple);margin-left:4px;letter-spacing:.3px;
+}
+/* Time escalation label */
+.time-bonus{font-size:.62rem;color:var(--orange);margin-left:4px}
+
+/* Resource table */
+.resource-table-wrap{border-radius:var(--radius);overflow:hidden;border:1px solid var(--border-light);box-shadow:var(--shadow-card)}
+.resource-table{width:100%;border-collapse:collapse;font-size:.8rem}
+.resource-table th{
+  text-align:left;padding:10px 12px;border-bottom:1.5px solid var(--border);
+  color:var(--text-muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  background:var(--bg-input);
+}
+.resource-table td{padding:8px 10px;border-bottom:1px solid rgba(226,230,234,.5)}
+.resource-table tr:hover{background:rgba(30,136,229,.04)}
+.team-status-badge{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:.68rem;font-weight:700;letter-spacing:.3px;
+}
+.team-status-badge.available{background:rgba(76,175,80,.12);color:var(--green)}
+.team-status-badge.dispatched{background:rgba(30,136,229,.12);color:var(--accent)}
+.team-status-badge.on_scene{background:rgba(255,152,0,.12);color:var(--orange)}
+.team-status-badge.returning{background:rgba(255,193,7,.12);color:var(--yellow)}
+.team-action-btn{
+  padding:3px 8px;border:1px solid var(--border);border-radius:4px;
+  background:var(--bg-card);color:var(--text-muted);font-size:.65rem;
+  cursor:pointer;transition:all .15s;
+}
+.team-action-btn:hover{border-color:var(--green);color:var(--green)}
+
+/* Self-evacuate section */
+.self-evac-section{
+  border:1px solid rgba(123,31,162,.2);border-radius:var(--radius);
+  overflow:hidden;
+}
+.self-evac-header{
+  padding:10px 14px;background:rgba(123,31,162,.06);
+  cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  font-size:.78rem;font-weight:600;color:var(--purple);
+}
+.self-evac-header:hover{background:rgba(123,31,162,.1)}
+.self-evac-body{display:none;padding:8px}
+.self-evac-body.open{display:block}
+.self-evac-entry{
+  padding:8px 12px;background:var(--bg-input);border-radius:6px;
+  margin-bottom:6px;font-size:.78rem;
+}
+.self-evac-entry .se-complaint{font-weight:600}
+.self-evac-entry .se-response{color:var(--orange);margin-top:4px;font-size:.72rem}
+
+/* Empty states */
+.empty-state{
+  color:var(--text-muted);font-size:.85rem;text-align:center;padding:30px 0;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .main-layout.active-mode{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(4,1fr)}
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg-primary)}
+::-webkit-scrollbar-thumb{background:#C0C5CA;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#9CA3AF}
+
+/* Pulse animation */
+@keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(211,47,47,.4)}50%{box-shadow:0 0 0 8px rgba(211,47,47,0)}}
+.pulse-dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--disaster-red);margin-right:6px;vertical-align:middle;
+  animation:pulse-red 1.5s infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar" id="top-bar">
+  <div class="title-group">
+    <a href="/" class="nav-link">&larr; Dashboard</a>
+    <h1><span class="pulse-dot" id="pulse-dot" style="display:none"></span>DISASTER COMMAND CENTER</h1>
+    <span class="type-badge" id="type-badge" style="display:none">---</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px">
+    <div style="text-align:right">
+      <div id="status-info" style="font-size:.78rem;color:rgba(255,255,255,.7)">Not activated</div>
+      <div class="active-since" id="active-since"></div>
+    </div>
+    <button class="deactivate-btn" id="deactivate-btn" style="display:none" onclick="deactivateDisaster()">DEACTIVATE</button>
+  </div>
+</div>
+
+<!-- STATS ROW — 7 cards -->
+<div class="stats-row" id="stats-row">
+  <div class="stat-card accent"><div class="s-val" id="stat-total">0</div><div class="s-label">Total Calls</div></div>
+  <div class="stat-card green"><div class="s-val" id="stat-available">0</div><div class="s-label">Available Teams</div></div>
+  <div class="stat-card yellow"><div class="s-val" id="stat-dispatched">0</div><div class="s-label">Dispatched</div></div>
+  <div class="stat-card red"><div class="s-val" id="stat-waiting">0</div><div class="s-label">Waiting</div></div>
+  <div class="stat-card orange"><div class="s-val" id="stat-self-evac">0</div><div class="s-label">Self-Evacuate</div></div>
+  <div class="stat-card purple"><div class="s-val" id="stat-clusters">0</div><div class="s-label">Clusters</div></div>
+  <div class="stat-card blue"><div class="s-val" id="stat-batch">0/0</div><div class="s-label">Batch (Pending/Fired)</div></div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="main-layout" id="main-layout">
+  <!-- Activation panel (shown when inactive) -->
+  <div class="card" id="activation-card" style="background:var(--bg-card);border-radius:12px;padding:24px;box-shadow:var(--shadow-card);border:1px solid var(--border-light);border-top:3px solid var(--red)">
+    <h3>Activate Disaster Mode</h3>
+    <div class="activate-form">
+      <div class="form-group">
+        <label>Disaster Type</label>
+        <select id="disaster-type">
+          <option value="earthquake">Earthquake</option>
+          <option value="explosion">Explosion</option>
+          <option value="flood">Flood</option>
+          <option value="building_collapse">Building Collapse</option>
+          <option value="industrial_accident">Industrial Accident</option>
+          <option value="mass_casualty">Mass Casualty Event</option>
+        </select>
+      </div>
+      <button class="activate-btn" id="activate-btn" onclick="activateDisaster()">ACTIVATE DISASTER MODE</button>
+      <div style="font-size:.72rem;color:var(--text-muted);text-align:center;margin-top:4px">
+        City-wide activation for Istanbul. All 347 ambulance teams will be mobilized.
+      </div>
+    </div>
+  </div>
+
+  <!-- Call link (shown when active) -->
+  <div class="call-link-card" id="call-link-card">
+    <a href="/call" target="_blank">Open Call Page &rarr;</a>
+    <div class="hint">All incoming calls are handled on the /call page. AI automatically switches to disaster triage mode.</div>
+  </div>
+
+  <!-- Earthquake Simulation (shown when active) -->
+  <div class="card" id="eq-sim-card" style="display:none">
+    <h3>Load Earthquake Simulation</h3>
+    <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:10px">
+      Simulated Istanbul earthquake: 2000+ cases, 39 districts, building collapse clusters, collection point routing.
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px">
+        <label style="font-size:.72rem;color:var(--text-muted)">Total cases:</label>
+        <input type="number" id="eq-total" value="2000" min="100" max="10000" step="100" style="
+          width:90px;background:var(--bg-input);border:1px solid var(--border);
+          border-radius:6px;padding:6px 8px;color:var(--text);font-size:.82rem;
+          outline:none;
+        ">
+      </div>
+      <button id="eq-load-btn" onclick="loadEarthquakeSim()" style="
+        padding:8px 18px;background:var(--orange);color:#fff;border:none;
+        border-radius:8px;font-size:.8rem;font-weight:700;cursor:pointer;
+        transition:all .15s;letter-spacing:.3px;
+      ">LOAD EARTHQUAKE SIMULATION</button>
+    </div>
+    <div id="eq-sim-result" style="display:none;margin-top:10px"></div>
+  </div>
+
+  <!-- Batch Dispatch Config (shown when active) -->
+  <div class="card" id="batch-config-card" style="display:none">
+    <h3>Batch Dispatch Settings</h3>
+    <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:10px">
+      Cases accumulate and dispatch in batches for optimal team assignment. Fires when count OR time threshold is reached.
+    </div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px">
+        <label style="font-size:.72rem;color:var(--text-muted)">Batch size:</label>
+        <input type="number" id="batch-size-input" value="10" min="1" max="100" step="1" style="
+          width:70px;background:var(--bg-input);border:1px solid var(--border);
+          border-radius:6px;padding:6px 8px;color:var(--text);font-size:.82rem;outline:none;
+        ">
+      </div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <label style="font-size:.72rem;color:var(--text-muted)">Interval (sec):</label>
+        <input type="number" id="batch-interval-input" value="30" min="5" max="300" step="5" style="
+          width:70px;background:var(--bg-input);border:1px solid var(--border);
+          border-radius:6px;padding:6px 8px;color:var(--text);font-size:.82rem;outline:none;
+        ">
+      </div>
+      <button onclick="updateBatchConfig()" style="
+        padding:8px 16px;background:var(--blue);color:#fff;border:none;
+        border-radius:8px;font-size:.78rem;font-weight:700;cursor:pointer;
+        transition:all .15s;
+      ">UPDATE</button>
+      <span id="batch-config-status" style="font-size:.72rem;color:var(--green);display:none"></span>
+    </div>
+  </div>
+
+  <!-- Priority Queue (left column when active) -->
+  <div class="card" id="queue-card" style="display:none">
+    <h3>Priority Queue <span style="font-size:.7rem;color:var(--text-muted);font-weight:400;text-transform:none;letter-spacing:0">(sorted by escalated priority)</span></h3>
+    <div class="queue-list" id="queue-list">
+      <div class="empty-state">No cases in queue yet. Calls from /call page will appear here.</div>
+    </div>
+  </div>
+
+  <!-- Right side: Self-Evacuate + Resources (right column when active) -->
+  <div id="right-panel" style="display:none;display:flex;flex-direction:column;gap:16px">
+    <!-- Self-Evacuate Cases -->
+    <div class="card" id="self-evac-card" style="display:none">
+      <div class="self-evac-section">
+        <div class="self-evac-header" onclick="toggleSelfEvac()">
+          <span>Self-Evacuate Cases <span id="self-evac-count">(0)</span></span>
+          <span id="self-evac-arrow">&#9660;</span>
+        </div>
+        <div class="self-evac-body" id="self-evac-body"></div>
+      </div>
+    </div>
+
+    <!-- Resource pool -->
+    <div class="card" style="background:var(--bg-card);border-radius:12px;padding:24px;box-shadow:var(--shadow-card);border:1px solid var(--border-light);border-top:3px solid var(--red)">
+      <h3>Resource Pool <span style="font-size:.7rem;color:var(--text-muted);font-weight:400;text-transform:none;letter-spacing:0" id="resource-count"></span></h3>
+      <div class="resource-table-wrap" style="max-height:400px;overflow-y:auto">
+        <table class="resource-table" id="resource-table">
+          <thead>
+            <tr>
+              <th>Team ID</th>
+              <th>Zone</th>
+              <th>Capability</th>
+              <th>Station</th>
+              <th>Status</th>
+              <th>Assigned Case</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="resource-tbody">
+            <tr><td colspan="7" style="padding:40px;text-align:center;color:var(--text-muted)"><div style="font-size:2rem;margin-bottom:8px">&#x1F691;</div><div style="font-size:.85rem">No teams loaded</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* -- State -- */
+let isActive = false;
+let statusInterval = null;
+let queueInterval = null;
+let resourceInterval = null;
+let selfEvacOpen = false;
+
+/* -- Helpers -- */
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+/* -- Activation -- */
+async function activateDisaster() {
+  if (!confirm('ACTIVATE DISASTER MODE?\n\nThis will initialize all 347 ambulance teams for city-wide mass casualty dispatch.\n\nAll incoming calls on /call will automatically switch to disaster triage.\n\nProceed?')) return;
+
+  const btn = document.getElementById('activate-btn');
+  btn.disabled = true;
+  btn.textContent = 'Activating...';
+
+  try {
+    const res = await fetch('/api/disaster/activate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        disaster_type: document.getElementById('disaster-type').value,
+      }),
+    });
+    const data = await res.json();
+    if (data.status === 'activated') {
+      isActive = true;
+      updateUIForActive(data);
+      startPolling();
+    } else {
+      alert('Activation failed: ' + JSON.stringify(data));
+    }
+  } catch (e) {
+    alert('Activation error: ' + e.message);
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'ACTIVATE DISASTER MODE';
+}
+
+async function deactivateDisaster() {
+  if (!confirm('DEACTIVATE disaster mode?\n\nAll queued cases and team assignments will be cleared.')) return;
+
+  try {
+    const res = await fetch('/api/disaster/deactivate', {method:'POST'});
+    const data = await res.json();
+    isActive = false;
+    stopPolling();
+    updateUIForInactive();
+    if (data.summary) {
+      alert(`Disaster mode deactivated.\n\nTotal calls: ${data.summary.total_calls}\nDispatched: ${data.summary.dispatched}\nCompleted: ${data.summary.completed}\nDuration: ${data.summary.duration_sec}s`);
+    }
+  } catch (e) {
+    alert('Deactivation error: ' + e.message);
+  }
+}
+
+/* -- UI Updates -- */
+function updateUIForActive(data) {
+  document.getElementById('pulse-dot').style.display = 'inline-block';
+  document.getElementById('type-badge').style.display = 'inline-block';
+  document.getElementById('type-badge').textContent = (data.disaster_type || '').toUpperCase();
+  document.getElementById('status-info').textContent = 'City-wide activation';
+  document.getElementById('deactivate-btn').style.display = 'inline-block';
+  document.getElementById('activation-card').style.display = 'none';
+  document.getElementById('call-link-card').style.display = 'block';
+  document.getElementById('eq-sim-card').style.display = 'block';
+  document.getElementById('batch-config-card').style.display = 'block';
+  document.getElementById('queue-card').style.display = 'block';
+  document.getElementById('right-panel').style.display = 'flex';
+  document.getElementById('main-layout').classList.add('active-mode');
+}
+
+function updateUIForInactive() {
+  document.getElementById('pulse-dot').style.display = 'none';
+  document.getElementById('type-badge').style.display = 'none';
+  document.getElementById('status-info').textContent = 'Not activated';
+  document.getElementById('active-since').textContent = '';
+  document.getElementById('deactivate-btn').style.display = 'none';
+  document.getElementById('activation-card').style.display = 'block';
+  document.getElementById('call-link-card').style.display = 'none';
+  document.getElementById('eq-sim-card').style.display = 'none';
+  document.getElementById('batch-config-card').style.display = 'none';
+  document.getElementById('queue-card').style.display = 'none';
+  document.getElementById('right-panel').style.display = 'none';
+  document.getElementById('self-evac-card').style.display = 'none';
+  document.getElementById('main-layout').classList.remove('active-mode');
+  document.getElementById('stat-total').textContent = '0';
+  document.getElementById('stat-available').textContent = '0';
+  document.getElementById('stat-dispatched').textContent = '0';
+  document.getElementById('stat-waiting').textContent = '0';
+  document.getElementById('stat-self-evac').textContent = '0';
+  document.getElementById('stat-clusters').textContent = '0';
+  document.getElementById('stat-batch').textContent = '0/0';
+  document.getElementById('queue-list').innerHTML = '<div class="empty-state">No cases in queue yet. Calls from /call page will appear here.</div>';
+  document.getElementById('resource-tbody').innerHTML = '<tr><td colspan="7" style="padding:40px;text-align:center;color:var(--text-muted)"><div style="font-size:2rem;margin-bottom:8px">&#x1F691;</div><div style="font-size:.85rem">No teams loaded</div></td></tr>';
+}
+
+/* -- Polling -- */
+function startPolling() {
+  pollStatus();
+  pollQueue();
+  pollResources();
+  statusInterval = setInterval(pollStatus, 3000);
+  queueInterval = setInterval(pollQueue, 3000);
+  resourceInterval = setInterval(pollResources, 5000);
+}
+
+function stopPolling() {
+  if (statusInterval) clearInterval(statusInterval);
+  if (queueInterval) clearInterval(queueInterval);
+  if (resourceInterval) clearInterval(resourceInterval);
+}
+
+async function pollStatus() {
+  try {
+    const res = await fetch('/api/disaster/status');
+    const data = await res.json();
+    if (!data.active) { isActive = false; updateUIForInactive(); stopPolling(); return; }
+    document.getElementById('stat-total').textContent = data.total_reports || data.total_calls || 0;
+    document.getElementById('stat-available').textContent = data.teams_available || 0;
+    document.getElementById('stat-dispatched').textContent = data.dispatched || 0;
+    document.getElementById('stat-waiting').textContent = data.waiting || 0;
+    document.getElementById('stat-self-evac').textContent = data.self_evacuate || 0;
+    document.getElementById('stat-clusters').textContent = data.clusters || 0;
+    if (data.batch_dispatch) {
+      const bd = data.batch_dispatch;
+      document.getElementById('stat-batch').textContent = `${bd.pending_count}/${bd.total_batches_fired}`;
+    }
+    if (data.activated_at) {
+      const since = new Date(data.activated_at);
+      const diff = Math.floor((Date.now() - since.getTime()) / 1000);
+      const min = Math.floor(diff / 60);
+      const sec = diff % 60;
+      document.getElementById('active-since').textContent = `Active: ${min}m ${sec}s`;
+    }
+  } catch (e) { /* ignore */ }
+}
+
+async function pollQueue() {
+  try {
+    const res = await fetch('/api/disaster/queue');
+    const queue = await res.json();
+    renderQueue(queue);
+  } catch (e) { /* ignore */ }
+}
+
+async function pollResources() {
+  try {
+    const res = await fetch('/api/disaster/resources');
+    const teams = await res.json();
+    renderResources(teams);
+  } catch (e) { /* ignore */ }
+}
+
+/* -- Render Queue -- */
+function renderQueue(queue) {
+  const list = document.getElementById('queue-list');
+  if (!queue || queue.length === 0) {
+    list.innerHTML = '<div class="empty-state">No cases in queue yet. Calls from /call page will appear here.</div>';
+    document.getElementById('self-evac-card').style.display = 'none';
+    return;
+  }
+
+  const regular = queue.filter(q => q.status !== 'self_evacuate');
+  const selfEvac = queue.filter(q => q.status === 'self_evacuate');
+
+  if (regular.length === 0) {
+    list.innerHTML = '<div class="empty-state">No active cases in queue</div>';
+  } else {
+    list.innerHTML = regular.map(q => {
+      const statusClass = q.status.replace(/ /g,'_');
+      const teamInfo = q.assigned_team ? `<div class="qe-team">Team: ${esc(q.assigned_team)}${q.assigned_teams && q.assigned_teams.length > 1 ? ' +' + (q.assigned_teams.length - 1) : ''}</div>` : '';
+      const victims = q.num_victims > 1 ? ` | ${q.num_victims} victims` : '';
+      const clusterBadge = q.is_cluster ? `<span class="cluster-badge">CLUSTER x${q.caller_count || 2}</span>` : '';
+      const teamsNeeded = q.teams_needed > 1 ? `<span class="cluster-badge" style="background:rgba(229,57,53,.15);color:var(--red)">Need ${q.teams_needed} teams</span>` : '';
+      const timeBonus = (q.time_escalation_bonus || 0) > 0 ? `<span class="time-bonus">+${q.time_escalation_bonus.toFixed(1)} time</span>` : '';
+      const displayScore = q.escalated_priority || q.priority_score || 0;
+      const cancelBtn = q.status === 'waiting'
+        ? `<button class="qe-btn cancel" onclick="cancelQueueEntry('${q.queue_id}')">Cancel</button>` : '';
+      const dispatchBtn = q.status === 'waiting'
+        ? `<button class="qe-btn" onclick="manualDispatch('${q.queue_id}')">Dispatch</button>` : '';
+      return `<div class="queue-entry ${q.triage_level}">
+        <div class="qe-score">${displayScore.toFixed ? displayScore.toFixed(0) : displayScore}${timeBonus}</div>
+        <div class="qe-info">
+          <div class="qe-complaint"><span class="triage-pill ${q.triage_level}" style="margin-right:6px">${q.triage_level}</span>${esc((q.complaint||'').substring(0,60))}${clusterBadge}${teamsNeeded}</div>
+          <div class="qe-meta">${esc(q.district || '')}${victims} | ${esc(q.queue_id)}</div>
+          ${teamInfo}
+        </div>
+        <span class="qe-status ${statusClass}">${q.status}</span>
+        <div class="qe-actions">${dispatchBtn}${cancelBtn}</div>
+      </div>`;
+    }).join('');
+  }
+
+  // Self-evacuate section
+  if (selfEvac.length > 0) {
+    document.getElementById('self-evac-card').style.display = 'block';
+    document.getElementById('self-evac-count').textContent = `(${selfEvac.length})`;
+    document.getElementById('self-evac-body').innerHTML = selfEvac.map(q => {
+      return `<div class="self-evac-entry">
+        <div class="se-complaint"><span class="triage-pill GREEN" style="margin-right:6px">GREEN</span>${esc((q.complaint||'').substring(0,60))}</div>
+        <div style="font-size:.7rem;color:var(--text-muted);margin-top:2px">${esc(q.district || '')} | ${esc(q.queue_id)}</div>
+        <div class="se-response">${esc(q.auto_response || 'Go to nearest collection point')}</div>
+      </div>`;
+    }).join('');
+  } else {
+    document.getElementById('self-evac-card').style.display = 'none';
+  }
+}
+
+function toggleSelfEvac() {
+  selfEvacOpen = !selfEvacOpen;
+  document.getElementById('self-evac-body').classList.toggle('open', selfEvacOpen);
+  document.getElementById('self-evac-arrow').textContent = selfEvacOpen ? '\u25B2' : '\u25BC';
+}
+
+/* -- Render Resources -- */
+function renderResources(teams) {
+  const tbody = document.getElementById('resource-tbody');
+  const countEl = document.getElementById('resource-count');
+  if (!teams || teams.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="padding:40px;text-align:center;color:var(--text-muted)"><div style="font-size:2rem;margin-bottom:8px">&#x1F691;</div><div style="font-size:.85rem">No teams loaded</div></td></tr>';
+    countEl.textContent = '';
+    return;
+  }
+
+  const order = {dispatched: 0, on_scene: 1, returning: 2, available: 3};
+  const sorted = [...teams].sort((a,b) => (order[a.status]||9) - (order[b.status]||9));
+  const shown = sorted.slice(0, 50);
+  const avail = teams.filter(t => t.status === 'available').length;
+  countEl.textContent = `(${avail} available / ${teams.length} total)`;
+
+  tbody.innerHTML = shown.map(t => {
+    const actionBtn = (t.status === 'dispatched' || t.status === 'on_scene')
+      ? `<button class="team-action-btn" onclick="setTeamStatus('${esc(t.team_id)}','available')">Set Available</button>`
+      : (t.status === 'returning'
+        ? `<button class="team-action-btn" onclick="setTeamStatus('${esc(t.team_id)}','available')">Arrived</button>`
+        : '');
+    const onSceneBtn = t.status === 'dispatched'
+      ? `<button class="team-action-btn" onclick="setTeamStatus('${esc(t.team_id)}','on_scene')">On Scene</button>`
+      : '';
+    const zone = t.zone || '';
+    return `<tr>
+      <td style="font-weight:600;font-size:.78rem">${esc(t.team_id)}</td>
+      <td><span class="zone-badge ${zone}">${zone || '\u2014'}</span></td>
+      <td><span class="cap-badge ${t.capability || ''}">${esc(t.capability || '')}</span></td>
+      <td style="font-size:.75rem;color:var(--text-muted)">${esc((t.station_name||'').substring(0,25))}</td>
+      <td><span class="team-status-badge ${t.status}">${esc(t.status)}</span></td>
+      <td style="font-size:.72rem">${t.assigned_case ? esc(t.assigned_case) : '\u2014'}</td>
+      <td>${onSceneBtn} ${actionBtn}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* -- Queue Actions -- */
+async function cancelQueueEntry(queueId) {
+  if (!confirm('Cancel this queue entry?')) return;
+  try {
+    await fetch(`/api/disaster/queue/${queueId}/cancel`, {method:'POST'});
+    pollQueue();
+    pollResources();
+  } catch(e) { alert('Cancel failed'); }
+}
+
+async function manualDispatch(queueId) {
+  try {
+    const res = await fetch(`/api/disaster/queue/${queueId}/dispatch`, {method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    const data = await res.json();
+    if (data.team_id) {
+      pollQueue();
+      pollResources();
+    } else {
+      alert('Dispatch failed: ' + JSON.stringify(data));
+    }
+  } catch(e) { alert('Dispatch failed: ' + e.message); }
+}
+
+async function setTeamStatus(teamId, status) {
+  try {
+    await fetch(`/api/disaster/team/${teamId}/status`, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({status}),
+    });
+    pollQueue();
+    pollResources();
+    pollStatus();
+  } catch(e) { alert('Status update failed'); }
+}
+
+/* -- Batch Config -- */
+async function updateBatchConfig() {
+  const size = parseInt(document.getElementById('batch-size-input').value);
+  const interval = parseFloat(document.getElementById('batch-interval-input').value);
+  const statusEl = document.getElementById('batch-config-status');
+
+  try {
+    const res = await fetch('/api/disaster/batch-config', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({batch_size: size, batch_interval_sec: interval}),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      statusEl.textContent = `Updated: size=${data.batch_size}, interval=${data.batch_interval_sec}s`;
+      statusEl.style.color = 'var(--green)';
+    } else {
+      statusEl.textContent = data.detail || 'Update failed';
+      statusEl.style.color = 'var(--red)';
+    }
+    statusEl.style.display = 'inline';
+    setTimeout(() => { statusEl.style.display = 'none'; }, 4000);
+  } catch(e) {
+    statusEl.textContent = 'Error: ' + e.message;
+    statusEl.style.color = 'var(--red)';
+    statusEl.style.display = 'inline';
+    setTimeout(() => { statusEl.style.display = 'none'; }, 4000);
+  }
+}
+
+/* -- Earthquake Simulation -- */
+async function loadEarthquakeSim() {
+  const btn = document.getElementById('eq-load-btn');
+  const result = document.getElementById('eq-sim-result');
+  const total = parseInt(document.getElementById('eq-total').value) || 2000;
+
+  btn.disabled = true;
+  btn.textContent = 'Loading...';
+  result.style.display = 'block';
+  result.innerHTML = '<div style="font-size:.78rem;color:var(--text-muted)">Generating and injecting earthquake cases...</div>';
+
+  try {
+    const res = await fetch('/api/simulation/disaster/load', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({total_calls: total}),
+    });
+    const data = await res.json();
+
+    if (data.status === 'loaded') {
+      const s = data.summary;
+      const bt = s.by_triage || {};
+      result.innerHTML = `
+        <div style="background:var(--bg-input);border:1px solid rgba(255,152,0,.3);border-radius:8px;padding:10px;font-size:.75rem">
+          <div style="font-weight:700;color:var(--orange);margin-bottom:6px">${s.total_injected} Cases Injected</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+            <div><span style="color:var(--red);font-weight:700">${bt.RED||0}</span> RED</div>
+            <div><span style="color:var(--yellow);font-weight:700">${bt.YELLOW||0}</span> YELLOW</div>
+            <div><span style="color:var(--green);font-weight:700">${bt.GREEN||0}</span> GREEN</div>
+            <div><span style="color:var(--black-triage);font-weight:700">${bt.BLACK||0}</span> BLACK</div>
+          </div>
+          <div style="border-top:1px solid var(--border);margin-top:6px;padding-top:6px;color:var(--text-muted)">
+            Clusters: <span style="color:var(--purple);font-weight:600">${s.clusters}</span> |
+            Self-evacuate: <span style="color:var(--purple);font-weight:600">${s.self_evacuate}</span> |
+            Auto-dispatched: <span style="color:var(--accent);font-weight:600">${s.auto_dispatched}</span> |
+            Districts: <span style="font-weight:600">${s.districts_affected}</span>
+          </div>
+        </div>
+      `;
+      // Trigger immediate poll refresh
+      pollStatus();
+      pollQueue();
+      pollResources();
+    } else {
+      result.innerHTML = '<div style="color:var(--red);font-size:.78rem">Load failed: ' + JSON.stringify(data) + '</div>';
+    }
+  } catch(e) {
+    result.innerHTML = '<div style="color:var(--red);font-size:.78rem">Error: ' + esc(e.message) + '</div>';
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'LOAD EARTHQUAKE SIMULATION';
+}
+
+/* -- Init: check if disaster mode is already active -- */
+document.addEventListener('DOMContentLoaded', async () => {
+  try {
+    const res = await fetch('/api/disaster/status');
+    const data = await res.json();
+    if (data.active) {
+      isActive = true;
+      updateUIForActive(data);
+      startPolling();
+    }
+  } catch(e) { /* ignore */ }
+});
+</script>
+</body>
+</html>

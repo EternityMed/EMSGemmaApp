@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TriageGemma — Command Center</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+body{
+  min-height:100vh;display:flex;flex-direction:column;
+}
+
+/* Stats bar */
+.stats-bar{
+  display:flex;gap:12px;padding:10px 24px;justify-content:center;
+  background:var(--bg-card);border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+.stat-card{
+  display:flex;flex-direction:column;align-items:center;
+  padding:10px 24px;border-radius:var(--radius);background:var(--bg-input);
+  box-shadow:var(--shadow-card);border:1px solid var(--border-light);min-width:140px;
+  border-top:3px solid var(--orange);
+}
+.stat-card .sc-val{font-size:1.4rem;font-weight:700}
+.stat-card .sc-label{font-size:.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.stat-card.orange .sc-val{color:var(--orange)}
+.stat-card.green .sc-val{color:var(--green)}
+
+/* Layout */
+.app-shell{display:flex;flex:1;overflow:hidden}
+.left-panel{
+  width:360px;min-width:340px;border-right:1px solid var(--border);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.right-panel{flex:1;display:flex;flex-direction:column;overflow:hidden}
+
+/* Header */
+.brand{width:100%;padding:20px 24px 14px;background:linear-gradient(135deg,#E65100,#FB8C00);box-shadow:0 4px 16px rgba(230,81,0,.2);display:flex;align-items:center;justify-content:space-between}
+.brand-left{display:flex;align-items:center;gap:12px}
+.brand h1{font-size:1.2rem;font-weight:700;color:#fff;-webkit-text-fill-color:#fff;background:none;letter-spacing:-.5px;margin:0}
+.brand .subtitle{color:rgba(255,255,255,.7);font-size:.78rem;margin-top:3px}
+.brand .badge{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:20px;padding:2px 10px;font-size:.65rem;font-weight:700}
+.brand-right{display:flex;align-items:center;gap:12px}
+.brand .back-link{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:6px;font-size:.78rem;font-weight:600;text-decoration:none;color:rgba(255,255,255,.9)}
+.brand .back-link:hover{background:rgba(255,255,255,.25)}
+
+/* Tabs */
+.tab-bar{display:flex;border-bottom:1px solid var(--border)}
+.tab-btn{
+  flex:1;padding:10px 12px;text-align:center;font-size:.82rem;font-weight:600;
+  cursor:pointer;border:none;background:transparent;color:var(--text-muted);
+  border-bottom:2px solid transparent;transition:all .15s;
+}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{color:var(--orange);border-bottom-color:var(--orange)}
+
+/* Queue */
+.queue-header{
+  padding:10px 16px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.queue-header span:first-child{
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;color:var(--text-secondary);
+  font-weight:700;padding-bottom:6px;border-bottom:2px solid var(--orange);display:inline-block;
+}
+.queue-count{
+  background:var(--orange);color:#fff;font-size:.68rem;
+  padding:2px 8px;border-radius:10px;font-weight:700;
+}
+.queue-list{flex:1;overflow-y:auto;padding:8px}
+.queue-item{
+  background:var(--bg-card);border:1.5px solid var(--border);border-radius:8px;
+  padding:12px;margin-bottom:6px;cursor:pointer;box-shadow:var(--shadow-sm);transition:all var(--transition);
+}
+.queue-item:hover{border-color:var(--orange);box-shadow:var(--shadow-md);transform:translateY(-1px)}
+.queue-item.active{border-color:var(--orange);background:rgba(255,152,0,.06)}
+.queue-item .qi-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.queue-item .qi-id{font-family:'Courier New',monospace;font-size:.78rem;font-weight:600;color:var(--accent)}
+.queue-item .qi-time{font-size:.68rem;color:var(--text-muted)}
+.queue-item .qi-patient{font-size:.82rem;font-weight:500}
+.queue-item .qi-complaint{font-size:.75rem;color:var(--text-muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.queue-item .qi-badges{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+
+/* Badges */
+.similarity-pill{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:.65rem;font-weight:700;
+  background:rgba(255,152,0,.15);color:var(--orange);
+}
+.distance-pill{
+  display:inline-block;padding:2px 8px;border-radius:4px;
+  font-size:.65rem;font-weight:600;
+  background:var(--bg-input);color:var(--text-muted);
+}
+
+.queue-empty{padding:24px;text-align:center;color:var(--text-muted);font-size:.85rem;background:var(--bg-input);border-radius:8px;border:1px dashed var(--border)}
+
+/* Right panel */
+.empty-state{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--text-muted);background:var(--bg-input);
+}
+.empty-state .es-inner{
+  padding:32px 40px;text-align:center;background:var(--bg-card);border-radius:12px;
+  border:1px solid var(--border-light);box-shadow:var(--shadow-card);min-height:200px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.empty-state .es-icon{font-size:4rem;margin-bottom:12px;opacity:.4}
+.empty-state .es-text{font-size:.9rem}
+
+/* Detail views */
+.case-detail{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.detail-header{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.detail-header .dh-id{font-family:'Courier New',monospace;font-size:1.1rem;font-weight:700;color:var(--accent)}
+.detail-header .dh-status{font-size:.75rem;padding:4px 10px;border-radius:6px;font-weight:600}
+
+/* Info strip */
+.info-strip{
+  padding:12px 20px;border-bottom:1px solid var(--border);
+  display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;
+  background:var(--bg-card);
+}
+.info-item{display:flex;flex-direction:column}
+.info-item .il{font-size:.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+.info-item .iv{font-weight:600;margin-top:1px}
+
+/* Conversation */
+.conv-wrap{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:8px;max-height:40vh}
+.conv-msg{max-width:80%;padding:8px 12px;border-radius:10px;font-size:.84rem;line-height:1.5}
+.conv-msg.caller{align-self:flex-end;background:var(--bg-input);border:1px solid var(--border);border-bottom-right-radius:3px}
+.conv-msg.dispatcher{align-self:flex-start;background:linear-gradient(135deg,#E3F2FD,#BBDEFB);border:1px solid rgba(30,136,229,.1);border-bottom-left-radius:3px}
+.conv-msg .cm-label{font-size:.65rem;font-weight:600;letter-spacing:.5px;margin-bottom:3px;text-transform:uppercase}
+.conv-msg.caller .cm-label{color:var(--text-muted)}
+.conv-msg.dispatcher .cm-label{color:var(--accent)}
+
+/* Action bar */
+.action-bar{
+  padding:12px 20px;border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:8px;background:var(--bg-card);
+}
+.action-row{display:flex;gap:8px;align-items:center}
+.action-input{
+  flex:1;background:var(--bg-input);border:1px solid var(--border);
+  border-radius:8px;padding:9px 14px;color:var(--text);font-size:.85rem;outline:none;
+  transition:border-color .2s,box-shadow .2s;font-family:inherit;
+}
+.action-input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(251,140,0,.1)}
+.btn{
+  padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:600;
+  cursor:pointer;border:none;transition:all .15s;white-space:nowrap;
+}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-orange{background:linear-gradient(135deg,var(--orange),#F57C00);color:#fff;box-shadow:0 2px 6px rgba(251,140,0,.25)}
+.btn-orange:hover{background:#F57C00}
+.btn-green{background:linear-gradient(135deg,var(--green),#388E3C);color:#fff;box-shadow:0 2px 6px rgba(67,160,71,.25)}
+.btn-green:hover{background:#388E3C}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#D32F2F}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{background:var(--bg-input)}
+
+/* Comparison cards */
+.comparison{display:flex;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.compare-card{
+  flex:1;min-width:200px;background:var(--bg-card);border:1.5px solid var(--border);
+  border-radius:10px;padding:14px;box-shadow:var(--shadow-sm);
+}
+.compare-card .cc-header{font-size:.7rem;text-transform:uppercase;letter-spacing:.5px;color:var(--orange);font-weight:700;margin-bottom:6px}
+.compare-card .cc-id{font-family:'Courier New',monospace;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:4px}
+.compare-card .cc-info{font-size:.82rem;margin-bottom:3px}
+.compare-card .cc-complaint{font-size:.78rem;color:var(--text-muted);margin-bottom:4px}
+.compare-card .cc-time{font-size:.7rem;color:var(--text-muted)}
+.compare-vs{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:80px;
+}
+.compare-vs .vs-badge{
+  background:rgba(255,152,0,.15);color:var(--orange);font-weight:700;
+  font-size:1.1rem;padding:6px 14px;border-radius:8px;
+}
+.compare-vs .vs-dist{font-size:.7rem;color:var(--text-muted);margin-top:4px}
+
+/* Patient list */
+.patient-section{padding:12px 20px;border-bottom:1px solid var(--border)}
+.patient-list-header{font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);margin-bottom:8px;font-weight:600}
+.patient-row{
+  display:flex;gap:8px;align-items:center;padding:6px 0;
+  border-bottom:1px solid rgba(226,230,234,.5);font-size:.82rem;
+}
+.patient-row .pr-num{font-weight:700;color:var(--text-muted);min-width:28px}
+.patient-row .pr-desc{flex:1;color:var(--text)}
+.patient-row .pr-transport{font-size:.72rem;color:var(--orange);font-weight:600}
+
+/* Responsive */
+@media(max-width:768px){
+  .app-shell{flex-direction:column}
+  .left-panel{width:100%;min-width:0;max-height:40vh;border-right:none;border-bottom:1px solid var(--border)}
+  .stats-bar{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<!-- Brand Header -->
+<div class="brand">
+  <div class="brand-left">
+    <div>
+      <h1>Command Center</h1>
+      <div class="subtitle">TriageGemma — Operations</div>
+    </div>
+  </div>
+  <div class="brand-right">
+    <span class="badge">COMMAND</span>
+    <a href="/" class="back-link">&larr; Back to Dashboard</a>
+  </div>
+</div>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stat-card orange">
+    <span class="sc-val" id="stat-address">0</span>
+    <span class="sc-label">Address Queue</span>
+  </div>
+  <div class="stat-card orange">
+    <span class="sc-val" id="stat-incidents">0</span>
+    <span class="sc-label">Incident Review</span>
+  </div>
+  <div class="stat-card green">
+    <span class="sc-val" id="stat-dispatches">0</span>
+    <span class="sc-label">Active Items</span>
+  </div>
+</div>
+
+<div class="app-shell">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+
+    <div class="tab-bar">
+      <button class="tab-btn active" data-tab="address" onclick="switchTab('address')">Address</button>
+      <button class="tab-btn" data-tab="incidents" onclick="switchTab('incidents')">Incidents</button>
+    </div>
+
+    <div class="queue-header">
+      <span id="queue-label">Address Queue</span>
+      <span class="queue-count" id="queue-count">0</span>
+    </div>
+    <div class="queue-list" id="queue-list">
+      <div class="queue-empty">No cases in queue</div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="right-panel">
+
+    <!-- Empty state -->
+    <div class="empty-state" id="empty-state">
+      <div class="es-inner">
+        <div class="es-icon">&#128225;</div>
+        <div class="es-text">Select a case from the queue to review</div>
+      </div>
+    </div>
+
+    <!-- Address Detail View -->
+    <div class="case-detail" id="address-detail" style="display:none">
+      <div class="detail-header">
+        <span class="dh-id" id="addr-case-id"></span>
+        <span class="dh-status" id="addr-status"></span>
+      </div>
+      <div class="info-strip" id="addr-info-strip"></div>
+      <div class="conv-wrap" id="addr-conv-wrap"></div>
+      <div class="action-bar" id="addr-action-bar">
+        <div class="action-row">
+          <button class="btn btn-green" onclick="confirmGps()">Confirm GPS Sufficient</button>
+          <button class="btn btn-outline" onclick="requestCallback()">Request Callback</button>
+          <button class="btn btn-orange" id="addr-takeover-btn" onclick="takeoverCall()">Take Over Call</button>
+        </div>
+        <div class="action-row">
+          <input class="action-input" id="addr-input" type="text" placeholder="Enter confirmed address..." autocomplete="off">
+          <button class="btn btn-orange" onclick="updateAddress()">Update Address</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Incident Detail View -->
+    <div class="case-detail" id="incident-detail" style="display:none">
+      <div class="detail-header">
+        <span class="dh-id" id="inc-case-id"></span>
+        <span class="dh-status" id="inc-status"></span>
+      </div>
+      <div class="comparison" id="inc-comparison"></div>
+      <div class="patient-section" id="inc-patients" style="display:none"></div>
+      <div style="flex:1"></div>
+      <div class="action-bar" id="inc-action-bar">
+        <div class="action-row">
+          <button class="btn btn-green" onclick="approveDuplicate()">Approve Dispatch</button>
+          <button class="btn btn-orange" onclick="mergeCases()">Merge Cases</button>
+          <button class="btn btn-outline" onclick="closeDuplicate()">Close Duplicate</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ── State ── */
+let activeTab = 'address';
+let activeCaseId = null;
+let activeView = null;
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+/* ── Tab Switching ── */
+function switchTab(tab) {
+  activeTab = tab;
+  activeCaseId = null;
+  activeView = null;
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+  document.getElementById('queue-label').textContent = tab === 'address' ? 'Address Queue' : 'Incident Queue';
+  document.getElementById('empty-state').style.display = '';
+  document.getElementById('address-detail').style.display = 'none';
+  document.getElementById('incident-detail').style.display = 'none';
+  renderCurrentQueue();
+}
+
+/* ── Load Queues ── */
+let _addressQueue = [];
+let _duplicateQueue = [];
+
+async function loadQueues() {
+  await Promise.all([loadAddressQueue(), loadDuplicateQueue()]);
+  updateStats();
+}
+
+async function loadAddressQueue() {
+  try {
+    const res = await fetch('/api/command/address-queue');
+    _addressQueue = await res.json();
+    if (activeTab === 'address') renderCurrentQueue();
+  } catch(e) { console.error('Failed to load address queue', e); }
+}
+
+async function loadDuplicateQueue() {
+  try {
+    const res = await fetch('/api/command/duplicate-queue');
+    _duplicateQueue = await res.json();
+    if (activeTab === 'incidents') renderCurrentQueue();
+  } catch(e) { console.error('Failed to load duplicate queue', e); }
+}
+
+function updateStats() {
+  document.getElementById('stat-address').textContent = _addressQueue.length;
+  document.getElementById('stat-incidents').textContent = _duplicateQueue.length;
+  document.getElementById('stat-dispatches').textContent = _addressQueue.length + _duplicateQueue.length;
+}
+
+function renderCurrentQueue() {
+  const queue = activeTab === 'address' ? _addressQueue : _duplicateQueue;
+  const list = document.getElementById('queue-list');
+  document.getElementById('queue-count').textContent = queue.length;
+
+  if (queue.length === 0) {
+    list.innerHTML = '<div class="queue-empty">No cases in queue</div>';
+    return;
+  }
+
+  if (activeTab === 'address') {
+    list.innerHTML = queue.map(c => {
+      const isActive = c.case_id === activeCaseId;
+      const time = new Date(c.created).toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
+      return `<div class="queue-item${isActive?' active':''}" onclick="selectAddressCase('${esc(c.case_id)}')">
+        <div class="qi-top">
+          <span class="qi-id">${esc(c.case_id)}</span>
+          <span class="qi-time">${time}</span>
+        </div>
+        <div class="qi-patient">${esc(c.patient_summary)}</div>
+        <div class="qi-complaint">${esc(c.complaint)}</div>
+        <div class="qi-badges">
+          <span class="triage-pill-sm ${c.triage_level}">${c.triage_level}</span>
+          <span class="status-pill ${c.call_active ? 'active' : 'ended'}">${c.call_active ? 'Active' : 'Ended'}</span>
+        </div>
+      </div>`;
+    }).join('');
+  } else {
+    list.innerHTML = queue.map(c => {
+      const isActive = c.case_id === activeCaseId;
+      const time = new Date(c.created).toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
+      const simPct = c.similarity_score ? (c.similarity_score * 100).toFixed(0) : '?';
+      const distM = c.distance_m ? c.distance_m.toFixed(0) : '?';
+      return `<div class="queue-item${isActive?' active':''}" onclick="selectDuplicateCase('${esc(c.case_id)}')">
+        <div class="qi-top">
+          <span class="qi-id">${esc(c.case_id)}</span>
+          <span class="qi-time">${time}</span>
+        </div>
+        <div class="qi-patient">${esc(c.patient_summary)}</div>
+        <div class="qi-badges">
+          <span class="triage-pill-sm ${c.triage_level}">${c.triage_level}</span>
+          <span class="similarity-pill">${simPct}% match</span>
+          <span class="distance-pill">${distM}m</span>
+        </div>
+        <div class="qi-complaint" style="margin-top:4px;font-size:.7rem">vs ${esc(c.original_case_id)}</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+/* ── Address Case Detail ── */
+async function selectAddressCase(caseId) {
+  activeCaseId = caseId;
+  activeView = 'address';
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('address-detail').style.display = '';
+  document.getElementById('incident-detail').style.display = 'none';
+
+  try {
+    const res = await fetch(`/api/command/address/${encodeURIComponent(caseId)}`);
+    const c = await res.json();
+    renderAddressDetail(c);
+  } catch(e) { console.error('Failed to load address case', e); }
+  renderCurrentQueue();
+}
+
+function renderAddressDetail(c) {
+  document.getElementById('addr-case-id').textContent = c.case_id;
+
+  const statusEl = document.getElementById('addr-status');
+  const ad = c.address_details || {};
+  const confirmed = ad.confirmed_address || ad.confirmed_by;
+  statusEl.textContent = confirmed ? 'Address Confirmed' : 'Unconfirmed';
+  statusEl.style.background = confirmed ? 'rgba(76,175,80,.15)' : 'rgba(255,152,0,.15)';
+  statusEl.style.color = confirmed ? 'var(--green)' : 'var(--orange)';
+
+  const p = c.patient || {};
+  const t = c.triage || {};
+  document.getElementById('addr-info-strip').innerHTML = `
+    <div class="info-item"><span class="il">Patient</span><span class="iv">${p.age || '?'}y ${esc(p.gender)}</span></div>
+    <div class="info-item"><span class="il">District</span><span class="iv">${esc(p.district || ad.district)}</span></div>
+    <div class="info-item"><span class="il">Triage</span><span class="iv"><span class="triage-pill-sm ${t.triage_level || ''}">${t.triage_level || '?'}</span></span></div>
+    <div class="info-item"><span class="il">Street</span><span class="iv">${esc(ad.street || p.street || 'Unknown')}</span></div>
+    <div class="info-item"><span class="il">GPS</span><span class="iv">${c.patient_lat ? c.patient_lat.toFixed(4) + ', ' + c.patient_lon.toFixed(4) : 'N/A'}</span></div>
+    <div class="info-item" style="flex:1"><span class="il">Complaint</span><span class="iv" style="font-weight:400;font-size:.8rem">${esc(p.complaint)}</span></div>
+  `;
+
+  // Conversation
+  const convWrap = document.getElementById('addr-conv-wrap');
+  const conv = c.conversation || [];
+  convWrap.innerHTML = conv.length ? conv.map(m => {
+    const type = m.role === 'caller' ? 'caller' : 'dispatcher';
+    const label = m.role === 'caller' ? 'Caller' : 'AI Dispatcher';
+    return `<div class="conv-msg ${type}"><div class="cm-label">${label}</div>${esc(m.content)}</div>`;
+  }).join('') : '<div class="queue-empty">No conversation available</div>';
+  convWrap.scrollTop = convWrap.scrollHeight;
+
+  // Takeover button visibility
+  document.getElementById('addr-takeover-btn').style.display = c.call_active ? '' : 'none';
+
+  // Disable buttons if confirmed
+  const btns = document.getElementById('addr-action-bar').querySelectorAll('.btn');
+  btns.forEach(b => b.disabled = !!confirmed);
+  document.getElementById('addr-input').disabled = !!confirmed;
+}
+
+/* ── Duplicate Case Detail ── */
+async function selectDuplicateCase(caseId) {
+  activeCaseId = caseId;
+  activeView = 'incident';
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('address-detail').style.display = 'none';
+  document.getElementById('incident-detail').style.display = '';
+
+  try {
+    const res = await fetch(`/api/command/duplicate/${encodeURIComponent(caseId)}`);
+    const c = await res.json();
+    renderIncidentDetail(c);
+  } catch(e) { console.error('Failed to load duplicate case', e); }
+  renderCurrentQueue();
+}
+
+function renderIncidentDetail(c) {
+  document.getElementById('inc-case-id').textContent = c.case_id;
+
+  const statusEl = document.getElementById('inc-status');
+  statusEl.textContent = c.status === 'pending_duplicate_review' ? 'Duplicate Review' : c.status;
+  statusEl.style.background = 'rgba(255,152,0,.15)';
+  statusEl.style.color = 'var(--orange)';
+
+  const newCase = c.new_case || c;
+  const origCase = c.original_case || {};
+  const match = c.duplicate_match || {};
+
+  const np = newCase.patient || {};
+  const op = origCase.patient || {};
+
+  document.getElementById('inc-comparison').innerHTML = `
+    <div class="compare-card">
+      <div class="cc-header">New Case</div>
+      <div class="cc-id">${esc(newCase.case_id || c.case_id)}</div>
+      <div class="cc-info">${np.age || '?'}y ${esc(np.gender)} — ${esc(np.district)}</div>
+      <div class="cc-complaint">${esc(np.complaint)}</div>
+      <div class="cc-time">${newCase.created ? new Date(newCase.created).toLocaleTimeString('tr-TR') : ''}</div>
+    </div>
+    <div class="compare-vs">
+      <div class="vs-badge">${match.similarity_score ? (match.similarity_score * 100).toFixed(0) + '%' : '?'}</div>
+      <div class="vs-dist">${match.distance_m ? match.distance_m.toFixed(0) + 'm apart' : ''}</div>
+    </div>
+    <div class="compare-card">
+      <div class="cc-header">Original Case</div>
+      <div class="cc-id">${esc(origCase.case_id || match.original_case_id || '?')}</div>
+      <div class="cc-info">${op.age || '?'}y ${esc(op.gender)} — ${esc(op.district)}</div>
+      <div class="cc-complaint">${esc(op.complaint)}</div>
+      <div class="cc-time">${origCase.created ? new Date(origCase.created).toLocaleTimeString('tr-TR') : ''}</div>
+    </div>
+  `;
+
+  // Patient list
+  const patients = origCase.patients || [];
+  const patientEl = document.getElementById('inc-patients');
+  if (patients.length > 0) {
+    patientEl.innerHTML = `<div class="patient-list-header">Patients (${patients.length})</div>` +
+      patients.map((pt, i) => `<div class="patient-row">
+        <span class="pr-num">#${i+1}</span>
+        <span class="triage-pill-sm ${pt.triage_level||''}">${pt.triage_level||'?'}</span>
+        <span class="pr-desc">${esc(pt.description || (pt.patient_data||{}).complaint || '')}</span>
+        <span class="pr-transport">${esc(pt.transport_mode || '')}</span>
+      </div>`).join('');
+    patientEl.style.display = '';
+  } else {
+    patientEl.style.display = 'none';
+  }
+
+  // Disable buttons if resolved
+  const resolved = c.status !== 'pending_duplicate_review';
+  document.getElementById('inc-action-bar').querySelectorAll('.btn').forEach(b => b.disabled = resolved);
+}
+
+/* ── Actions: Address ── */
+async function confirmGps() {
+  if (!activeCaseId || activeView !== 'address') return;
+  if (!confirm('Confirm GPS location is sufficient for this dispatch?')) return;
+  try {
+    await fetch(`/api/command/address/${encodeURIComponent(activeCaseId)}/confirm-gps`, {method:'POST'});
+    await selectAddressCase(activeCaseId);
+    await loadQueues();
+  } catch(e) { console.error('Confirm GPS failed', e); }
+}
+
+async function updateAddress() {
+  if (!activeCaseId || activeView !== 'address') return;
+  const addr = document.getElementById('addr-input').value.trim();
+  if (!addr) { alert('Please enter an address'); return; }
+  if (!confirm('Update address to: ' + addr + '?')) return;
+  try {
+    await fetch(`/api/command/address/${encodeURIComponent(activeCaseId)}/update`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({address: addr})
+    });
+    document.getElementById('addr-input').value = '';
+    await selectAddressCase(activeCaseId);
+    await loadQueues();
+  } catch(e) { console.error('Update address failed', e); }
+}
+
+async function requestCallback() {
+  if (!activeCaseId || activeView !== 'address') return;
+  if (!confirm('Mark this case for callback?')) return;
+  try {
+    await fetch(`/api/command/address/${encodeURIComponent(activeCaseId)}/callback`, {method:'POST'});
+    await selectAddressCase(activeCaseId);
+    await loadQueues();
+  } catch(e) { console.error('Callback failed', e); }
+}
+
+async function takeoverCall() {
+  if (!activeCaseId || activeView !== 'address') return;
+  if (!confirm('Take over this active call? The AI dispatcher will stop responding.')) return;
+  try {
+    await fetch(`/api/command/address/${encodeURIComponent(activeCaseId)}/takeover`, {method:'POST'});
+    await selectAddressCase(activeCaseId);
+  } catch(e) { console.error('Takeover failed', e); }
+}
+
+/* ── Actions: Duplicate ── */
+async function approveDuplicate() {
+  if (!activeCaseId || activeView !== 'incident') return;
+  if (!confirm('Approve as a DIFFERENT incident and dispatch ambulance?')) return;
+  try {
+    await fetch(`/api/command/duplicate/${encodeURIComponent(activeCaseId)}/approve`, {method:'POST'});
+    await selectDuplicateCase(activeCaseId);
+    await loadQueues();
+  } catch(e) { console.error('Approve failed', e); }
+}
+
+async function mergeCases() {
+  if (!activeCaseId || activeView !== 'incident') return;
+  if (!confirm('Merge this case into the original incident? Patient will be added to the original case.')) return;
+  try {
+    await fetch(`/api/command/duplicate/${encodeURIComponent(activeCaseId)}/merge`, {method:'POST'});
+    await selectDuplicateCase(activeCaseId);
+    await loadQueues();
+  } catch(e) { console.error('Merge failed', e); }
+}
+
+async function closeDuplicate() {
+  if (!activeCaseId || activeView !== 'incident') return;
+  if (!confirm('Close as confirmed duplicate? No additional action will be taken.')) return;
+  try {
+    await fetch(`/api/command/duplicate/${encodeURIComponent(activeCaseId)}/close`, {method:'POST'});
+    await selectDuplicateCase(activeCaseId);
+    await loadQueues();
+  } catch(e) { console.error('Close failed', e); }
+}
+
+/* ── Key Events ── */
+document.getElementById('addr-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') updateAddress();
+});
+
+/* ── Init ── */
+document.addEventListener('DOMContentLoaded', () => {
+  loadQueues();
+  setInterval(loadQueues, 5000);
+});
+</script>
+</body>
+</html>
